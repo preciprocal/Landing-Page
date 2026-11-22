@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // ------------------------------------------------------------------
+      // Short share link for the Chrome extension (LinkedIn posts etc.).
+      // Temporary (307) so the target can change without browsers caching it.
+      // The on-site page about the extension stays at /chrome-extension.
+      // ------------------------------------------------------------------
+      {
+        source: "/extension",
+        destination: "https://chromewebstore.google.com/detail/preciprocal/iiomkjnpkaefapdajnabiljngkjddmoi",
+        permanent: false,
+      },
+      // ------------------------------------------------------------------
       // The public /jobs page was removed on 2026-11-15: the job feed lives
       // in the app only for now. Temporary (307), so the URL can come back.
       // ------------------------------------------------------------------
