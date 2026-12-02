@@ -241,9 +241,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="font-extrabold tracking-[-0.04em] leading-[0.92] text-white select-none"
-          style={{ fontSize: "clamp(3rem, 8.2vw, 7rem)" }}
+          style={{ fontSize: "clamp(3.8rem, 10vw, 8.5rem)" }}
         >
-          Get hired on OPT
+          Your OPT clock
           <br />
           <span
             className="relative inline-block"
@@ -259,7 +259,7 @@ export default function Hero() {
               marginBottom: "-0.14em",
             }}
           >
-            before time runs out.
+            is running.
           </span>
         </motion.h1>
 
