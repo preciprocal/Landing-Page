@@ -100,7 +100,7 @@ export default function ColdEmailGeneratorPage() {
       badge="Free, outreach included"
       h1="Cold email generator"
       h1Accent="outreach that gets replies"
-      subhead="A cold email that reaches a real person skips the automated screen. Most fail by being too long, too generic or asking too much; write ones that don't."
+      subhead="Write short, specific cold emails that reach a real person and skip the automated screen."
       ctaTool="cold-outreach"
       ctaLabel="Write my outreach free"
       ctaMicrocopy="Free on the starter plan · No credit card · Editable before sending"

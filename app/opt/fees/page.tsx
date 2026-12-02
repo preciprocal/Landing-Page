@@ -81,8 +81,8 @@ export default function OptFeesPage() {
       headline="OPT and STEM OPT Fees: What You Pay Today and the $70,000 Proposal"
       description={DESCRIPTION}
       h1="OPT and STEM OPT fees"
-      h1Accent="today, and what DHS has proposed"
-      intro="DHS has proposed charging schools $70,000 for a student's first OPT and $30,000 for each one after it, including STEM OPT. Nothing is decided: until a final rule takes effect, you pay only the USCIS filing fee."
+      h1Accent="and what DHS proposed"
+      intro="Until a final rule takes effect you pay only the USCIS filing fee, not the $70,000 and $30,000 school charges DHS proposed."
       keyFacts={[
         { value: "$470", label: "I-765 filed online today ($520 on paper)" },
         { value: "$1,780", label: "Optional premium processing" },

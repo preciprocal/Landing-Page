@@ -143,8 +143,8 @@ export default function NewOptRulesPage() {
       description={DESCRIPTION}
       datePublished="2026-10-13"
       h1="New OPT rules"
-      h1Accent="what changed and what did not"
-      intro="A proposed $70,000 OPT fee, a blocked rule on how long F-1 students can stay, and an H-1B fee that would reach OPT students for the first time. What each does, whether it applies today, and what to do."
+      h1Accent="what changed, what did not"
+      intro="What the proposed $70,000 OPT fee, the blocked duration of status rule and a proposed H-1B fee would do, and whether each applies today."
       rows={ROWS}
       ctaTool="resume-tailoring"
       bottomTitle="Your OPT clock is the one thing that has not changed."

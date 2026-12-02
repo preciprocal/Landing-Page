@@ -157,7 +157,7 @@ export default function ReziAlternativePage() {
       theirPlanLabel="Rezi Pro"
       theirPrice="$29/mo"
       theirPriceNote="ATS-focused resume builder"
-      intro="Rezi is built specifically around ATS optimisation, and the Rezi Score with its keyword targeting is a focused, well-executed take on that problem. Unlike design-led builders it treats machine readability as the primary goal, which is the right instinct. It also includes AI interviews on the Pro plan."
+      intro="Rezi is built around ATS optimisation, with the Rezi Score for keyword targeting and AI interviews on the Pro plan."
       positioning="Preciprocal covers the same ATS ground and adds voice mock interviews with a multi-agent panel, a study planner, debrief journal and application tracking, at $9.99/mo against Rezi Pro at $29/mo."
       verdictTheirs="you want a tool narrowly focused on ATS resume optimisation with a clear score to optimise against, and the monthly price is acceptable."
       verdictOurs="you want ATS scoring plus deeper interview practice, tracking and outreach at roughly a third of the monthly cost."

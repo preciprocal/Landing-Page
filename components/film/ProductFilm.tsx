@@ -42,7 +42,7 @@ export default function ProductFilm({ title = "See Preciprocal in action", sub =
           initial={{ opacity: 0 }} animate={on ? { opacity: 1 } : undefined} transition={{ duration: 1.6, ease: "easeOut" }} />
       </div>
 
-      <div className="mx-auto max-w-[1200px] px-6">
+      <div className="mx-auto max-w-[1400px] px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
           <h2 className={H2}><BlurWords text={title} on={on} /></h2>
           <p className={cn(LEAD, "mt-4")}><BlurWords text={sub} on={on} delay={0.35} /></p>

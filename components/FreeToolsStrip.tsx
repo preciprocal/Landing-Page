@@ -86,7 +86,7 @@ export default function FreeToolsStrip() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="border-t border-white/[0.04] px-6 py-20 sm:px-10 lg:px-16">
-        <div className="mx-auto w-full max-w-[1200px]">
+        <div className="mx-auto w-full max-w-[1400px]">
           <div className="mb-10 text-center sm:mb-12">
             <p className={`mb-3 ${LABEL} text-emerald-300`}>Free, no account needed</p>
             <h2 className={`${H2} mb-4`}>

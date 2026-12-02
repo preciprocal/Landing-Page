@@ -23,7 +23,7 @@ import {
 export default function Pricing() {
   return (
     <section id="pricing" className="relative">
-      <div className="max-w-[1100px] mx-auto px-6 py-20">
+      <div className="mx-auto max-w-[1400px] px-6 py-20">
         <GlowDivider />
 
         <RevealOnScroll className="text-center mb-16 mt-10">

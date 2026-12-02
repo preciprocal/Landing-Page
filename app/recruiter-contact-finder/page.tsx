@@ -98,10 +98,10 @@ export default function RecruiterContactFinderPage() {
       demo="job-tracker"
       film={<RecruiterContactFinderFilm />}
       canonicalPath="/recruiter-contact-finder"
-      badge="Free, 2 lookups per month"
+      badge="Free, 2 a month"
       h1="Recruiter contact finder"
-      h1Accent="find the right person to email"
-      subhead="An email to the hiring manager arrives with your name on it, not in a pile of applications. Find who to contact and verify the address before you send."
+      h1Accent="find who to email"
+      subhead="Find recruiter and hiring manager emails at the company you applied to, with how sure the source is of each one."
       ctaTool="contact-finder"
       ctaLabel="Find a contact free"
       ctaMicrocopy="2 free lookups/month · Verified addresses · No credit card"

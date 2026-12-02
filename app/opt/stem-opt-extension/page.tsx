@@ -78,7 +78,7 @@ export default function StemOptPage() {
       description={DESCRIPTION}
       h1="The STEM OPT extension"
       h1Accent="eligibility, rules and deadlines"
-      intro="If your degree is on the DHS STEM list, you can extend OPT by 24 months. The extension comes with stricter rules than regular OPT: an E-Verify employer, a signed training plan, and reports to your DSO every six months."
+      intro="If your degree is on the DHS STEM list, you can extend OPT by 24 months under stricter rules than regular OPT."
       keyFacts={[
         { value: "24 months", label: "Length of the extension" },
         { value: "150", label: "Total unemployment days, OPT plus STEM" },

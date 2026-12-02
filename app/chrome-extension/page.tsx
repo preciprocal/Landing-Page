@@ -94,10 +94,10 @@ export default function ChromeExtensionPage() {
       accent="blue"
       demo="job-tracker"
       film={<ChromeExtensionFilm />}
-      badge="Free, works with the free plan"
+      badge="Free to use"
       h1="Preciprocal Chrome extension"
-      h1Accent="save any job in one click"
-      subhead="The reason people abandon their job tracking spreadsheet is data entry. Save a job from LinkedIn or any board with one click, full description included, ready to tailor against."
+      h1Accent="save jobs in one click"
+      subhead="Autofill applications without guessing sponsorship answers, spot ghost jobs and no-sponsorship posts, and save jobs to your tracker."
       ctaTool="chrome-extension"
       ctaLabel="Get the extension free"
       ctaMicrocopy="Free · Works with the free plan · No credit card"

@@ -107,14 +107,14 @@ export default function SupportPage() {
           badge={
             <>
               <LifeBuoy aria-hidden="true" className="h-3 w-3" />
-              Account, billing and technical help
+              Account and billing help
             </>
           }
           title="Stuck? "
           accent="Let's get you moving."
           subhead={
             <p>
-              Most fixes take a minute and are below. For anything else, open a ticket in the app and a person on the team replies.
+              Find quick fixes below, or open a ticket in the app and a person on the team replies.
             </p>
           }
         >

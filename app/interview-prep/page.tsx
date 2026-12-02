@@ -110,15 +110,15 @@ export default function InterviewPrepIndexPage() {
             }
           >
             {/* Jump list of sectors */}
-            <nav aria-label="Jump to a sector" className="flex flex-wrap gap-2">
+            <nav aria-label="Jump to a sector" className="flex max-w-4xl flex-wrap justify-center gap-2">
               {grouped.map(({ tier, companies }) => (
                 <a
                   key={tier}
                   href={`#${tierId(tier)}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[12px] text-slate-300 transition-colors hover:border-accent/40 hover:text-white focus-visible:border-accent focus-visible:text-white focus-visible:outline-none font-medium"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-white focus-visible:bg-white/[0.05] focus-visible:text-white focus-visible:outline-none"
                 >
                   {tier}
-                  <span className="font-mono text-[11px] text-slate-500 group-hover:text-accent-soft">{pad2(companies.length)}</span>
+                  <span className="tabular-nums text-[12px] text-slate-500">{companies.length}</span>
                 </a>
               ))}
             </nav>
@@ -139,7 +139,7 @@ export default function InterviewPrepIndexPage() {
                 <section key={tier} id={tierId(tier)} className="scroll-mt-28">
                   <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-white/[0.06] pb-3">
                     <h2 className="text-xl font-semibold leading-snug tracking-[-0.02em] text-white sm:text-2xl">{tier}</h2>
-                    <span className="font-mono text-[11px] text-slate-600">{pad2(companies.length)}</span>
+                    <span className="text-[12px] tabular-nums text-slate-500">{companies.length} guide{companies.length !== 1 ? "s" : ""}</span>
                   </div>
                   <RevealGroup className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
                     {companies.map((company, i) => {

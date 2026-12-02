@@ -71,7 +71,7 @@ export default function ContactPage() {
           accent="Talk to us."
           subhead={
             <p>
-              Ideas, feedback, partnerships or press: email goes straight to the people who build Preciprocal, and we read every one.
+              Email the people who build Preciprocal about ideas, feedback, partnerships or press.
             </p>
           }
         />

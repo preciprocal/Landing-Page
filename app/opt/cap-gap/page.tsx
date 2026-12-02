@@ -75,8 +75,8 @@ export default function CapGapPage() {
       headline="Cap-Gap Extension: Staying in Status from OPT to H-1B"
       description={DESCRIPTION}
       h1="The cap-gap extension"
-      h1Accent="from OPT to H-1B, now to April 1"
-      intro="If your OPT ends before your H-1B starts on October 1, cap-gap can keep you in status and working in between. Since 2025 it lasts until April 1, which also covers petitions that are still pending when the fiscal year begins."
+      h1Accent="from OPT to H-1B"
+      intro="If your OPT ends before your H-1B starts, cap-gap can keep you in status and working, now up to April 1."
       keyFacts={[
         { value: "April 1", label: "When cap-gap now ends (was October 1)" },
         { value: "Jan 17, 2025", label: "When the change took effect" },

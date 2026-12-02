@@ -335,7 +335,7 @@ export default function TermsPage() {
           subhead={
             <>
               <p>
-                Please read these Terms carefully before using Preciprocal. By using the Service, you agree to be bound by these Terms.
+                By using Preciprocal, you agree to be bound by these Terms, so please read them carefully.
               </p>
               <p className="mt-4 font-mono text-[13px] text-slate-400">
                 Last updated: November 20, 2026. Effective date: November 20, 2026.

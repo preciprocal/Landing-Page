@@ -157,7 +157,7 @@ export default function EnhancvAlternativePage() {
       theirPlanLabel="Enhancv Pro"
       theirPrice="$39/mo"
       theirPriceNote="Resume builder and checker"
-      intro="Enhancv produces some of the best-looking resumes of any builder, and its content checks go beyond formatting into whether your bullets actually say anything. Its resume checker is a real tool rather than a lead magnet, and the seven-day full-access trial lets you evaluate it properly."
+      intro="Enhancv builds some of the best-looking resumes available, with content checks on your bullets and a seven-day full-access trial."
       positioning="Preciprocal covers ATS scoring and resume work and adds voice mock interviews, a study planner, cover letters and application tracking, at $9.99/mo against Enhancv Pro at $39/mo."
       verdictTheirs="resume quality and design are your priority, you want detailed content feedback on the document itself, and you have interview prep covered."
       verdictOurs="you want per-posting ATS scoring plus interview practice and tracking in one subscription at a lower monthly price."

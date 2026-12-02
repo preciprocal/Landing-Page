@@ -157,7 +157,7 @@ export default function BigInterviewAlternativePage() {
       theirPlanLabel="Big Interview"
       theirPrice="$39/mo"
       theirPriceNote="Interview curriculum and practice"
-      intro="Big Interview is a structured interview preparation platform built around a video curriculum, practice sessions with recording, and answer frameworks. Its curriculum is genuinely well organised, and it is frequently available free through university career centres and public libraries, which is worth checking before you pay for anything."
+      intro="Big Interview teaches interviews through a video curriculum and recorded practice, and is often free through university career centres and libraries."
       positioning="Preciprocal offers voice-based mock interviews with a multi-agent panel alongside ATS resume scoring, cover letters, tracking and a study planner, at $9.99/mo."
       verdictTheirs="you want a structured taught curriculum rather than practice reps, you learn well from video lessons, or your school gives you access at no cost."
       verdictOurs="you want realistic interview reps with follow-up questions and scoring, plus resume and application tooling in the same subscription."

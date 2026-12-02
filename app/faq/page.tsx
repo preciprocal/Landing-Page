@@ -114,14 +114,14 @@ export default function FAQPage() {
           accent="questions"
           subhead={
             <p>
-              Can&apos;t find what you&apos;re looking for?{" "}
+              Short answers to common questions, and if yours is not here,{" "}
               <a
                 href="mailto:support@preciprocal.com"
                 className="text-accent-soft underline decoration-accent/40 underline-offset-4 transition-colors hover:text-white"
               >
-                Email support
+                email support
               </a>{" "}
-              and we respond within 24 hours.
+              for a reply within 24 hours.
             </p>
           }
           aside={

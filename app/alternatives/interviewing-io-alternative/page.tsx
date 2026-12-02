@@ -157,7 +157,7 @@ export default function InterviewingIoAlternativePage() {
       theirPlanLabel="interviewing.io"
       theirPrice="~$179+/session"
       theirPriceNote="Human engineers, per session"
-      intro="interviewing.io is a genuinely different product and in one important respect a better one: you practise with real engineers from companies like Google and Meta, anonymously, and get feedback from someone who has actually conducted these interviews. For senior engineers preparing for a specific FAANG loop, that signal is hard to replicate."
+      intro="interviewing.io pairs you anonymously with real engineers from companies like Google and Meta for feedback from people who run these interviews."
       positioning="Preciprocal offers AI practice at $9.99/mo rather than per-session human interviews. It is a volume-and-cost trade against fidelity, and which one you want depends on your stage and budget."
       verdictTheirs="you are targeting a senior engineering role at a top company, need feedback from someone who has run those loops, and the per-session cost is affordable for you."
       verdictOurs="you need many repetitions rather than a few high-fidelity ones, you are earlier in your career, or per-session pricing puts human mocks out of reach."

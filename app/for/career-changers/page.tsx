@@ -137,7 +137,7 @@ export default function CareerChangersPage() {
       badge="For career changers"
       h1="Changing careers?"
       h1Accent="Make your experience translate"
-      subhead="Your skills transfer; your job titles do not. Preciprocal helps you rewrite your experience for the new field and practise the story until hiring managers see the fit."
+      subhead="Rewrite your experience for the new field and practise the story until hiring managers see the fit."
       ctaTool="resume-tailoring"
       ctaLabel="Start free"
       ctaMicrocopy="Free plan · No credit card"

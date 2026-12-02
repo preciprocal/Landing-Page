@@ -79,8 +79,8 @@ export default function UnemploymentCalculatorPage() {
       headline="OPT Unemployment Day Calculator, and How to Stop the Clock"
       description={DESCRIPTION}
       h1="OPT unemployment calculator"
-      h1Accent="and how to stop the clock"
-      intro="Every day on OPT without qualifying work counts against a fixed limit: 90 days on post-completion OPT, 150 in total with STEM OPT. Count where you stand, then see which work stops the count."
+      h1Accent="how to stop the clock"
+      intro="Count your OPT unemployment days against the 90-day limit, or 150 in total with STEM OPT, and see which work stops the count."
       keyFacts={[
         { value: "90", label: "Unemployment days on post-completion OPT" },
         { value: "150", label: "Total with a STEM OPT extension" },

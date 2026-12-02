@@ -17,7 +17,7 @@ import { PreferredSourceCallout } from "@/components/PreferredSourceBadge";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { BLOG_POSTS, APP_URL } from "@/lib/constants";
 import Chevron from "@/components/Chevron";
-import { PAD, INNER, GRID_BG, BTN_PRIMARY, PageHero, SectionHead, pad2, SECTION, PANEL, PILL, LABEL, SMALL } from "@/components/page/Layout";
+import { PAD, INNER, GRID_BG, BTN_PRIMARY, PageHero, SectionHead, pad2, SECTION, PANEL, LABEL, SMALL } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
@@ -102,12 +102,12 @@ export default function BlogIndexPage() {
           }
         >
           {categories.length > 1 && (
-            <nav aria-label="Blog categories" className="flex flex-wrap gap-2">
+            <nav aria-label="Blog categories" className="flex max-w-4xl flex-wrap justify-center gap-2">
               {categories.map((cat) => (
                 <a
                   key={cat}
                   href={`#${catId(cat)}`}
-                  className={`${PILL} border-white/[0.08] bg-white/[0.03] text-slate-400 transition-colors hover:border-accent/40 hover:text-white focus-visible:border-accent/60 focus-visible:text-white focus-visible:outline-none`}
+                  className="inline-flex h-9 items-center rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-white focus-visible:bg-white/[0.05] focus-visible:text-white focus-visible:outline-none"
                 >
                   {cat}
                 </a>

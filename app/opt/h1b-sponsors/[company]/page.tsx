@@ -79,9 +79,13 @@ export default async function SponsorPage({ params }: Props) {
   const evDate = longDate(profile.everifySourceUpdated);
   const h1bDate = longDate(profile.h1bDataThrough);
 
+  // The record in one sentence: the hero lead, and the start of the answer.
+  const lead = sponsors
+    ? `USCIS records show ${fmt(t0.approvals)} H-1B workers approved for ${name} in ${fy(t0.year)}${t1 ? ` and ${fmt(t1.approvals)} in ${fy(t1.year)}` : ""}.`
+    : `USCIS records show no H-1B approvals for ${name} under the filing names on this page in ${fy(t0.year)}${t1 ? ` or ${fy(t1.year)}` : ""}.`;
   const answer = sponsors
-    ? `Yes. USCIS records show ${fmt(t0.approvals)} H-1B workers approved for ${name} in ${fy(t0.year)}${t1 ? ` and ${fmt(t1.approvals)} in ${fy(t1.year)}` : ""}. Whether it sponsors a particular role is the employer's decision, so ask the recruiter early.`
-    : `USCIS records show no H-1B approvals for ${name} under the filing names on this page in ${fy(t0.year)}${t1 ? ` or ${fy(t1.year)}` : ""}. It may file under another legal name, so check with the employer lookup and ask the recruiter.`;
+    ? `Yes. ${lead} Whether it sponsors a particular role is the employer's decision, so ask the recruiter early.`
+    : `${lead} It may file under another legal name, so check with the employer lookup and ask the recruiter.`;
 
   const stemAnswer =
     ev.state === "enrolled" || ev.state === "ending"
@@ -116,7 +120,7 @@ export default async function SponsorPage({ params }: Props) {
       description={faqs[0].a}
       h1={`Does ${name}`}
       h1Accent="sponsor H-⁠1B?"
-      intro={`${answer.replace(/^Yes\. /, "")} Below: every year on record and whether ${name} can hire you on STEM OPT.`}
+      intro={lead}
       badge={<span>USCIS records{h1bDate ? `, through ${h1bDate}` : ""}</span>}
       disclaimer="Independent reference, not affiliated with USCIS or the Department of Homeland Security. For general information, not legal advice."
       sourcesTitle="Data and references"

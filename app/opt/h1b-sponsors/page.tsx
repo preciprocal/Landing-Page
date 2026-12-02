@@ -95,7 +95,7 @@ export default async function H1bSponsorsPage() {
       description={DESCRIPTION}
       h1="Companies that sponsor"
       h1Accent="H-⁠1B visas"
-      intro={`${rows.length} large US employers ranked by H-1B workers approved in ${fy(year)}, with how many were new hires and whether each can hire you on STEM OPT. Open any employer for every year on record.`}
+      intro={`${rows.length} large US employers ranked by H-1B workers approved in ${fy(year)}, with new hires and whether each can hire you on STEM OPT.`}
       badge={<span>USCIS records{h1bDate ? `, through ${h1bDate}` : ""}</span>}
       disclaimer="Independent reference, not affiliated with USCIS or the Department of Homeland Security. For general information, not legal advice."
       sourcesTitle="Data and references"

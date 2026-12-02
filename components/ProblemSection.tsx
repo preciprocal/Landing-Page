@@ -62,7 +62,7 @@ const FACTS = [
 export default function ProblemSection() {
   return (
     <section className="relative overflow-hidden py-20">
-      <div className="relative z-10 mx-auto max-w-4xl px-6">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-6">
         <GlowDivider />
 
         <RevealOnScroll className="mb-14 mt-10 text-center">
@@ -79,7 +79,7 @@ export default function ProblemSection() {
           />
         </RevealOnScroll>
 
-        <StaggerChildren className="space-y-3">
+        <StaggerChildren className="grid gap-3 lg:grid-cols-2">
           {FACTS.map((f, i) => (
             <StaggerItem key={f.stat}>
               {/* The card, not the stripe, watches the viewport: a stripe at

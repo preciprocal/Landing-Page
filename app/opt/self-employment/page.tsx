@@ -77,8 +77,8 @@ export default function SelfEmploymentPage() {
       headline="Self-Employment on OPT, STEM OPT and H-1B: What Is Allowed"
       description={DESCRIPTION}
       h1="Self-employment on OPT, STEM OPT and H-1B"
-      h1Accent="when you can work for yourself"
-      intro="The same question has three different answers. On regular OPT you can run your own business. On STEM OPT you generally cannot be your own employer. On H-1B your company can sponsor you, under tighter limits."
+      h1Accent="when it is allowed"
+      intro="Regular OPT allows your own business, STEM OPT generally does not, and on H-1B your company can sponsor you under tighter limits."
       keyFacts={[
         { value: "Yes", label: "Self-employment on post-completion OPT" },
         { value: "Generally no", label: "Self-employment on STEM OPT" },

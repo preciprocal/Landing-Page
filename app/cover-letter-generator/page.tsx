@@ -163,11 +163,10 @@ export default function CoverLetterGeneratorPage() {
           sceneOnMobile
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Cover Letter Generator" }]}
           title="AI Cover Letter Generator: "
-          accent="From your resume, in your voice."
+          accent="Your resume, your voice."
           subhead={
             <p>
-              Paste a job description and get a letter that matches your resume to the role and sounds like
-              you, not a template. <strong className="font-semibold text-slate-200">2 free cover letters a month, no card.</strong>
+              Paste a job description and get a cover letter that matches your resume to the role and sounds like you.
             </p>
           }
           ctaHref={`${APP_URL}/sign-up`}

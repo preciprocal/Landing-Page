@@ -377,7 +377,7 @@ export function PageHero({
           </div>
         )}
         {children && (
-          <div className="mt-12 animate-fade-up opacity-0" style={{ animationDelay: "200ms" }}>
+          <div className={`mt-10 animate-fade-up opacity-0 ${centred ? "flex justify-center" : ""}`} style={{ animationDelay: "200ms" }}>
             {children}
           </div>
         )}

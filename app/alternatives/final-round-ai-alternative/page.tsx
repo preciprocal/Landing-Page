@@ -134,8 +134,8 @@ export default function FinalRoundAIAlternativePage() {
           accent="in 2026"
           subhead={
             <p>
-              Final Round AI is a solid interview prep tool.{" "}
-              <strong className="font-semibold text-slate-200">Preciprocal</strong> covers interviews plus your resume,
+              Final Round AI covers interview prep, while{" "}
+              <strong className="font-semibold text-slate-200">Preciprocal</strong> adds your resume,
               cover letters and applications at $9.99/mo.
             </p>
           }

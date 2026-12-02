@@ -77,7 +77,7 @@ export default function HowToApplyPage() {
       description={DESCRIPTION}
       h1="How to apply for OPT"
       h1Accent="every date and deadline"
-      intro="Applying for OPT means two steps against two clocks: your DSO's recommendation, then Form I-765 with USCIS inside a fixed window. Put in your program end date to see yours."
+      intro="Enter your program end date to see your OPT filing window, from your DSO's recommendation to Form I-765 with USCIS."
       keyFacts={[
         { value: "90 days", label: "Earliest filing before your program ends" },
         { value: "60 days", label: "Latest filing after your program ends" },

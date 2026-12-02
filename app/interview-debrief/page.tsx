@@ -102,7 +102,7 @@ export default function InterviewDebriefPage() {
       badge="Free, unlimited debriefs"
       h1="Interview debrief journal"
       h1Accent="learn from every interview"
-      subhead="Almost no company tells you why you were rejected. Your own notes are the only feedback you will ever get, and they are worthless if you write them three days later."
+      subhead="Write up each interview while it is fresh, because your own notes are the only feedback most companies give."
       ctaTool="interview-debrief"
       ctaLabel="Start a debrief free"
       ctaMicrocopy="Unlimited free debriefs · Guided prompts · No credit card"

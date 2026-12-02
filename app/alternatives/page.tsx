@@ -110,17 +110,16 @@ export default function AlternativesIndexPage() {
           accent="comparisons"
           subhead={
             <p>
-              Honest comparisons against the {total} tools people most often weigh up alongside Preciprocal,
-              each saying what the other tool does better. Pricing checked September 2026.
+              Honest comparisons with the {total} tools people most often weigh up against Preciprocal, including what each does better.
             </p>
           }
           aside={
-            <nav aria-label="Jump to a category" className="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.02] p-1">
+            <nav aria-label="Jump to a category" className="flex max-w-4xl flex-wrap justify-center gap-2">
               {GROUPS.map(({ group, items }) => (
                 <a
                   key={group}
                   href={`#${groupId(group)}`}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-white"
                 >
                   {group}
                   <span className="tabular-nums text-[12px] text-slate-500">{items.length}</span>

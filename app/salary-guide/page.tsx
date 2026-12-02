@@ -11,13 +11,13 @@
  */
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Directory, DirectoryJump, type DirectoryGroup } from "@/components/page/Directory";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ALL_ROLES, ROLE_DISPLAY, ALL_ROLE_CATEGORIES, APP_URL } from "@/lib/constants";
 import Chevron from "@/components/Chevron";
-import { PAD, INNER, BTN_PRIMARY, PageHero, CtaPanel } from "@/components/page/Layout";
+import { PAD, BTN_PRIMARY, PageHero, CtaPanel } from "@/components/page/Layout";
 import { Reveal } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
@@ -39,6 +39,10 @@ export default function SalaryGuideIndexPage() {
     category: cat,
     roles: ALL_ROLES.filter((r) => ROLE_DISPLAY[r]?.category === cat),
   })).filter((g) => g.roles.length > 0);
+  const groups: DirectoryGroup[] = grouped.map(({ category, roles }) => ({
+    label: category,
+    items: roles.filter((r) => ROLE_DISPLAY[r]).map((r) => ({ href: `/salary-guide/${r}`, name: ROLE_DISPLAY[r].name, icon: ROLE_DISPLAY[r].icon })),
+  }));
 
   return (
     <div data-accent="amber" className="min-h-screen bg-[#050810]">
@@ -59,46 +63,11 @@ export default function SalaryGuideIndexPage() {
               Pay ranges, equity, total compensation and negotiation scripts for every major career path.
             </p>
           }
-          aside={
-            <p className="font-mono text-[13px] tabular-nums text-slate-500">
-              {ALL_ROLES.length} roles across {ALL_ROLE_CATEGORIES.length} industries
-            </p>
-          }
-        />
+        >
+          <DirectoryJump groups={groups} />
+        </PageHero>
 
-        {/* Role directory: one open list per category */}
-        <section className={`${PAD} pb-20`}>
-          <div className={`${INNER} space-y-14 border-t border-white/[0.05] pt-16`}>
-            {grouped.map(({ category, roles }) => (
-              <section key={category}>
-                <h2 className="mb-3 flex items-baseline gap-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-white sm:text-2xl">
-                  {category}
-                  <span className="text-[15px] font-normal text-slate-500">
-                    {roles.length} guide{roles.length !== 1 ? "s" : ""}
-                  </span>
-                </h2>
-                <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {roles.map((role) => {
-                    const display = ROLE_DISPLAY[role];
-                    if (!display) return null;
-                    return (
-                      <li key={role} className="border-b border-white/[0.05]">
-                        <Link
-                          href={`/salary-guide/${role}`}
-                          className="group flex items-center gap-3 py-3 text-[15px] text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none"
-                        >
-                          <span aria-hidden="true" className="text-[15px]">{display.icon}</span>
-                          <span className="min-w-0 flex-1 truncate">{display.name}</span>
-                          <Chevron className="text-slate-600 group-hover:text-slate-300" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </section>
+        <Directory groups={groups} cta="Salary guide" />
 
         {/* CTA */}
         <section className={`${PAD} pb-24 pt-4`}>

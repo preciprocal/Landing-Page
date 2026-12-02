@@ -109,10 +109,10 @@ export default function FreeATSCheckerPage() {
       canonicalPath="/free-ats-checker"
       accent="blue"
       visual={<AtsCheckerVisual />}
-      badge="Free, no sign-up to see your score"
+      badge="Free, no sign-up"
       h1="Free ATS resume checker"
       h1Accent="your score and top fixes"
-      subhead="Upload your resume and get an honest score out of 100 across five dimensions, with the fixes that will move it most and the rewrites to paste in. Scored the way recruiters read, not padded to make you feel good."
+      subhead="Upload your resume for an honest score out of 100 across five dimensions, with the fixes that will move it most."
       ctaTool="ats-checker"
       ctaLabel="Get the full report free"
       ctaMicrocopy="Free account · 2 resume analyses a month · No credit card"

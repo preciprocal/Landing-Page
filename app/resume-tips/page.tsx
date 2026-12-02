@@ -12,13 +12,13 @@
  */
 
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Directory, DirectoryJump, type DirectoryGroup } from "@/components/page/Directory";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ALL_ROLES, ROLE_DISPLAY, ALL_ROLE_CATEGORIES } from "@/lib/constants";
 import Chevron from "@/components/Chevron";
-import { PAD, INNER, BTN_PRIMARY, PageHero, CtaPanel, pad2 } from "@/components/page/Layout";
+import { PAD, BTN_PRIMARY, PageHero, CtaPanel } from "@/components/page/Layout";
 import { Reveal } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
@@ -36,13 +36,16 @@ export const metadata: Metadata = {
 };
 
 /** Anchor id for a category band. */
-const catId = (cat: string) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
 
 export default function ResumeTipsIndexPage() {
   const grouped = ALL_ROLE_CATEGORIES.map((cat) => ({
     category: cat,
     roles: ALL_ROLES.filter((r) => ROLE_DISPLAY[r]?.category === cat),
   })).filter((g) => g.roles.length > 0);
+  const groups: DirectoryGroup[] = grouped.map(({ category, roles }) => ({
+    label: category,
+    items: roles.filter((r) => ROLE_DISPLAY[r]).map((r) => ({ href: `/resume-tips/${r}`, name: ROLE_DISPLAY[r].name, icon: ROLE_DISPLAY[r].icon })),
+  }));
 
   return (
     <div data-accent="emerald" className="min-h-screen overflow-x-hidden bg-[#050810]">
@@ -65,63 +68,11 @@ export default function ResumeTipsIndexPage() {
               ATS keywords, bullet formulas and before-and-after examples for every role.
             </p>
           }
-          aside={
-            <p className="text-[15px] text-slate-500">
-              <span className="text-3xl font-semibold tracking-[-0.02em] text-white">{ALL_ROLES.length}</span> roles across{" "}
-              <span className="text-3xl font-semibold tracking-[-0.02em] text-white">{ALL_ROLE_CATEGORIES.length}</span> industries
-            </p>
-          }
         >
-          <nav aria-label="Jump to a category">
-            <ul className="flex flex-wrap gap-2">
-              {grouped.map(({ category, roles }) => (
-                <li key={category}>
-                  <a
-                    href={`#${catId(category)}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-[12px] text-slate-300 transition-colors hover:border-accent/40 hover:text-white focus-visible:border-accent focus-visible:outline-none font-medium"
-                  >
-                    {category}
-                    <span className="font-mono text-[11px] text-slate-500">{pad2(roles.length)}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <DirectoryJump groups={groups} />
         </PageHero>
 
-        {/* Role directory: one open list per category */}
-        <section className={`${PAD} pb-20`}>
-          <div className={`${INNER} space-y-14 border-t border-white/[0.05] pt-16`}>
-            {grouped.map(({ category, roles }) => (
-              <section key={category} id={catId(category)} className="scroll-mt-24">
-                <h2 className="mb-3 flex items-baseline gap-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-white sm:text-2xl">
-                  {category}
-                  <span className="text-[15px] font-normal text-slate-500">
-                    {roles.length} guide{roles.length !== 1 ? "s" : ""}
-                  </span>
-                </h2>
-                <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {roles.map((role) => {
-                    const display = ROLE_DISPLAY[role];
-                    if (!display) return null;
-                    return (
-                      <li key={role} className="border-b border-white/[0.05]">
-                        <Link
-                          href={`/resume-tips/${role}`}
-                          className="group flex items-center gap-3 py-3 text-[15px] text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none"
-                        >
-                          <span aria-hidden="true" className="text-[15px]">{display.icon}</span>
-                          <span className="min-w-0 flex-1 truncate">{display.name}</span>
-                          <Chevron className="text-slate-600 group-hover:text-slate-300" />
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </section>
+        <Directory groups={groups} cta="Resume tips" />
 
         {/* CTA */}
         <section className={`pb-24 pt-4 ${PAD}`}>

@@ -152,7 +152,7 @@ export default function SimplifyAlternativePage() {
       theirPlanLabel="Simplify+"
       theirPrice="$39.99/mo"
       theirPriceNote="Autofill plus AI tailoring"
-      intro="Simplify's free tier is a strong offer: unlimited application autofill, job matching and tracking without paying anything. The autofill removes a genuinely tedious part of applying, and the job matching surfaces roles, which is something Preciprocal does not attempt at all."
+      intro="Simplify's free tier offers unlimited application autofill, job matching and tracking without paying anything."
       positioning="Preciprocal fills application forms too, free on every plan, so the difference is not autofill. It is everything around the application: ATS resume scoring against specific postings, voice mock interviews, cover letters, tracking and outreach at $9.99/mo, against Simplify+ at $39.99/mo."
       verdictTheirs="you want job matching and discovery, which we do not offer, and their free tier covers autofill, matching and tracking without paying anything."
       verdictOurs="you want the application to be good rather than fast, and you need interview preparation, since volume of untailored applications is the weakest strategy in a competitive market."

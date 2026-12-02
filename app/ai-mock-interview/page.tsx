@@ -181,11 +181,10 @@ export default function AIMockInterviewPage() {
           sceneOnMobile
           breadcrumb={[{ label: "Home", href: "/" }, { label: "AI Mock Interview" }]}
           title="AI Mock Interview Practice: "
-          accent="Realistic. Instant. Free to Start."
+          accent="Free to Start."
           subhead={
             <p>
-              Practise with a realistic voice panel for any role or company, scored across 5 dimensions.
-              Built for <strong className="font-semibold text-slate-200">students and new grads</strong>, with exactly what to fix before the real thing.
+              Practise with a realistic voice panel for any role or company, scored across 5 dimensions with exactly what to fix.
             </p>
           }
           ctaHref={`${APP_URL}/sign-up`}

@@ -101,7 +101,7 @@ export default function JobApplicationTrackerPage() {
       badge="Free, unlimited jobs"
       h1="Free job application tracker"
       h1Accent="stop losing track of applications"
-      subhead="Thirty applications in, nobody remembers who they contacted, what they applied for, or which company has gone quiet. One pipeline with stages, follow-ups, and the original job description attached."
+      subhead="Keep every application in one pipeline with stages, follow-ups and the original job description attached."
       ctaTool="job-tracker"
       ctaLabel="Start tracking free"
       ctaMicrocopy="Unlimited jobs free · Chrome extension included · No credit card"

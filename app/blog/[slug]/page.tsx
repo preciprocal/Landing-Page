@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { BLOG_POSTS } from "@/lib/constants";
@@ -12,7 +13,7 @@ import ReadingProgress from "@/components/page/ReadingProgress";
 /**
  * app/blog/[slug]/page.tsx
  *
- * Blog post template. The article stays at reading width (max-w-3xl),
+ * Blog post template. The article uses the full content column,
  * beside a sticky aside (CTA, more posts) on the left on wide screens; on
  * phones the aside follows the article.
  */
@@ -321,7 +322,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           font-weight: 400;
           text-wrap: pretty;
         }
-        .prose-article > :is(p, ul, ol, blockquote, h2, h3) { max-width: 70ch; }
+        .prose-article > :is(p, ul, ol, blockquote, h2, h3) { max-width: none; }
         .prose-article p { margin: 0 0 1.4rem; }
         .prose-article h2 {
           position: relative;
@@ -394,7 +395,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           line-height: 1.75;
         }
         .prose-article blockquote strong { color: rgb(var(--accent-soft)); }
-        .prose-article hr { max-width: 70ch; }
+        .prose-article hr { max-width: none; }
         .prose-article table { font-variant-numeric: tabular-nums; }
         .prose-article thead th { color: rgb(var(--accent-soft)); border-bottom-color: rgb(var(--accent) / 0.3); }
       `}</style>
@@ -416,7 +417,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         <header className={`relative overflow-hidden pb-12 pt-12 sm:pt-14 ${PAD}`}>
           <HeroBackdrop />
           <div className={`relative ${INNER}  ${COLUMNS}`}>
-            <div className="max-w-[860px] animate-fade-up opacity-0 lg:col-start-2">
+            <div className="animate-fade-up opacity-0 lg:col-start-2">
               {/* Meta row */}
               <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className={`${PILL} border-accent/25 bg-accent-deep/[0.08] text-accent-soft`}>
@@ -434,9 +435,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
               {/* Author row */}
               <div className="mt-8 flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/30 bg-accent-deep/20 text-[13px] font-semibold text-accent-soft">
-                  P
-                </div>
+<Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9 rounded-[10px]" />
                 <div>
                   <p className="text-[15px] font-medium text-slate-300">Preciprocal Team</p>
                   <p className="text-[13px] text-slate-600">preciprocal.com</p>
@@ -450,7 +449,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <div className={`${INNER}  ${COLUMNS}`}>
 
             {/* Main column, kept at reading width */}
-            <article className="min-w-0 max-w-[860px] lg:col-start-2 lg:row-start-1">
+            <article className="min-w-0 lg:col-start-2 lg:row-start-1">
 
               {/* Article body rendered from markdown */}
               <div className="prose-article">

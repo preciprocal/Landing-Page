@@ -99,10 +99,10 @@ export default function ResumeTailoringPage() {
       demo="resume"
       film={<ResumeTailoringFilm />}
       canonicalPath="/resume-tailoring"
-      badge="Free, 2 analyses per month"
+      badge="Free, 2 a month"
       h1="Tailor your resume"
       h1Accent="to any job description"
-      subhead="The same resume scores 55 against one posting and 85 against another. Paste the job description, see exactly which terms you're missing, and get bullet-level rewrites you approve one by one."
+      subhead="Paste a job description to see which terms your resume is missing and approve bullet-level rewrites one by one."
       ctaTool="resume-tailoring"
       ctaLabel="Tailor my resume free"
       ctaMicrocopy="2 free analyses/month · Every change reviewable · No credit card"

@@ -144,8 +144,8 @@ export default function ResumeWordedAlternativePage() {
           accent="in 2026"
           subhead={
             <p>
-              Resume Worded gives solid line-by-line resume feedback.{" "}
-              <strong className="font-semibold text-slate-200">Preciprocal</strong> covers resume scoring plus
+              Resume Worded gives line-by-line resume feedback, while{" "}
+              <strong className="font-semibold text-slate-200">Preciprocal</strong> pairs resume scoring with
               interviews, cover letters and tracking at $9.99/mo.
             </p>
           }

@@ -133,7 +133,7 @@ export default function ThankYouEmailPage() {
       badge="Free tool, no sign-up"
       h1="Thank you email after an interview"
       h1Accent="written in under a minute"
-      subhead="Pick the interview stage, add one specific thing you talked about, and copy a short thank you email that does not read like a template. Runs in your browser, no account needed."
+      subhead="Pick the stage, add one detail you discussed, and copy a short thank you email that does not read like a template."
       ctaTool="mock-interview"
       ctaLabel="Practice your next round free"
       ctaMicrocopy="Free plan includes an AI mock interview · No credit card"

@@ -436,7 +436,7 @@ export default function PrivacyPage() {
           subhead={
             <>
               <p>
-                This Policy explains how Preciprocal collects, uses, and protects your personal information. Please read it carefully.
+                This Policy explains how Preciprocal collects, uses, and protects your personal information.
               </p>
               <p className="mt-4 font-mono text-[13px] text-slate-400">
                 Last updated: November 20, 2026. Effective date: November 20, 2026.

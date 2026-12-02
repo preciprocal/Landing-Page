@@ -157,7 +157,7 @@ export default function HuntrAlternativePage() {
       theirPlanLabel="Huntr Pro"
       theirPrice="$40/mo"
       theirPriceNote="Job tracker and AI resume tools"
-      intro="Huntr began as a job tracker and it is still the thing it does best. The board-based tracking is mature, and the free plan is unusually generous: unlimited resumes and tracking for up to 100 jobs, which covers a substantial search on its own without paying anything."
+      intro="Huntr is a mature board-based job tracker whose free plan covers unlimited resumes and tracking for up to 100 jobs."
       positioning="Preciprocal covers tracking alongside ATS resume scoring, voice mock interviews, cover letters and outreach at $9.99/mo, against Huntr Pro at $40/mo monthly."
       verdictTheirs="the free plan covers what you need, since 100 tracked jobs and unlimited resumes at no cost is a genuinely strong offer and hard to argue against."
       verdictOurs="you need interview preparation alongside tracking, or you were about to pay for Huntr Pro and want more scope for a quarter of the monthly price."

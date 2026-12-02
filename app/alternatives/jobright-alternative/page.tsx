@@ -185,7 +185,7 @@ export default function JobrightAlternativePage() {
       theirPlanLabel="Jobright Turbo"
       theirPrice="$39.99/mo"
       theirPriceNote="AI matching and autofill"
-      intro="Jobright is an AI job search copilot built around matching: it reads your resume, surfaces roles that fit, tailors your resume per listing and autofills the application through a Chrome extension. The matching engine is well regarded, the free tier is more useful than most paid tools, and the H1B sponsorship filter is genuinely distinctive."
+      intro="Jobright is an AI job search copilot built around matching, with resume tailoring, autofill and a distinctive H-1B sponsorship filter."
       positioning="Preciprocal does not compete on finding jobs. It covers what happens after you find one: ATS scoring against that specific posting, voice mock interviews, a study planner and a debrief journal, at $9.99/mo against Jobright Turbo at $39.99/mo."
       verdictTheirs="your bottleneck is finding relevant roles rather than converting them, you want application autofill, or you need the H1B sponsorship filter."
       verdictOurs="you already have a list of jobs worth applying to and keep losing at the interview, or the four-times price difference over a months-long search matters to you."

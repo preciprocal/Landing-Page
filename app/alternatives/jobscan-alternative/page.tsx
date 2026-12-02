@@ -141,8 +141,8 @@ export default function JobscanAlternativePage() {
           accent="in 2026"
           subhead={
             <p>
-              Jobscan does one thing well: ATS resume scanning, at $49.95/mo.{" "}
-              <strong className="font-semibold text-slate-200">Preciprocal</strong> covers ATS scoring plus
+              Jobscan does ATS resume scanning at $49.95/mo, while{" "}
+              <strong className="font-semibold text-slate-200">Preciprocal</strong> pairs ATS scoring with
               interviews, cover letters and tracking at $9.99/mo.
             </p>
           }

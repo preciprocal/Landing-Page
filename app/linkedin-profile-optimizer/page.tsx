@@ -107,10 +107,10 @@ export default function LinkedInProfileOptimizerPage() {
       demo="career-tools"
       film={<LinkedinProfileOptimizerFilm />}
       canonicalPath="/linkedin-profile-optimizer"
-      badge="Free, 2 optimisations per month"
+      badge="Free, 2 a month"
       h1="Free LinkedIn profile optimizer"
       h1Accent="get found by recruiters"
-      subhead="Recruiters search LinkedIn rather than browse it. Fix the headline, About and skills that decide whether you show up."
+      subhead="Fix the headline, About section and skills that decide whether you show up when recruiters search LinkedIn."
       ctaTool="linkedin-optimizer"
       ctaLabel="Optimise my profile free"
       ctaMicrocopy="2 free optimisations/month · No password required"

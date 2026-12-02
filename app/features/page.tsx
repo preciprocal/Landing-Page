@@ -247,7 +247,7 @@ export default function FeaturesPage() {
           title={
             <span className="block lg:text-[3.35rem] lg:leading-[1.06]">
               The job search asks for twelve different things.{" "}
-              <span className={`block pb-1 ${ACCENT_TEXT}`}>You get all of them here.</span>
+              <span className={`block pb-1 ${ACCENT_TEXT}`}>All twelve are here.</span>
             </span>
           }
           subhead={

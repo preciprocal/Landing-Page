@@ -329,8 +329,8 @@ export default async function CoverLetterExampleRolePage({
           title={<>{roleName} Cover Letter Example (2026)</>}
           subhead={
             <p>
-              A free {roleName} cover letter example with annotations: what to include, what to
-              avoid, and how to structure a letter that gets past ATS.
+              A free {roleName} cover letter example, annotated with what to include, what to avoid and how to
+              structure it for ATS.
             </p>
           }
           aside={

@@ -109,10 +109,10 @@ export default function InterviewQuestionPredictorPage() {
       canonicalPath="/interview-question-predictor"
       accent="violet"
       visual={<QuestionPredictorVisual />}
-      badge="Free AI tool, no sign-up"
+      badge="Free, no sign-up"
       h1="Paste a job description."
-      h1Accent="Get the 5 questions you'll be asked."
-      subhead="An AI reads the posting like the hiring manager who wrote it and predicts your most likely interview questions. Answer out loud to see your pace and filler words and get a score out of 10, free with no account."
+      h1Accent="Get your 5 likely questions."
+      subhead="AI reads the posting like the hiring manager who wrote it, predicts your likely questions and scores your spoken answers."
       ctaTool="question-predictor"
       ctaLabel="Practice in a free mock interview"
       ctaMicrocopy="Free plan includes an AI mock interview · No credit card"

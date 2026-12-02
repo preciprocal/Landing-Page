@@ -162,10 +162,10 @@ export default function InternationalStudentsPage() {
       accent="indigo"
       demo="resume"
       heroScene={<OptJourneyAd />}
-      badge="Built by students, for students"
+      badge="Built by students"
       h1="The job search for international students"
       h1Accent="built around the OPT clock"
-      subhead="On F-1 OPT you are counting unemployment days. Preciprocal helps you apply to fewer, better-targeted roles, track every one, and practise until interviews turn into offers."
+      subhead="Apply to fewer, better-targeted roles, track every one and practise interviews while your OPT unemployment days count."
       ctaTool="resume-tailoring"
       ctaLabel="Start free"
       ctaMicrocopy="Free plan · .edu email gets 1 month of Pro free"

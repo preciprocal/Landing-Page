@@ -149,7 +149,7 @@ export default function NewH1bRulesPage() {
       datePublished="2026-10-13"
       h1="New H-1B rules"
       h1Accent="what is actually in force"
-      intro="Much of what you read about H-1B is out of date within weeks. Every change, whether it applies today, and what it means if you are an F-1 student or hoping to be sponsored."
+      intro="Every recent H-1B change, whether it applies today, and what it means if you are on F-1 or hoping to be sponsored."
       rows={ROWS}
       ctaTool="mock-interview"
       bottomTitle="Rules you cannot control. Interviews you can."

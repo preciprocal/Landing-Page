@@ -157,7 +157,7 @@ export default function CareerflowAlternativePage() {
       theirPlanLabel="Careerflow Premium"
       theirPrice="$23.99/mo"
       theirPriceNote="LinkedIn and resume tools"
-      intro="Careerflow's strongest feature is its LinkedIn optimiser, and it is a legitimately good one. The tool scores your profile section by section and suggests keyword improvements, which is exactly the right approach given that recruiters search LinkedIn rather than browse it. Its free tier also covers more than most competitors offer."
+      intro="Careerflow's strongest feature is a good LinkedIn optimiser that scores your profile section by section, with a generous free tier."
       positioning="Preciprocal includes LinkedIn optimisation alongside ATS resume scoring, voice mock interviews, cover letters and job tracking at $9.99/mo, with mock interviews on the base paid tier rather than an upgrade."
       verdictTheirs="LinkedIn optimisation is your single priority and you want the most developed tool specifically for that, or the free tier already covers your needs."
       verdictOurs="you want LinkedIn optimisation as one part of a full pipeline, and you want mock interviews included rather than gated behind a higher tier."

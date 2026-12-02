@@ -65,7 +65,7 @@ export default function OptHubPage() {
       description={DESCRIPTION}
       h1="OPT for F-1 students"
       h1Accent="rules, dates, fees and tools"
-      intro="Optional Practical Training and the STEM extension, checked against USCIS, DHS and SEVP sources. Calculators for your filing window and unemployment days included."
+      intro="OPT and STEM OPT rules checked against USCIS, DHS and SEVP sources, with calculators for your filing window and unemployment days."
       keyFacts={[
         { value: "12 months", label: "OPT per education level" },
         { value: "+24 months", label: "STEM OPT extension" },
