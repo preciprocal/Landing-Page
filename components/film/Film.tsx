@@ -1,54 +1,73 @@
 "use client";
-// The homepage product film: about 54 seconds that play like a launch video.
-// A window of the Preciprocal app shows six screens from one student's search
-// (the OPT clock, adding a job and checking the employer, tailoring the
-// resume, the interview being scheduled, the AI interview panel, and the
-// feedback). Every scene opens on a calm wide shot, pushes in to its subject
-// while the rest of the window falls into shadow, plays its moment, and pulls
-// back out. A pointer moves on soft curves and clicks through the app. Key
-// figures lift out into a larger card, hold, and melt back into their row. It
-// ends on an end card (logo, headline, buttons), which dissolves into the
-// first wide shot as the film loops.
+// The product film player: plays a FilmDef (types.ts) like a launch video.
+// Every scene opens on a calm wide shot, pushes in to its subject while the
+// rest of the window falls into shadow, plays its moment, and pulls back out.
+// A pointer moves on soft curves and clicks through the app. Key figures lift
+// out into a larger card, hold, and melt back into their row. It ends on an
+// end card that dissolves into the first wide shot as the film loops.
 //
 // One requestAnimationFrame loop is the clock. Every frame it writes the
 // camera, spotlight, pointer, lifted cards and end card straight to the DOM as
-// transforms and opacity; React only hears about it ten times a second (the
-// screens' own small animations, the captions, the sidebar). It runs only
-// while the film is on screen, the tab is visible and nobody pressed pause.
-// With reduced motion it does not start on its own: it shows one still frame
-// and the play button.
+// transforms and opacity; React only hears about it ten times a second. It
+// runs only while the film is on screen, the tab is visible and nobody pressed
+// pause. With reduced motion it waits for Play.
 //
-// The engine is the one the Sectira homepage film uses (Desktop/Sectira,
-// components/marketing/fx/HeroDemo.tsx).
+// mode "player" shows captions, chapters, time and a pause button; "video"
+// plays on its own like a muted autoplay video, with captions and a progress
+// line but nothing to click.
+//
+// The engine is the Sectira homepage film's (Desktop/Sectira,
+// components/marketing/fx/HeroDemo.tsx), made generic.
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Play, Search, Bell } from "lucide-react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
+const DISPLAY_FONT = "[font-family:var(--font-satoshi),var(--font-inter),system-ui,sans-serif]";
 import { useSafeReducedMotion } from "@/components/page/useSafeReducedMotion";
-import { EndCard, LiftContent } from "./cards";
-import { NAV, STEPS, STILL_STEP, STUDENT, type NavKey } from "./data";
+import { EndCard } from "./cards";
+import { Sidebar, TopBar, type NavKey } from "./app-ui";
+import { satoshi } from "./fonts";
+import type { FilmDef, Frame } from "./types";
 import {
-  BEAT_MS, CANVAS, DISSOLVE, FADE_IN, IDENTITY, OUTRO, OUTRO_AWAY, OUTRO_BEATS, POINTS, SCENES, SCREEN_COUNT, STARTS, TOTAL,
-  canvasFor, clamp01, easeCam, easeOut, frameRect, liftAt, locate, pointerAt, viewAt, type CanvasKind, type Rect, type Shot, type View,
-} from "./film";
-import { EASE } from "./parts";
-import { SCREENS } from "./screens";
+  BEAT_MS, CANVAS, DISSOLVE, FADE_IN, IDENTITY, OUTRO_AWAY, OUTRO_BEATS,
+  canvasFor, clamp01, createTimeline, easeCam, easeOut, frameRect, liftAt, pointerAt, viewAt, type CanvasKind, type Rect, type Shot, type View,
+} from "./engine";
 
-const PAD = "p-5 pb-8";
-const LIFTS = SCENES.flatMap((s, scene) => s.lifts.map(l => ({ ...l, scene })));
+const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+
 const QUANTUM = 100;
 const SPOT_FADE = 48;
 const EDGE = 56;
 
 type Coarse = { scene: number; q: number; loop: number; dissolve: boolean };
-const STILL_COARSE: Coarse = { scene: STILL_STEP, q: 0, loop: 0, dissolve: false };
 type Env = { kind: CanvasKind; k: number; w: number; h: number; still: boolean; stillScene: number };
 
 const fmtTime = (ms: number) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
 const px = (n: number) => `${n.toFixed(2)}px`;
 
-export default function HeroFilm() {
+const MemoSidebar = memo(Sidebar);
+const MemoTopBar = memo(TopBar);
+
+/** Lays a screen out in its frame: inside the app's sidebar and top bar, or on its own. */
+function Framed({ frame, nav, children }: { frame: Frame; nav: NavKey; children: React.ReactNode }) {
+  if (frame === "bare") return <div className="h-full w-full">{children}</div>;
+  return (
+    <div className="flex h-full w-full">
+      <MemoSidebar active={nav} />
+      <div className="flex min-w-0 flex-1 flex-col bg-[#0f1011]">
+        <MemoTopBar />
+        <div className={cn("relative min-h-0 flex-1 overflow-hidden", frame === "app" && "p-6")}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: "player" | "video" }) {
+  const tl = useMemo(() => createTimeline(film.scenes), [film]);
+  const { scenes: SCENES, outro: OUTRO, screenCount: SCREEN_COUNT, starts: STARTS, total: TOTAL, locate } = tl;
+  const LIFTS = useMemo(() => SCENES.flatMap((s, scene) => s.lifts.map(l => ({ ...l, scene }))), [SCENES]);
+  const STILL_COARSE: Coarse = { scene: film.still, q: 0, loop: 0, dissolve: false };
+  const video = mode === "video";
   const rootRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -77,7 +96,7 @@ export default function HeroFilm() {
   const [started, setStarted] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
-  const [stillScene] = useState(STILL_STEP);
+  const [stillScene] = useState(film.still);
 
   const live = started;
   const still = !live;
@@ -86,7 +105,7 @@ export default function HeroFilm() {
   const local = still ? 0 : coarse.q;
   const S = SCENES[scene];
   const screen = Math.min(scene, SCREEN_COUNT - 1);
-  const step = STEPS[screen];
+  const step = film.screens[screen];
   const kind: CanvasKind = dims ? canvasFor(dims.w) : "wide";
   const cv = CANVAS[kind];
 
@@ -94,7 +113,7 @@ export default function HeroFilm() {
     setStarted(true);
     setSeek(s => ({ T, run: s.run + 1 }));
     setCoarse({ scene: locate(T).scene, q: 0, loop: 0, dissolve: false });
-  }, []);
+  }, [locate]);
 
   // The film starts from the beginning the first time it comes into view
   // (unless the device asks for reduced motion: then it waits for Play).
@@ -124,7 +143,7 @@ export default function HeroFilm() {
     if (rects.current.has(key)) return rects.current.get(key)!;
     const canvas = canvasRef.current;
     const sel = `[data-cam="${target}"]`;
-    const el = sizeRefs.current[Math.min(sceneIdx, SCREEN_COUNT - 1)]?.querySelector<HTMLElement>(sel) ?? canvas?.querySelector<HTMLElement>(`aside ${sel}`);
+    const el = sizeRefs.current[Math.min(sceneIdx, SCREEN_COUNT - 1)]?.querySelector<HTMLElement>(sel);
     let r: Rect | null = null;
     if (el && canvas) {
       let x = 0, y = 0, n: HTMLElement | null = el;
@@ -133,10 +152,11 @@ export default function HeroFilm() {
     }
     rects.current.set(key, r);
     return r;
-  }, []);
+  }, [SCREEN_COUNT]);
 
   /** Draws the frame at film time T. */
   const paint = useCallback((T: number) => {
+    const POINTS = tl.points;
     const env = envRef.current, canvas = canvasRef.current;
     if (!env || !canvas) return;
     const { kind: kd, k, w, h } = env;
@@ -195,7 +215,7 @@ export default function HeroFilm() {
     const cur = curRef.current, rip = ripRef.current;
     if (cur && rip) {
       const cvs = CANVAS[kd];
-      const ptr = env.still ? null : pointerAt(T, i => {
+      const ptr = env.still ? null : pointerAt(tl, T, i => {
         const pt = POINTS[i], r = rectOf(pt.scene, pt.target);
         return r ? { x: r.x + r.w * (pt.ax ?? 0.5), y: r.y + r.h * (pt.ay ?? 0.5) } : null;
       }, { x: cvs.w * 0.74, y: cvs.h * 0.94 });
@@ -286,7 +306,7 @@ export default function HeroFilm() {
         setCoarse(coarseRef.current);
       }
     }
-  }, [rectOf]);
+  }, [rectOf, tl, SCENES, LIFTS, OUTRO, locate]);
 
   // Keep what painting needs in a ref, and redraw when it changes or the film is not running.
   useLayoutEffect(() => {
@@ -301,7 +321,7 @@ export default function HeroFilm() {
     filmT.current = seek.T;
     fromOutro.current = false;
     coarseRef.current = { ...coarseRef.current, scene: locate(seek.T).scene, q: 0, dissolve: false };
-  }, [seek]);
+  }, [seek, locate]);
 
   useEffect(() => {
     if (!running) return;
@@ -317,7 +337,7 @@ export default function HeroFilm() {
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [running, paint]);
+  }, [running, paint, TOTAL, locate]);
 
   const go = (i: number) => {
     if (still) { start(STARTS[i]); return; }
@@ -330,95 +350,60 @@ export default function HeroFilm() {
     setUserPaused(p => !p);
   };
 
-  const Screen = SCREENS[screen];
+  const Screen = step.Screen;
+  const frameOf = (i: number): Frame => film.screens[i].frame ?? "app";
+  // Screens marked "continues" share the previous screen's key, so the page does not fade out and back.
+  let group = screen;
+  while (group > 0 && film.screens[group].continues) group--;
   const t = still || screen !== scene ? Number.POSITIVE_INFINITY : local;
   // The sidebar follows the pointer's click, a moment before the next screen comes in.
-  const nav: NavKey = !still && S.navAt !== undefined && local >= S.navAt && STEPS[screen + 1] ? STEPS[screen + 1].nav : step.nav;
-  const showCaption = !!S.caption && (still || (local >= S.cap[0] && local < S.cap[1]));
+  const next = film.screens[screen + 1];
+  const nav: NavKey = !still && S.navAt !== undefined && local >= S.navAt && next ? next.nav : step.nav;
+  const caption = still ? S.captions[S.captions.length - 1] : S.captions.find(c => local >= c.from && local < c.to);
   const runKey = `${seek.run}-${coarse.loop}`;
   const ready = !!dims;
 
   // The hidden, finished copies of every screen. They are what the camera measures.
-  const sizing = useMemo(() => SCREENS.map((Sc, i) => (
-    <div key={i} ref={el => { sizeRefs.current[i] = el; }} className={cn(PAD, "invisible col-start-1 row-start-1")}>
-      <Sc t={Number.POSITIVE_INFINITY} live={false} />
+  const sizing = useMemo(() => film.screens.map(({ Screen: Sc, nav: n, frame }, i) => (
+    <div key={i} ref={el => { sizeRefs.current[i] = el; }} aria-hidden="true" className="invisible absolute inset-0">
+      <Framed frame={frame ?? "app"} nav={n}><Sc t={Number.POSITIVE_INFINITY} live={false} /></Framed>
     </div>
-  )), []);
+  )), [film]);
 
   return (
     <div ref={rootRef} role="region" aria-roledescription="animated demo"
-      aria-label="A short film of the Preciprocal app with example data: the OPT unemployment day count, adding a job and checking the employer's E-Verify and H-1B record, tailoring a resume, scheduling an interview, practising with an AI interview panel, and the feedback."
-      className={cn("group/film relative w-full bg-[#0b0c0e] font-sans", !running && "hd-paused")}>
+      aria-label={film.label}
+      className={cn("group/film relative w-full bg-[#0b0c0e] font-sans", satoshi.variable)}>
       <div ref={viewRef} className={cn("relative aspect-[5/3] overflow-hidden transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")}>
         {/* The app window, at canvas size, moved by the camera. */}
         <div ref={canvasRef} aria-hidden="true" style={{ width: cv.w, height: cv.h }}
-          className="absolute left-0 top-0 flex origin-top-left select-none bg-[#08090a] text-left">
-          <aside className="flex w-[200px] shrink-0 flex-col gap-4 border-r border-white/[0.06] bg-[#0a0b0c] px-2.5 py-3">
-            <div className="flex h-7 items-center gap-2 px-1.5">
-              <Image src="/logo.png" alt="" width={30} height={30} className="h-[24px] w-[24px] rounded-[7px]" />
-              <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#f7f8f8]">Preciprocal</span>
+          className="absolute left-0 top-0 origin-top-left select-none overflow-hidden bg-[#08090a] text-left">
+          {sizing}
+          {frameOf(screen) === "bare" ? (
+            <AnimatePresence initial={false} mode="wait">
+              <motion.div key={`${group}-${seek.run}`} className="absolute inset-0"
+                initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.5, ease: EASE } }} exit={{ opacity: 0, transition: { duration: 0.22, ease: "easeIn" } }}>
+                <Screen t={t} live={live} />
+              </motion.div>
+            </AnimatePresence>
+          ) : (
+            <div className="absolute inset-0">
+              <Framed frame={frameOf(screen)} nav={nav}>
+                {/* One screen leaves before the next comes in, so their text never overlaps. */}
+                <AnimatePresence initial={false} mode="wait">
+                  <motion.div key={`${group}-${seek.run}`} className="h-full"
+                    initial={{ opacity: 0, scale: 0.99 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.5, ease: EASE } }}
+                    exit={{ opacity: 0, transition: { duration: 0.22, ease: "easeIn" } }}>
+                    <Screen t={t} live={live} />
+                  </motion.div>
+                </AnimatePresence>
+              </Framed>
             </div>
-            <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.07] bg-white/[0.025] px-2.5 py-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6e79d6]/20 text-[11px] font-semibold text-[#a3aaf0]">{STUDENT.initials}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12.5px] font-medium text-[#f7f8f8]">{STUDENT.name} Khan</span>
-                <span className="block truncate text-[10.5px] text-[#8a8f98]">{STUDENT.email}</span>
-              </span>
-            </div>
-            <div>
-              <p className="px-2 pb-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#62666d]">Menu</p>
-              <ul className="space-y-px">
-                {NAV.map(n => {
-                  const on = n.id === nav;
-                  const I = n.icon;
-                  return (
-                    <li key={n.id} data-cam={`nav-${n.id}`} className={cn("relative flex h-8 items-center gap-2.5 rounded-md px-2 text-[12.5px] transition-colors duration-200", on ? "font-medium text-[#f7f8f8]" : "text-[#8a8f98]")}>
-                      <span className={cn("absolute inset-0 rounded-md bg-white/[0.06] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.07)] transition-opacity duration-200", on ? "opacity-100" : "opacity-0")} />
-                      <I size={15} className={cn("relative transition-colors duration-200", on ? "text-[#a3aaf0]" : "text-[#62666d]")} />
-                      <span className="relative truncate">{n.label}</span>
-                      {n.isNew && <span className="relative ml-auto rounded bg-[#6e79d6]/15 px-1 text-[9px] font-semibold text-[#a3aaf0]">NEW</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div className="mt-auto rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5">
-              <p className="flex items-center justify-between text-[11px] text-[#8a8f98]">Your plan<span className="rounded bg-[#6e79d6]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#a3aaf0]">Pro</span></p>
-              <p className="mt-2 rounded-md bg-white/[0.06] py-1.5 text-center text-[11px] font-medium text-[#d0d3d8]">Upgrade to Premium</p>
-            </div>
-          </aside>
-
-          <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex h-12 shrink-0 items-center gap-3 border-b border-white/[0.06] px-5">
-              <AnimatePresence initial={false} mode="wait">
-                <motion.p key={step.title} className="min-w-0 truncate text-[14px] font-medium tracking-[-0.01em] text-[#f7f8f8]"
-                  initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } }} exit={{ opacity: 0, y: -4, transition: { duration: 0.18, ease: "easeIn" } }}>
-                  {step.title}
-                </motion.p>
-              </AnimatePresence>
-              <span className="ml-auto flex h-8 w-[240px] items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 text-[11.5px] text-[#62666d]"><Search size={13} />Search pages and FAQs</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-[#8a8f98]"><Bell size={14} /></span>
-              <span className="flex h-8 items-center gap-1.5 rounded-lg border border-white/[0.08] px-2 text-[11.5px] text-[#d0d3d8]">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#6e79d6]/20 text-[9px] font-semibold text-[#a3aaf0]">{STUDENT.initials}</span><ChevronDown size={12} className="text-[#62666d]" />
-              </span>
-            </div>
-
-            <div className="relative grid min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,black_calc(100%-28px),transparent)]">
-              {sizing}
-              {/* One screen leaves before the next comes in, so their text never overlaps. */}
-              <AnimatePresence initial={false} mode="wait">
-                <motion.div key={`${screen}-${seek.run}`} className={cn(PAD, "col-start-1 row-start-1")}
-                  initial={{ opacity: 0, scale: 0.99 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.5, ease: EASE } }}
-                  exit={{ opacity: 0, transition: { duration: 0.22, ease: "easeIn" } }}>
-                  <Screen t={t} live={live} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+          )}
         </div>
 
         {/* The spotlight on the subject of a close-up. */}
-        <div ref={spotRef} aria-hidden="true" className="pointer-events-none invisible absolute inset-0 opacity-0">
+        <div ref={spotRef} aria-hidden="true" className="pointer-events-none invisible absolute inset-0 opacity-0 [&>div]:will-change-transform">
           <div className="absolute inset-0" style={{ background: `linear-gradient(to top, transparent, rgb(9 10 12 / 0.82) ${SPOT_FADE}px)` }} />
           <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent, rgb(9 10 12 / 0.82) ${SPOT_FADE}px)` }} />
           <div className="absolute inset-0" style={{ background: `linear-gradient(to left, transparent, rgb(9 10 12 / 0.82) ${SPOT_FADE}px)` }} />
@@ -432,10 +417,10 @@ export default function HeroFilm() {
         </div>
 
         {/* The pointer and the ripple of its clicks. */}
-        <div ref={ripRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0 h-0 w-0">
+        <div ref={ripRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0 h-0 w-0 will-change-transform">
           <span className="absolute -left-[18px] -top-[18px] h-9 w-9 rounded-full border-[1.5px] border-white/70 bg-white/[0.12]" />
         </div>
-        <div ref={curRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0 h-0 w-0 origin-top-left">
+        <div ref={curRef} aria-hidden="true" className="pointer-events-none invisible absolute left-0 top-0 h-0 w-0 origin-top-left will-change-transform">
           <svg width="22" height="22" viewBox="0 0 18 18" className="absolute -left-[3px] -top-[2.2px] overflow-visible">
             <path d="M2.5 1.8 15 8.6l-5.4 1.3-2.4 5.3z" transform="translate(0.7 1.9)" fill="#000" opacity="0.2" stroke="#000" strokeWidth="2.6" strokeLinejoin="round" />
             <path d="M2.5 1.8 15 8.6l-5.4 1.3-2.4 5.3z" transform="translate(0.35 0.9)" fill="#000" opacity="0.32" />
@@ -454,7 +439,7 @@ export default function HeroFilm() {
               <div className="absolute inset-0 rounded-2xl border border-white/[0.12] bg-[linear-gradient(180deg,rgb(30_32_40/0.97),rgb(16_17_21/0.97))] shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9),0_0_0_1px_rgb(110_121_214/0.18),inset_0_1px_0_rgb(255_255_255/0.08)]" />
               <span className="pointer-events-none absolute inset-x-[14%] -top-px h-px bg-[linear-gradient(90deg,transparent,rgb(165_180_252/0.8),rgb(196_181_253/0.6),transparent)]" />
               <div ref={el => { contentRefs.current[i] = el; }} className="relative p-4 opacity-0 sm:p-6">
-                {l.scene === scene && <LiftContent key={runKey} id={l.id} />}
+                {l.scene === scene && <div key={runKey}>{film.lift(l.id)}</div>}
               </div>
             </div>
           ))}
@@ -463,7 +448,7 @@ export default function HeroFilm() {
         {/* The end card. */}
         <div ref={outroRef} className="invisible absolute inset-0 bg-[#08090a] opacity-0" style={{ containerType: "size" }}>
           <div data-outro="glow" aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_42%_at_44%_44%,rgb(99_102_241/0.28),transparent_72%),radial-gradient(40%_36%_at_60%_56%,rgb(139_92_246/0.16),transparent_72%)]" />
-          <EndCard linkable={scene === OUTRO} />
+          <EndCard linkable={scene === OUTRO && !video} headline={film.end.headline} note={film.end.note} />
         </div>
 
         <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 bottom-0 hidden h-[120px] bg-[linear-gradient(to_top,rgb(8_9_10/0.88),rgb(8_9_10/0.55)_55%,transparent)] transition-opacity duration-500 sm:block", scene === OUTRO && "opacity-0")} />
@@ -482,18 +467,28 @@ export default function HeroFilm() {
         {/* Captions, over a soft scrim on larger screens. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[44px] px-4 text-left sm:bottom-[46px] sm:px-6">
           <AnimatePresence>
-            {showCaption && (
-              <motion.p key={`${scene}-${runKey}`} className="flex items-baseline gap-3 text-[16px] font-semibold tracking-[-0.02em] text-[#f7f8f8] sm:text-[20px] lg:text-[23px]"
+            {caption && (
+              <motion.p key={`${scene}-${caption.from}-${runKey}`} className={cn("flex items-baseline gap-3 text-[16px] font-semibold tracking-[-0.02em] sm:text-[20px] lg:text-[23px]", DISPLAY_FONT,
+                caption.tone === "pain" ? "text-[#f3d9d9]" : "text-[#f7f8f8]")}
                 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
                 exit={{ opacity: 0, y: -6, transition: { duration: 0.35, ease: "easeIn" } }}>
-                <span className="text-[11px] font-medium tabular-nums tracking-[0.08em] text-[#62666d] sm:text-[12px]">{String(scene + 1).padStart(2, "0")}</span>
-                {S.caption}
+                <span className={cn("relative top-[-0.12em] h-2 w-2 shrink-0 self-center rounded-full", caption.tone === "pain" ? "bg-[#eb5757]" : "bg-[#6e79d6]")} />
+                {caption.text}
               </motion.p>
             )}
           </AnimatePresence>
         </div>
 
-        {/* Player controls: play or pause, chapters, time. */}
+        {video ? (
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-10 items-center gap-1 px-4 sm:px-5">
+            {SCENES.map((sc, i) => (
+              <span key={sc.id} style={{ flexGrow: sc.ms }} className="block h-[2px] min-w-0 basis-0 overflow-hidden rounded-full bg-white/[0.12]">
+                <span ref={el => { fillRefs.current[i] = el; }} style={{ transform: "scaleX(0)" }} className="block h-full origin-left rounded-full bg-[linear-gradient(90deg,#818cf8,#a78bfa)]" />
+              </span>
+            ))}
+          </div>
+        ) : (
+          <>
         <div className="absolute inset-x-0 bottom-0 flex h-10 items-center gap-2.5 px-4 sm:gap-3 sm:px-5">
           <button type="button" onClick={togglePlay}
             className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.1] text-[#f7f8f8] transition-[opacity,background-color] duration-300 hover:bg-white/[0.18] focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6e79d6]",
@@ -519,6 +514,8 @@ export default function HeroFilm() {
             {fmtTime(STARTS[scene] + local)} / {fmtTime(TOTAL)}
           </span>
         </div>
+          </>
+        )}
       </div>
     </div>
   );

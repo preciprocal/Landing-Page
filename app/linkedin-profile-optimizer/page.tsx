@@ -14,11 +14,12 @@
  */
 
 import type { Metadata } from "next";
+import LinkedinProfileOptimizerFilm from "@/components/film/features/linkedin-profile-optimizer";
 import ToolPage from "@/components/ToolPage";
 import Chevron from "@/components/Chevron";
 
 export const metadata: Metadata = {
-  title: "LinkedIn Profile Optimizer: Get Found",
+  title: "LinkedIn Profile Optimizer and Headline Rewrite for Students",
   description:
     "Optimize your LinkedIn profile for recruiter search. Get a keyword-scored headline, About section, and experience bullets that surface you in the searches recruiters actually run.",
   keywords: [
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/linkedin-profile-optimizer" },
   openGraph: {
-    title: "Free LinkedIn Profile Optimizer, Get Found by Recruiters",
+    title: "LinkedIn Profile Optimizer and Headline Rewrite for Students",
     description:
-      "Recruiters search LinkedIn by keyword. If your profile doesn't contain them, you don't exist. Fix that in 10 minutes.",
+      "A profile strength score, quick wins, and headline and About rewrites with the keywords recruiters search for.",
     url: "https://preciprocal.com/linkedin-profile-optimizer",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -104,6 +105,7 @@ export default function LinkedInProfileOptimizerPage() {
       breadcrumbName="LinkedIn Profile Optimizer"
       accent="sky"
       demo="career-tools"
+      film={<LinkedinProfileOptimizerFilm />}
       canonicalPath="/linkedin-profile-optimizer"
       badge="Free, 2 optimisations per month"
       h1="Free LinkedIn profile optimizer"

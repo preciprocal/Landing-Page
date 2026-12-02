@@ -9,7 +9,8 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { H2, LEAD } from "@/components/page/Layout";
 import { Stage } from "./Stage";
-import HeroFilm from "./HeroFilm";
+import Film from "./Film";
+import { HOME_FILM } from "./films/home";
 
 function BlurWords({ text, className, delay = 0, on }: { text: string; className?: string; delay?: number; on: boolean }) {
   return (
@@ -31,30 +32,22 @@ export default function ProductFilm({ title = "See Preciprocal in action", sub =
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   return (
-    <div ref={ref} className={cn("relative overflow-x-clip pb-20 pt-6", className)}>
-      {/* Dot grid, masked to a soft oval behind the film. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(60%_55%_at_50%_45%,black,transparent)]" />
-      {/* Spotlight: sweeps in once when the section comes into view. */}
-      <svg aria-hidden="true" viewBox="0 0 3787 2842" fill="none"
-        className={cn("pointer-events-none absolute -top-40 left-0 -z-10 h-[150%] w-[140%] opacity-0 md:-top-24 md:left-40 lg:w-[84%]", on && "animate-spotlight")}>
-        <g filter="url(#film-spot-blur)">
-          <ellipse cx="1924.71" cy="273.501" rx="1924.71" ry="273.501" transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)" fill="#a5b4fc" fillOpacity="0.16" />
-        </g>
-        <defs>
-          <filter id="film-spot-blur" x="0.860352" y="0.838989" width="3785.16" height="2840.26" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-            <feFlood floodOpacity="0" result="BackgroundImageFix" />
-            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-            <feGaussianBlur stdDeviation="151" result="effect1_foregroundBlur" />
-          </filter>
-        </defs>
-      </svg>
+    <div ref={ref} className={cn("relative overflow-x-clip pb-20", className)}>
+      {/* Dot grid and a soft light, both faded out at the top so they never
+          meet the section above in a hard edge. Plain gradients, no blur
+          filters: they cost nothing to paint while the film plays. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_220px)]">
+        <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(60%_55%_at_50%_50%,black,transparent)]" />
+        <motion.div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_30%_30%,rgb(129_140_248/0.10),transparent_70%)]"
+          initial={{ opacity: 0 }} animate={on ? { opacity: 1 } : undefined} transition={{ duration: 1.6, ease: "easeOut" }} />
+      </div>
 
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
           <h2 className={H2}><BlurWords text={title} on={on} /></h2>
           <p className={cn(LEAD, "mt-4")}><BlurWords text={sub} on={on} delay={0.35} /></p>
         </div>
-        <Stage><HeroFilm /></Stage>
+        <Stage><Film film={HOME_FILM} /></Stage>
         <p className="mt-4 text-center text-[12.5px] text-slate-500">Example data for a fictional student. Google&apos;s E-Verify and H-1B figures are from USCIS and E-Verify records.</p>
       </div>
     </div>

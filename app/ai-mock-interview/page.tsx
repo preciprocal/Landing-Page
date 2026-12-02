@@ -27,6 +27,7 @@
  */
 
 import type { Metadata } from "next";
+import AiMockInterviewFilm from "@/components/film/features/ai-mock-interview";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -38,9 +39,9 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 import ProductHero from "@/components/ProductHero";
 
 export const metadata: Metadata = {
-  title: "AI Mock Interviews: Free Practice + Feedback",
+  title: "Free AI Mock Interview Practice With Feedback",
   description:
-    "Practice AI mock interviews for any role or company. Get scored on technical depth, communication, and structure. Built for students and new grads. Free to start.",
+    "Free AI mock interview practice, out loud, with an HR interviewer and a technical lead. Built from the real job description and scored on communication, technical knowledge, problem solving, fit and confidence.",
   keywords: [
     "AI mock interview",
     "mock interview practice online",
@@ -58,9 +59,9 @@ export const metadata: Metadata = {
     canonical: "https://preciprocal.com/ai-mock-interview",
   },
   openGraph: {
-    title: "AI Mock Interview Practice: Realistic, Instant, Free to Start",
+    title: "Free AI Mock Interview Practice With Feedback",
     description:
-      "Practice AI mock interviews for any role or company. Scored on technical depth, communication, and structure. Free to start.",
+      "Practise out loud with an AI interview panel built from the job description, then see your weakest area. Free to start.",
     url: "https://preciprocal.com/ai-mock-interview",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -176,6 +177,8 @@ export default function AIMockInterviewPage() {
         {/* ── H1 + Intro ──────────────────────────────────────────────────── */}
         <ProductHero
           chapter="interview"
+          scene={<AiMockInterviewFilm />}
+          sceneOnMobile
           breadcrumb={[{ label: "Home", href: "/" }, { label: "AI Mock Interview" }]}
           title="AI Mock Interview Practice: "
           accent="Realistic. Instant. Free to Start."

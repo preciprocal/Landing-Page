@@ -11,6 +11,7 @@
 
 import type { Metadata } from "next";
 import ToolPage from "@/components/ToolPage";
+import InterviewStudyPlannerFilm from "@/components/film/features/interview-study-planner";
 
 export const metadata: Metadata = {
   title: "AI Interview Study Planner: Daily Plan",
@@ -94,6 +95,7 @@ export default function InterviewStudyPlannerPage() {
       breadcrumbName="Interview Study Planner"
       accent="indigo"
       demo="planner"
+      film={<InterviewStudyPlannerFilm />}
       canonicalPath="/interview-study-planner"
       badge="Free, full personalised plan"
       h1="AI interview study planner"
@@ -101,7 +103,7 @@ export default function InterviewStudyPlannerPage() {
       subhead="Most people prepare by grinding random problems and hoping. Get a day-by-day schedule built backward from your actual interview date, sized to the hours you actually have."
       ctaTool="study-planner"
       ctaLabel="Build my study plan free"
-      ctaMicrocopy="Free personalised plan · No credit card · Ready in 60 seconds"
+      ctaMicrocopy="Free personalised plan · No credit card · Built to your interview date"
       featuresTitle="What the study planner builds"
       featuresSubtitle="A schedule that accounts for your role, your date, and the fact that you have a job."
       features={FEATURES}

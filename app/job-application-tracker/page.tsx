@@ -11,12 +11,13 @@
  */
 
 import type { Metadata } from "next";
+import JobApplicationTrackerFilm from "@/components/film/features/job-application-tracker";
 import ToolPage from "@/components/ToolPage";
 
 export const metadata: Metadata = {
-  title: "Free Job Application Tracker: All in One Place",
+  title: "Free Job Application Tracker With H-1B and E-Verify Checks",
   description:
-    "Track every job application, interview stage, and follow-up in one place. Know what to chase, when to follow up, and which applications have gone quiet, without a spreadsheet.",
+    "A free job application tracker that beats the spreadsheet: every application, interview and follow-up in one place, with each employer's E-Verify status and H-1B record on the card.",
   keywords: [
     "job application tracker",
     "job search tracker",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/job-application-tracker" },
   openGraph: {
-    title: "Free Job Application Tracker, Every Application in One Place",
+    title: "Free Job Application Tracker With H-1B and E-Verify Checks",
     description:
       "Stop losing applications in a spreadsheet. Track stages, follow-ups, and contacts in one pipeline.",
     url: "https://preciprocal.com/job-application-tracker",
@@ -95,6 +96,7 @@ export default function JobApplicationTrackerPage() {
       breadcrumbName="Job Application Tracker"
       accent="emerald"
       demo="job-tracker"
+      film={<JobApplicationTrackerFilm />}
       canonicalPath="/job-application-tracker"
       badge="Free, unlimited jobs"
       h1="Free job application tracker"

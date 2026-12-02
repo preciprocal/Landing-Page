@@ -12,6 +12,7 @@
 
 import type { Metadata } from "next";
 import ToolPage from "@/components/ToolPage";
+import InterviewDebriefFilm from "@/components/film/features/interview-debrief";
 import Chevron from "@/components/Chevron";
 
 export const metadata: Metadata = {
@@ -96,6 +97,7 @@ export default function InterviewDebriefPage() {
       breadcrumbName="Interview Debrief Journal"
       accent="rose"
       demo="debrief"
+      film={<InterviewDebriefFilm />}
       canonicalPath="/interview-debrief"
       badge="Free, unlimited debriefs"
       h1="Interview debrief journal"

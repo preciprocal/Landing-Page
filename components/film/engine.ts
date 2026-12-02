@@ -1,154 +1,57 @@
-// The homepage film: seven scenes on one clock. Times are milliseconds from
-// the start of the scene. Every scene follows the same grammar: it opens on a
-// calm wide shot of the whole window, pushes in to its subject, plays the
-// interaction or the lift-out, pulls back to the wide shot, and hands over to
-// the next scene with a click (a sidebar item or a button). Camera and pointer
-// targets are `data-cam` names on elements in screens.tsx and in the sidebar
-// (`nav-<id>`). The engine (camera, spotlight, pointer, lifts) is the one the
-// Sectira homepage film uses.
+// The film engine: one clock, a camera, a spotlight, a pointer and lifted
+// cards, shared by every product film on the site (the homepage film and the
+// feature-page films). It is the engine the Sectira homepage film uses
+// (Desktop/Sectira, components/marketing/fx/hero-demo/film.ts), made generic:
+// a film is a list of scenes, and createTimeline() turns them into the clock.
+//
+// Times are milliseconds from the start of a scene. Every scene follows the
+// same grammar: it opens on a calm wide shot, pushes in to its subject, plays
+// its moment or lifts a figure out, pulls back, and hands over to the next
+// scene with a click. Camera and pointer targets are `data-cam` names on
+// elements in the film's screens and in the sidebar (`nav-<id>`).
 
 export type Shot = { at: number; dur: number; target: string | null; fill?: number; max?: number };
-export type LiftId = "unemployment" | "h1b" | "ats" | "score";
-export type Lift = { id: LiftId; target: string; at: number; hold: number };
+export type Lift = { id: string; target: string; at: number; hold: number };
 /**
  * The pointer arrives at `target` at `at`, having travelled for `move` ms.
  * `ax`, `ay` place it inside the target (0 to 1). `click` is when it presses.
  */
 export type Point = { at: number; target: string; move: number; ax?: number; ay?: number; click?: number };
+/** A caption line shown from `from` to `to`. `tone` "pain" is the problem, "fix" the answer. */
+export type Caption = { from: number; to: number; text: string; tone?: "pain" | "fix" };
 export type Scene = {
-  id: string; chapter: string; caption: string | null; ms: number;
-  /** When the caption shows and leaves. */
-  cap: [number, number];
+  id: string; chapter: string; ms: number;
+  captions: Caption[];
   shots: Shot[]; lifts: Lift[]; points: Point[];
   /** The click that moves the app to the next screen: the sidebar changes here. */
   navAt?: number;
-  /** The pointer leaves the picture here. */
+  /** The pointer leaves the picture here (last scene before the outro). */
   cursorOut?: number;
 };
 
 export const LIFT_IN = 700;
 export const LIFT_OUT = 650;
 
-/** What happens on each screen, in scene time. screens.tsx reads these. */
-export const CUE = {
-  tracker: { press: 1500, added: 1700 },
-  resume: { press: 1600, results: 1900 },
-  scheduled: { open: 1500, pick: 2100 },
-  interview: { speak: [600, 2700, 4700] as number[], press: 7000 },
-};
-
-const PUSH = 1000, PULL = 900;
-
-export const SCENES: Scene[] = [
-  {
-    id: "overview", chapter: "Your OPT clock", caption: "Know exactly how much time you have.", ms: 6800, cap: [900, 5400],
-    shots: [
-      { at: 900, dur: PUSH, target: "visa", fill: 0.86, max: 1.6 },
-      { at: 5400, dur: PULL, target: null },
-    ],
-    lifts: [{ id: "unemployment", target: "unemp", at: 2500, hold: 1500 }],
-    points: [
-      { at: 2300, target: "unemp", move: 1000, ax: 0.5, ay: 0.5 },
-      { at: 6400, target: "nav-tracker", move: 900, ax: 0.42, ay: 0.55, click: 6500 },
-    ],
-    navAt: 6500,
-  },
-  {
-    id: "tracker", chapter: "Check the employer", caption: "See if they can hire you on OPT.", ms: 9200, cap: [2000, 7200],
-    shots: [
-      { at: 2000, dur: PUSH, target: "card", fill: 0.82, max: 1.75 },
-      { at: 7200, dur: PULL, target: null },
-    ],
-    lifts: [{ id: "h1b", target: "h1b", at: 3700, hold: 1900 }],
-    points: [
-      { at: 1400, target: "addbtn", move: 900, ax: 0.5, ay: 0.55, click: CUE.tracker.press },
-      { at: 3450, target: "h1b", move: 900, ax: 0.4, ay: 0.55 },
-      { at: 8600, target: "apply", move: 900, ax: 0.5, ay: 0.55, click: 8700 },
-    ],
-    navAt: 8700,
-  },
-  {
-    id: "resume", chapter: "Tailor your resume", caption: "Tailor your resume to the job.", ms: 8400, cap: [1900, 6600],
-    shots: [
-      { at: 1900, dur: PUSH, target: "result", fill: 0.86, max: 1.6 },
-      { at: 6600, dur: PULL, target: null },
-    ],
-    lifts: [{ id: "ats", target: "ats", at: 3400, hold: 1700 }],
-    points: [
-      { at: 1500, target: "tailor", move: 1000, ax: 0.5, ay: 0.55, click: CUE.resume.press },
-      { at: 7800, target: "nav-tracker", move: 900, ax: 0.42, ay: 0.55, click: 7900 },
-    ],
-    navAt: 7900,
-  },
-  {
-    id: "scheduled", chapter: "Track the reply", caption: "Track every reply and interview.", ms: 7000, cap: [900, 5200],
-    shots: [
-      { at: 900, dur: PUSH, target: "card", fill: 0.82, max: 1.75 },
-      { at: 5200, dur: PULL, target: null },
-    ],
-    lifts: [],
-    points: [
-      { at: 1400, target: "status", move: 900, ax: 0.5, ay: 0.5, click: CUE.scheduled.open },
-      { at: 2000, target: "status", move: 300, ax: 0.5, ay: 0.9, click: CUE.scheduled.pick },
-      { at: 6300, target: "practise", move: 1000, ax: 0.5, ay: 0.55, click: 6400 },
-    ],
-    navAt: 6400,
-  },
-  {
-    id: "interview", chapter: "Practise the interview", caption: "Practise with an AI interview panel.", ms: 8000, cap: [900, 6300],
-    shots: [
-      { at: 900, dur: PUSH, target: "panel", fill: 0.9, max: 1.4 },
-      { at: 3600, dur: 1000, target: "transcript", fill: 0.86, max: 1.6 },
-      { at: 6300, dur: PULL, target: null },
-    ],
-    lifts: [],
-    points: [{ at: 6900, target: "end", move: 900, ax: 0.5, ay: 0.55, click: CUE.interview.press }],
-    navAt: CUE.interview.press,
-  },
-  {
-    id: "feedback", chapter: "Get your feedback", caption: "Know what to work on before the real one.", ms: 8200, cap: [1000, 6400],
-    shots: [
-      { at: 1000, dur: PUSH, target: "areas", fill: 0.88, max: 1.6 },
-      { at: 6400, dur: PULL, target: null },
-    ],
-    lifts: [{ id: "score", target: "ring", at: 2900, hold: 1700 }],
-    points: [{ at: 2600, target: "ring", move: 1000, ax: 0.5, ay: 0.5 }],
-    cursorOut: 7400,
-  },
-  { id: "outro", chapter: "Preciprocal", caption: null, ms: 6000, cap: [0, 0], shots: [], lifts: [], points: [] },
-];
-
-export const OUTRO = SCENES.length - 1;
-export const SCREEN_COUNT = OUTRO;
-export const STARTS = SCENES.reduce<number[]>((a, s, i) => [...a, i ? a[i - 1] + SCENES[i - 1].ms : 0], []);
-export const TOTAL = STARTS[OUTRO] + SCENES[OUTRO].ms;
-
-/** The scene that plays at film time `T`, and how far into it. */
-export function locate(T: number) {
-  let i = SCENES.length - 1;
-  while (i > 0 && T < STARTS[i]) i--;
-  return { scene: i, local: T - STARTS[i] };
-}
-
 /** Outro beats: the window recedes, the glow blooms, then the logo, headline, buttons and small print rise in. */
 export const OUTRO_AWAY = 800;
 export const OUTRO_BEATS = { glow: 100, word: 600, head: 1150, cta: 1750, note: 2100 } as const;
 export const BEAT_MS = 750;
 export const DISSOLVE = 900;
-/** The very first play fades in from the dark background. */
 export const FADE_IN = 500;
+export const OUTRO_MS = 6000;
 
 // ── Canvas ──────────────────────────────────────────────────────────────────
-// The app window is laid out at one fixed size and scaled to the frame, like a
-// video. Phones get a shorter caption band (captions sit under the picture)
-// and a closer camera so the subject stays legible.
+// The app window is laid out at one fixed size (a 1280 by 768 desktop, the
+// app's own sizes) and scaled to the frame, like a video. Phones get no
+// caption band over the picture (captions sit under it) and a closer camera.
 
 export type CanvasKind = "wide" | "phone";
 export const CANVAS: Record<CanvasKind, { w: number; h: number; band: number; minZoom: number; maxZoom: number }> = {
-  wide: { w: 1120, h: 672, band: 84, minZoom: 1, maxZoom: 1.75 },
-  phone: { w: 1120, h: 672, band: 0, minZoom: 1, maxZoom: 2.6 },
+  wide: { w: 1280, h: 768, band: 84, minZoom: 1, maxZoom: 1.9 },
+  phone: { w: 1280, h: 768, band: 0, minZoom: 1, maxZoom: 2.8 },
 };
 export const canvasFor = (w: number): CanvasKind => (w < 640 ? "phone" : "wide");
+
 // ── Easing ──────────────────────────────────────────────────────────────────
 
 function bezier(x1: number, y1: number, x2: number, y2: number) {
@@ -239,19 +142,38 @@ export function liftAt(l: Lift, local: number) {
   return { fly: 1 - easeCam(lin), shell: 1 - clamp01((lin - 0.08) / 0.34), content: 1 - clamp01(lin / 0.2), hold: 1 };
 }
 
-// ── Pointer ─────────────────────────────────────────────────────────────────
-// All the points of the film in film time. Between two points the pointer
-// travels on a gentle curve; when a target is missing (the sidebar on
-// phones) it fades out on the way there and back in on the way to the next.
-
-export const POINTS = SCENES.flatMap((s, scene) => s.points.map(p => ({ ...p, scene, T: STARTS[scene] + p.at, C: p.click === undefined ? null : STARTS[scene] + p.click })));
-export const CURSOR_IN = STARTS[0] + 900;
-export const CURSOR_OUT = STARTS[OUTRO - 1] + (SCENES[OUTRO - 1].cursorOut ?? SCENES[OUTRO - 1].ms);
+// ── Timeline ────────────────────────────────────────────────────────────────
 
 export type XY = { x: number; y: number };
+export type TimedPoint = Point & { scene: number; T: number; C: number | null };
+export type Timeline = {
+  scenes: Scene[]; outro: number; screenCount: number; starts: number[]; total: number;
+  points: TimedPoint[]; cursorIn: number; cursorOut: number;
+  locate: (T: number) => { scene: number; local: number };
+};
 
-/** Where the pointer is at film time `T`, how visible, and how far into a press (0 to 1) and its ripple. */
-export function pointerAt(T: number, pos: (i: number) => XY | null, entry: XY) {
+/** The clock for a film: its scenes plus the end card. */
+export function createTimeline(body: Scene[]): Timeline {
+  const scenes: Scene[] = [...body, { id: "outro", chapter: "Preciprocal", ms: OUTRO_MS, captions: [], shots: [], lifts: [], points: [] }];
+  const outro = scenes.length - 1;
+  const starts = scenes.reduce<number[]>((a, s, i) => [...a, i ? a[i - 1] + scenes[i - 1].ms : 0], []);
+  const total = starts[outro] + scenes[outro].ms;
+  const points = scenes.flatMap((s, scene) => s.points.map(p => ({ ...p, scene, T: starts[scene] + p.at, C: p.click === undefined ? null : starts[scene] + p.click })));
+  const last = scenes[outro - 1];
+  return {
+    scenes, outro, screenCount: outro, starts, total, points,
+    cursorIn: starts[0] + 900,
+    cursorOut: starts[outro - 1] + (last.cursorOut ?? last.ms),
+    locate: (T: number) => { let i = outro; while (i > 0 && T < starts[i]) i--; return { scene: i, local: T - starts[i] }; },
+  };
+}
+
+// ── Pointer ─────────────────────────────────────────────────────────────────
+// Between two points the pointer travels on a gentle curve; when a target is
+// missing it fades out on the way there and back in on the way to the next.
+
+export function pointerAt(tl: Timeline, T: number, pos: (i: number) => XY | null, entry: XY) {
+  const POINTS = tl.points, CURSOR_IN = tl.cursorIn, CURSOR_OUT = tl.cursorOut;
   if (T < CURSOR_IN - 400 || T > CURSOR_OUT + 400) return null;
   let i = POINTS.length - 1;
   while (i >= 0 && POINTS[i].T > T) i--;

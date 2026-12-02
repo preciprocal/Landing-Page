@@ -85,6 +85,8 @@ export interface ToolPageProps {
   demo?: ChapterId;
   /** A custom animated scene for the ProductHero frame; needs `demo` set too (its chapter is the fallback). */
   heroScene?: React.ReactNode;
+  /** A product film (components/film) for the hero; plays at every width. Needs `demo` set too. */
+  film?: React.ReactNode;
   /** Pill above the H1 */
   badge: string;
   /** H1 renders as two lines: plain text, then a gradient accent line */
@@ -140,6 +142,7 @@ export default function ToolPage({
   visual,
   demo,
   heroScene,
+  film,
   badge,
   h1,
   h1Accent,
@@ -187,7 +190,8 @@ export default function ToolPage({
           {demo ? (
             <ProductHero
               chapter={demo}
-              scene={heroScene}
+              scene={film ?? heroScene}
+              sceneOnMobile={!!film}
               sectionProps={{ "data-section": "hero", "data-section-name": "Hero" }}
               breadcrumb={[{ label: "Home", href: "/" }, { label: breadcrumbName }]}
               badge={badge}

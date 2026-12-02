@@ -9,13 +9,14 @@
  */
 
 import type { Metadata } from "next";
+import ChromeExtensionFilm from "@/components/film/features/chrome-extension";
 import ToolPage from "@/components/ToolPage";
 import Chevron from "@/components/Chevron";
 
 export const metadata: Metadata = {
-  title: { absolute: "Job Search Chrome Extension: Save Jobs in 1 Click" },
+  title: { absolute: "Job Application Autofill Chrome Extension | Preciprocal" },
   description:
-    "Save any job from LinkedIn or any job board with one click. The full job description imports automatically, ready for resume tailoring and application tracking.",
+    "A free Chrome extension that autofills job applications without guessing sensitive answers, flags ghost jobs and 'no sponsorship' posts, shows E-Verify and H-1B records, and saves jobs to your tracker.",
   keywords: [
     "job search chrome extension",
     "save jobs from LinkedIn",
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/chrome-extension" },
   openGraph: {
-    title: "Preciprocal Chrome Extension, Save Jobs From LinkedIn in One Click",
+    title: "Job Application Autofill Chrome Extension With Ghost Job Alerts",
     description:
-      "One click to save a job with its full description, ready to tailor against and track.",
+      "Autofill without guessing sponsorship answers, ghost-job and no-sponsorship warnings, E-Verify and H-1B records on the post.",
     url: "https://preciprocal.com/chrome-extension",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -92,6 +93,7 @@ export default function ChromeExtensionPage() {
       canonicalPath="/chrome-extension"
       accent="blue"
       demo="job-tracker"
+      film={<ChromeExtensionFilm />}
       badge="Free, works with the free plan"
       h1="Preciprocal Chrome extension"
       h1Accent="save any job in one click"

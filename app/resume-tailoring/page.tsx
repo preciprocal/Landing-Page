@@ -12,12 +12,13 @@
 
 import type { Metadata } from "next";
 import ToolPage from "@/components/ToolPage";
+import ResumeTailoringFilm from "@/components/film/features/resume-tailoring";
 import Chevron from "@/components/Chevron";
 
 export const metadata: Metadata = {
-  title: "Resume Tailoring: Match Any Job Description",
+  title: "AI Resume Tailoring: Match Any Job Description",
   description:
-    "Paste a job description and get your resume rewritten to match it. See every change side by side, keep your voice, and raise your keyword match before you apply.",
+    "Tailor your resume to a job description with AI. See your job keyword match before and after, every suggested change side by side, and the keywords still missing, before you apply.",
   keywords: [
     "resume tailoring",
     "tailor resume to job description",
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/resume-tailoring" },
   openGraph: {
-    title: "Resume Tailoring Tool, Match Your Resume to Any Job Description",
+    title: "AI Resume Tailoring: Match Any Job Description",
     description:
-      "One resume for every job is the biggest mistake in a job search. Tailor in minutes, not hours.",
+      "Paste the job description, see your keyword match before and after, and apply the changes you want.",
     url: "https://preciprocal.com/resume-tailoring",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -96,6 +97,7 @@ export default function ResumeTailoringPage() {
       breadcrumbName="Resume Tailoring"
       accent="violet"
       demo="resume"
+      film={<ResumeTailoringFilm />}
       canonicalPath="/resume-tailoring"
       badge="Free, 2 analyses per month"
       h1="Tailor your resume"

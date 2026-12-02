@@ -21,6 +21,7 @@
  */
 
 import type { Metadata } from "next";
+import CoverLetterGeneratorFilm from "@/components/film/features/cover-letter-generator";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -34,7 +35,7 @@ import ProductHero from "@/components/ProductHero";
 export const metadata: Metadata = {
   title: "Free AI Cover Letter Generator From Your Resume",
   description:
-    "Generate a tailored cover letter in 60 seconds. Our AI researches the company, matches your resume to the job, and writes a letter that sounds like you. Free to start. Built for students and new grads.",
+    "Free AI cover letter generator from your resume and the job description, written in your own voice. Checks flag lines that sound like AI, read generic, or claim things that are not on your resume.",
   keywords: [
     "AI cover letter generator",
     "cover letter generator free",
@@ -53,9 +54,9 @@ export const metadata: Metadata = {
     canonical: "https://preciprocal.com/cover-letter-generator",
   },
   openGraph: {
-    title: "AI Cover Letter Generator: Free, Personalised, Done in 60 Seconds",
+    title: "Free AI Cover Letter Generator From Your Resume",
     description:
-      "AI cover letter generator that researches the company and matches your resume to the job. Free to start. Built for students and new grads.",
+      "A cover letter from your resume and the job description, checked for lines that sound like AI or claim things you never did. Free to start.",
     url: "https://preciprocal.com/cover-letter-generator",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Cover Letter Generator | Preciprocal",
     description:
-      "Generate a tailored cover letter in 60 seconds. AI researches the company and matches your resume to the job. Free to start.",
+      "A cover letter from your resume and the job description, in your own voice, checked for lines that sound like AI. Free to start.",
   },
 };
 
@@ -158,9 +159,11 @@ export default function CoverLetterGeneratorPage() {
         {/* H1 */}
         <ProductHero
           chapter="cover-letter"
+          scene={<CoverLetterGeneratorFilm />}
+          sceneOnMobile
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Cover Letter Generator" }]}
           title="AI Cover Letter Generator: "
-          accent="Personalised. Done in 60 Seconds."
+          accent="From your resume, in your voice."
           subhead={
             <p>
               Paste a job description and get a letter that matches your resume to the role and sounds like

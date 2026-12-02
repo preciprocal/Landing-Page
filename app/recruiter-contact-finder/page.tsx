@@ -10,13 +10,14 @@
  */
 
 import type { Metadata } from "next";
+import RecruiterContactFinderFilm from "@/components/film/features/recruiter-contact-finder";
 import ToolPage from "@/components/ToolPage";
 import Chevron from "@/components/Chevron";
 
 export const metadata: Metadata = {
-  title: "Recruiter Contact Finder: Who to Email",
+  title: "Find Recruiter and Hiring Manager Emails for Any Job",
   description:
-    "Find and verify the email address of the recruiter, hiring manager, or team member for any role. Stop sending applications into a portal and start reaching actual people.",
+    "Find recruiter and hiring manager emails at the company you applied to: public work emails on its domain, how sure the source is of each one, and a drafted note you send from your own email.",
   keywords: [
     "find recruiter email",
     "how to find hiring manager email",
@@ -29,9 +30,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/recruiter-contact-finder" },
   openGraph: {
-    title: "Recruiter Contact Finder, Find the Right Person to Email",
+    title: "Find Recruiter and Hiring Manager Emails for Any Job",
     description:
-      "Find and verify the hiring manager's email for any role. Bypass the portal entirely.",
+      "Public work emails for the right people at the company, with a drafted note to send yourself.",
     url: "https://preciprocal.com/recruiter-contact-finder",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -95,6 +96,7 @@ export default function RecruiterContactFinderPage() {
       breadcrumbName="Recruiter Contact Finder"
       accent="sky"
       demo="job-tracker"
+      film={<RecruiterContactFinderFilm />}
       canonicalPath="/recruiter-contact-finder"
       badge="Free, 2 lookups per month"
       h1="Recruiter contact finder"

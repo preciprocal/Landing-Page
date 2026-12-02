@@ -87,6 +87,8 @@ export interface ProductHeroProps {
    * frame and caption; `chapter` is then unused.
    */
   scene?: ReactNode;
+  /** Show the scene on phones too (product films are built for every width). */
+  sceneOnMobile?: boolean;
   breadcrumb?: Crumb[];
   badge?: ReactNode;
   title: ReactNode;
@@ -99,7 +101,7 @@ export interface ProductHeroProps {
   sectionProps?: Record<string, string>;
 }
 
-export default function ProductHero({ chapter, scene, breadcrumb, badge, title, accent, subhead, ctaHref, ctaLabel, secondary, sectionProps }: ProductHeroProps) {
+export default function ProductHero({ chapter, scene, sceneOnMobile, breadcrumb, badge, title, accent, subhead, ctaHref, ctaLabel, secondary, sectionProps }: ProductHeroProps) {
   const data = CHAPTER_DATA[chapter];
   const Preview = PREVIEWS[chapter];
   const { ref, step, done } = useChapterPlayback(chapter);
@@ -148,7 +150,7 @@ export default function ProductHero({ chapter, scene, breadcrumb, badge, title, 
 
           {/* The product, playing one chapter of the story. Decorative for assistive tech: the page text says it. */}
           {scene ? (
-            <div aria-hidden="true" className="relative mt-10 hidden animate-fade-up opacity-0 md:block" style={{ animationDelay: "160ms" }}>
+            <div aria-hidden={sceneOnMobile ? undefined : true} className={`relative mt-10 animate-fade-up opacity-0 ${sceneOnMobile ? "block" : "hidden md:block"}`} style={{ animationDelay: "160ms" }}>
               {scene}
             </div>
           ) : (

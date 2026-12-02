@@ -10,12 +10,13 @@
  */
 
 import type { Metadata } from "next";
+import ColdEmailGeneratorFilm from "@/components/film/features/cold-email-generator";
 import ToolPage from "@/components/ToolPage";
 
 export const metadata: Metadata = {
-  title: "Cold Email Generator for Job Outreach",
+  title: "Cold Email and LinkedIn Message to Recruiters, With AI",
   description:
-    "Write cold emails to recruiters, hiring managers, and potential referrers that actually get answered. Personalised from your background and the specific role, in seconds.",
+    "Write a cold email or LinkedIn message to a recruiter, hiring manager or referrer, from who they are and your background. Several versions, each with its opening hook and when to send it.",
   keywords: [
     "cold email for job",
     "how to email a recruiter",
@@ -28,9 +29,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/cold-email-generator" },
   openGraph: {
-    title: "Cold Email Generator for Job Seekers, Outreach That Gets Replies",
+    title: "Cold Email and LinkedIn Message to Recruiters, With AI",
     description:
-      "Most cold emails fail for the same three reasons. Write ones that get answered.",
+      "Messages to recruiters written from who they are and your background, with versions to choose from.",
     url: "https://preciprocal.com/cold-email-generator",
     type: "website",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }],
@@ -94,6 +95,7 @@ export default function ColdEmailGeneratorPage() {
       breadcrumbName="Cold Email Generator"
       accent="amber"
       demo="career-tools"
+      film={<ColdEmailGeneratorFilm />}
       canonicalPath="/cold-email-generator"
       badge="Free, outreach included"
       h1="Cold email generator"
