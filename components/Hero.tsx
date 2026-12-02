@@ -273,28 +273,6 @@ export default function Hero() {
           Tailored resumes, AI mock interviews and H-1B sponsor checks, built for international students.
         </motion.p>
 
-        {/* The core tools, linked */}
-        <motion.ul
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2"
-        >
-          {[
-            { href: "/resume-tailoring", label: "Resume tailoring" },
-            { href: "/ai-mock-interview", label: "AI mock interviews" },
-            { href: "/opt/employer-lookup", label: "H-1B sponsor checker" },
-            { href: "/job-application-tracker", label: "Job application tracker" },
-            { href: "/chrome-extension", label: "Autofill extension" },
-          ].map(t => (
-            <li key={t.href}>
-              <a href={t.href} className="inline-flex h-8 items-center rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:border-white/[0.16] hover:text-white">
-                {t.label}
-              </a>
-            </li>
-          ))}
-        </motion.ul>
-
         {/* CTA row */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -332,6 +310,28 @@ export default function Hero() {
         >
           Free plan · No credit card · .edu email gets a month of Pro free
         </motion.p>
+
+        {/* The core tools: a quiet row of links under the decision, not competing with it */}
+        <motion.nav
+          aria-label="Core tools"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.95 }}
+          className="mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-1 gap-y-2 text-[13px] text-slate-500"
+        >
+          {[
+            { href: "/resume-tailoring", label: "Resume tailoring" },
+            { href: "/ai-mock-interview", label: "AI mock interviews" },
+            { href: "/opt/employer-lookup", label: "H-1B sponsor checker" },
+            { href: "/job-application-tracker", label: "Job tracker" },
+            { href: "/chrome-extension", label: "Autofill extension" },
+          ].map((t, i) => (
+            <span key={t.href} className="flex items-center">
+              {i > 0 && <span aria-hidden="true" className="mx-2 h-1 w-1 rounded-full bg-slate-700" />}
+              <a href={t.href} className="rounded px-1 py-0.5 transition-colors hover:text-slate-200">{t.label}</a>
+            </span>
+          ))}
+        </motion.nav>
 
 
       </div>
