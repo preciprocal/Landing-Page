@@ -24,7 +24,7 @@ import FAQSection from "@/components/FAQSection";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import ScrollToast from "@/components/ScrollToast";
-import HeroProductDemo from "@/components/HeroProductDemo";
+import ProductFilm from "@/components/film/ProductFilm";
 import FreeToolsStrip from "@/components/FreeToolsStrip";
 
 export const metadata: Metadata = {
@@ -105,7 +105,7 @@ export default function Home() {
 
         {/* 1b. Product demo - visually part of hero */}
         <div data-section="product-demo" data-section-name="Product demo">
-          <HeroProductDemo />
+          <ProductFilm />
         </div>
 
         {/* 4. Problem - pain point */}

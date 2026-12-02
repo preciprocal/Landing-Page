@@ -17,7 +17,7 @@ import { CalendarClock, FileCheck2, KanbanSquare, Mic } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Chevron from "@/components/Chevron";
-import HeroProductDemo from "@/components/HeroProductDemo";
+import ProductFilm from "@/components/film/ProductFilm";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { APP_URL } from "@/lib/site";
 import { BODY, BTN_PRIMARY, BTN_SECONDARY, CtaPanel, FaqSection, H3, INNER, PAD, PageHero, SECTION, SectionHead, pad2 } from "@/components/page/Layout";
@@ -158,7 +158,7 @@ export default function HowItWorksPage() {
 
         {/* The whole story, playable */}
         <section id="walkthrough" aria-label="Interactive walkthrough" className="scroll-mt-24 pt-6">
-          <HeroProductDemo />
+          <ProductFilm />
         </section>
 
         {/* The four stages */}

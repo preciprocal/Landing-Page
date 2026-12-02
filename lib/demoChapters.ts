@@ -2,10 +2,9 @@
  * lib/demoChapters.ts
  *
  * The story behind the product demo: one candidate (Arjun) and one chapter
- * per tool. The homepage walkthrough (components/HeroProductDemo.tsx) plays
- * every chapter in order; tool pages play their own chapter as the hero
- * (components/ProductHero.tsx). Both read the narration and timings from here
- * so the story stays identical wherever it is told.
+ * per tool. Tool pages play their own chapter as the hero
+ * (components/ProductHero.tsx) and read the narration and timings from here.
+ * The homepage and How it Works film is separate (components/film).
  *
  * stepDurations drive the matching preview in components/examples: the
  * preview is rendered at step 0, 1, 2 ... and each step is held for that many

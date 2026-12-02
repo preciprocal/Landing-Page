@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 
 // Deterministic pseudo-random so the style attributes below survive
-// hydration. See the same helper in HeroProductDemo and ui/Meteors.
+// hydration. See the same helper in ui/Meteors.
 function seeded(i: number, salt: number): number {
   let h = Math.imul(i + 1, 374761393) ^ Math.imul(salt + 1, 668265263);
   h = Math.imul(h ^ (h >>> 13), 1274126177);
