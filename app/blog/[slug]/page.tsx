@@ -316,20 +316,21 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <>
       <style>{`
         .prose-article {
-          color: #cbd5e1;
-          font-size: 1rem;
-          line-height: 1.75;
+          color: #94a3b8;
+          font-size: 1.0625rem;
+          line-height: 1.8;
           font-weight: 400;
           text-wrap: pretty;
         }
-        .prose-article > :is(p, ul, ol, blockquote, h2, h3) { max-width: none; }
-        .prose-article p { margin: 0 0 1.4rem; }
+        /* Text runs at a comfortable line length; headings, tables and rules use the full column. */
+        .prose-article > :is(p, ul, ol, blockquote) { max-width: 80ch; }
+        .prose-article p { margin: 0 0 1.5rem; }
         .prose-article h2 {
           position: relative;
-          font-size: 1.625rem;
+          font-size: 1.875rem;
           font-weight: 600;
-          color: #f8fafc;
-          margin: 3.25rem 0 1rem;
+          color: #ffffff;
+          margin: 3.75rem 0 1.25rem;
           padding-top: 2.25rem;
           border-top: 1px solid rgba(255,255,255,0.06);
           letter-spacing: -0.03em;
@@ -349,10 +350,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         .prose-article > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
         .prose-article > h2:first-child::before { display: none; }
         .prose-article h3 {
-          font-size: 1.0625rem;
+          font-size: 1.25rem;
           font-weight: 600;
-          color: #e2e8f0;
-          margin: 2.25rem 0 0.625rem;
+          color: #f1f5f9;
+          margin: 2.5rem 0 0.75rem;
           letter-spacing: -0.01em;
           line-height: 1.4;
           text-wrap: balance;
@@ -366,11 +367,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         }
         .prose-article ul { list-style: disc; }
         .prose-article ol { list-style: decimal; }
-        .prose-article li { margin-bottom: 0.55rem; padding-left: 0.35rem; }
+        .prose-article li { margin-bottom: 0.7rem; padding-left: 0.35rem; }
         .prose-article li::marker { color: rgb(var(--accent)); }
         .prose-article ol > li::marker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875em; }
-        .prose-article li strong { color: #e2e8f0; }
-        .prose-article strong { color: #f1f5f9; font-weight: 600; }
+        .prose-article li strong { color: #f1f5f9; }
+        .prose-article strong { color: #f8fafc; font-weight: 600; }
+        .prose-article a { color: rgb(var(--accent-soft)); text-decoration: underline; text-decoration-color: rgb(var(--accent-soft) / 0.35); text-underline-offset: 4px; }
+        .prose-article a:hover { color: #ffffff; }
         .prose-article em { font-style: italic; }
         .prose-article code {
           font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -390,8 +393,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           margin: 2rem 0;
           border-radius: 0 0.75rem 0.75rem 0;
           font-style: italic;
-          color: #e2e8f0;
-          font-size: 1rem;
+          color: #cbd5e1;
+          font-size: 1.0625rem;
           line-height: 1.75;
         }
         .prose-article blockquote strong { color: rgb(var(--accent-soft)); }
