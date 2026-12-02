@@ -23,7 +23,7 @@ import Footer from "@/components/Footer";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { APP_URL } from "@/lib/site";
 import Chevron from "@/components/Chevron";
-import { PAD, INNER, GRID_BG, BTN_PRIMARY, PageHero, pad2, BODY } from "@/components/page/Layout";
+import { PAD, INNER, GRID_BG, BTN_PRIMARY, PageHero, BODY } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
@@ -115,15 +115,15 @@ export default function AlternativesIndexPage() {
             </p>
           }
           aside={
-            <nav aria-label="Jump to a category" className="flex flex-wrap gap-2 lg:max-w-sm lg:justify-end">
+            <nav aria-label="Jump to a category" className="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.02] p-1">
               {GROUPS.map(({ group, items }) => (
                 <a
                   key={group}
                   href={`#${groupId(group)}`}
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] px-4 text-[13px] text-slate-300 transition-colors hover:border-accent/40 hover:text-white"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
                 >
                   {group}
-                  <span className="font-mono text-[11px] text-accent-soft/80">{pad2(items.length)}</span>
+                  <span className="tabular-nums text-[12px] text-slate-500">{items.length}</span>
                 </a>
               ))}
             </nav>
