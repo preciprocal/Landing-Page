@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, GraduationCap, ChevronRight } from "lucide-react";
 import { APP_URL } from "@/lib/site";
@@ -9,9 +9,6 @@ const STORAGE_KEY = "preciprocal-toast-dismissed";
 
 export default function ScrollToast() {
   const [visible, setVisible] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (sessionStorage.getItem(STORAGE_KEY)) return;
@@ -39,12 +36,6 @@ export default function ScrollToast() {
     };
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  }, []);
-
   const dismiss = () => {
     setVisible(false);
     sessionStorage.setItem(STORAGE_KEY, "1");
@@ -61,41 +52,15 @@ export default function ScrollToast() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.9, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: 20, scale: 0.95, filter: "blur(4px)" }}
-          transition={{ type: "spring", damping: 25, stiffness: 300 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="fixed bottom-6 right-6 z-[60] max-w-[300px]"
         >
-          <div
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            className="relative rounded-2xl overflow-hidden"
-          >
-            {/* Animated gradient border */}
-            <div className="absolute inset-0 rounded-2xl p-[1px] overflow-hidden">
-              <div
-                className="absolute inset-0 rounded-2xl"
-                style={{
-                  background: "conic-gradient(from 0deg, rgba(99,102,241,0.4), rgba(168,85,247,0.4), rgba(99,102,241,0.1), rgba(168,85,247,0.4), rgba(99,102,241,0.4))",
-                  animation: "spin-slow 4s linear infinite",
-                }}
-              />
-            </div>
-
-            {/* Cursor-follow spotlight */}
-            <div
-              className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-300"
-              style={{
-                opacity: isHovered ? 1 : 0,
-                background: `radial-gradient(200px circle at ${mousePos.x}px ${mousePos.y}px, rgba(99,102,241,0.12), transparent 60%)`,
-              }}
-            />
-
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1e]/95 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
             {/* Card body */}
-            <div className="relative bg-[#0a0f1e]/95 backdrop-blur-xl rounded-2xl m-[1px] p-4 z-[2]">
+            <div className="relative p-4">
               {/* Dismiss */}
               <button
                 onClick={dismiss}
@@ -106,17 +71,9 @@ export default function ScrollToast() {
               </button>
 
               <div className="flex items-start gap-3">
-                {/* Icon with pulse ring */}
-                <div className="relative flex-shrink-0">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-                    <GraduationCap className="w-5 h-5 text-white" />
-                  </div>
-                  {/* Subtle pulse ring */}
-                  <motion.div
-                    className="absolute inset-0 rounded-xl border border-indigo-500/40"
-                    animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0, 0.4] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                  />
+                {/* Icon */}
+                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500">
+                  <GraduationCap className="h-5 w-5 text-white" />
                 </div>
 
                 <div className="pr-4 flex-1">
@@ -126,11 +83,7 @@ export default function ScrollToast() {
                   </p>
                   <a
                     href={`${APP_URL}/sign-up`}
-                    className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-lg
-                               bg-gradient-to-r from-indigo-500 to-purple-500
-                               text-white text-[11px] font-semibold
-                              
-                               transition-all duration-300 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 px-4 py-2 text-[11px] font-semibold text-white transition-opacity hover:opacity-90"
                   >
                     Claim free month
                     <ChevronRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
@@ -139,24 +92,17 @@ export default function ScrollToast() {
               </div>
 
               {/* Auto-dismiss progress bar */}
-              <div className="mt-3 h-[2px] bg-white/[0.04] rounded-full overflow-hidden">
+              <div className="mt-3 h-px overflow-hidden rounded-full bg-white/[0.06]">
                 <motion.div
                   initial={{ width: "100%" }}
                   animate={{ width: "0%" }}
                   transition={{ duration: 15, ease: "linear" }}
-                  className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
+                  className="h-full rounded-full bg-white/20"
                 />
               </div>
             </div>
           </div>
 
-          {/* Spinning border animation */}
-          <style dangerouslySetInnerHTML={{ __html: `
-            @keyframes spin-slow {
-              from { transform: rotate(0deg); }
-              to { transform: rotate(360deg); }
-            }
-          `}} />
         </motion.div>
       )}
     </AnimatePresence>
