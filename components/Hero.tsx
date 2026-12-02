@@ -294,10 +294,10 @@ export default function Hero() {
           </a>
 
           <a
-            href="#demo"
+            href="/opt/employer-lookup"
             className={BTN_SECONDARY}
           >
-            Watch the demo
+            Check an employer
           </a>
         </motion.div>
 
