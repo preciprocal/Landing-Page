@@ -152,7 +152,7 @@ export const LINK_ACTION = "inline-flex items-center gap-1 text-sm font-semibold
  * exception, and a PageHero with an illustration beside it caps the title at
  * 3.6rem so it stays on three lines (at 4rem the illustrated heroes wrap to four).
  */
-export const H1 = "text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-[4rem]";
+export const H1 = "text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.032em] text-white sm:text-[2.75rem] lg:text-[3.25rem]";
 export const H2 = "text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.625rem]";
 export const H3 = "text-[17px] font-semibold leading-snug tracking-[-0.01em] text-white";
 
@@ -323,29 +323,26 @@ export function PageHero({
   const text = (
     <div className={`max-w-4xl animate-fade-up opacity-0 ${centred ? "mx-auto text-center" : ""}`}>
       {badge && (
-        <div className={`mb-7 ${PILL} ${tone}`}>
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--dot)] opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--dot)]" />
-          </span>
+        <div className={`mb-6 ${PILL} ${tone}`}>
+          <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--dot)]" />
           {badge}
         </div>
       )}
       {/* Beside a visual the text column is narrower, so the title steps down
           a size there rather than wrapping to four lines. */}
       <h1
-        className={`text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl ${
-          visual ? "lg:text-[3.25rem] xl:text-[3.6rem]" : "lg:text-[4rem]"
+        className={`text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.032em] text-white sm:text-[2.75rem] ${
+          visual ? "lg:text-[3rem]" : "lg:text-[3.25rem]"
         }`}
       >
         {title}
         {accent && (
-          <span className={`${inlineAccent ? "inline" : "block"} animate-[gradient-shift_8s_ease_infinite] bg-gradient-to-r from-accent-soft via-accent to-accent-2 bg-[length:200%_auto] bg-clip-text pb-1 text-transparent`}>
+          <span className={`${inlineAccent ? "inline" : "block"} bg-gradient-to-r from-accent-soft to-accent bg-clip-text pb-1 text-transparent`}>
             {accent}
           </span>
         )}
       </h1>
-      {subhead && <div className={`mt-6 max-w-2xl ${LEAD} ${centred ? "mx-auto" : ""}`}>{subhead}</div>}
+      {subhead && <div className={`mt-5 max-w-xl ${LEAD} ${centred ? "mx-auto" : ""}`}>{subhead}</div>}
     </div>
   );
 

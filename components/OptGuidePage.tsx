@@ -26,7 +26,7 @@ import { APP_URL, SITE_URL } from "@/lib/site";
 import { CONTENT_SNAPSHOTS, reportStaleContent } from "@/lib/contentFreshness";
 import { OPT_GUIDES } from "@/lib/optGuides";
 import Chevron from "@/components/Chevron";
-import { BTN_PRIMARY, BTN_SECONDARY, CtaPanel, INNER, LABEL, PAD, PageHero, R_CARD, SECTION, SMALL, pad2, FaqSection } from "@/components/page/Layout";
+import { BTN_PRIMARY, CtaPanel, INNER, LABEL, PAD, PageHero, R_CARD, SECTION, SMALL, pad2, FaqSection } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 
 export interface OptKeyFact {
@@ -65,6 +65,8 @@ export interface OptGuideProps {
   sourcesTitle?: string;
   hideCheckedDate?: boolean;
 }
+
+const SHORT_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 const LONG_DATE = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -172,37 +174,31 @@ export default function OptGuidePage(props: OptGuideProps) {
             badge={
               props.badge ?? (
                 <span>
-                  Checked against USCIS and DHS sources on <time dateTime={checkedAt}>{checkedLabel}</time>
+                  Checked <time dateTime={checkedAt}>{SHORT_DATE.format(new Date(`${checkedAt}T00:00:00Z`))}</time> against USCIS sources
                 </span>
               )
             }
             title={props.h1}
             accent={props.h1Accent}
             visual={props.visual}
-            subhead={
-              <>
-                <p>{props.intro}</p>
-                <p className={`mt-6 ${SMALL}`}>
-                  {props.disclaimer ?? (
-                    <>
-                      General information from official sources, not legal advice. Your DSO and the record in SEVIS have the
-                      final word on your own case.
-                    </>
-                  )}
-                </p>
-              </>
-            }
+            subhead={<p>{props.intro}</p>}
             aside={
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              props.tool ? null : (
                 <a href={signUpUrl} className={`${BTN_PRIMARY} w-full sm:w-auto`}>
-                  Make your OPT days count <Chevron />
+                  Start free <Chevron />
                 </a>
-                <Link href="/how-it-works" className={`${BTN_SECONDARY} w-full sm:w-auto`}>
-                  See how it works
-                </Link>
-              </div>
+              )
             }
           />
+
+          {/* A data tool is what the reader came for: it sits right under the hero. */}
+          {props.tool && (
+            <section id="tool" data-section="tool" data-section-name="Interactive tool" className={`scroll-mt-24 pb-16 ${PAD}`}>
+              <Reveal className={INNER}>
+                {props.tool}
+              </Reveal>
+            </section>
+          )}
 
           {/* ── Key facts: the numbers the reader came for ─────────────── */}
           <section data-section="key-facts" data-section-name="Key facts" className={`pb-16 ${PAD}`}>
@@ -217,14 +213,6 @@ export default function OptGuidePage(props: OptGuideProps) {
               </RevealGroup>
             </div>
           </section>
-
-          {props.tool && (
-            <section data-section="tool" data-section-name="Interactive tool" className={`pb-20 ${PAD}`}>
-              <Reveal className={INNER}>
-                {props.tool}
-              </Reveal>
-            </section>
-          )}
 
           {/* ── The guide: each section a row (heading left, content right),
               then the sources and checked date, always visible ── */}
@@ -268,6 +256,9 @@ export default function OptGuidePage(props: OptGuideProps) {
                       </li>
                     ))}
                   </ol>
+                  <p className={`mt-6 ${SMALL}`}>
+                    {props.disclaimer ?? "General information from official sources, not legal advice. Your DSO and the record in SEVIS have the final word on your own case."}
+                  </p>
                   <PreferredSourceCallout
                     className="mt-6"
                     text="OPT rules and USCIS processing change. Follow our updates in Google:"

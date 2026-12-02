@@ -130,7 +130,7 @@ export default function ProductHero({ chapter, scene, sceneOnMobile, breadcrumb,
             <h1 className={H1}>
               {title}
               {accent && (
-                <span className="block animate-[gradient-shift_8s_ease_infinite] bg-gradient-to-r from-accent-soft via-accent to-accent-2 bg-[length:200%_auto] bg-clip-text pb-1 text-transparent">
+                <span className="block bg-gradient-to-r from-accent-soft to-accent bg-clip-text pb-1 text-transparent">
                   {accent}
                 </span>
               )}
