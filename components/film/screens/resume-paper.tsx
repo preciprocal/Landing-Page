@@ -15,11 +15,19 @@ export type ResumeDoc = {
   sections: { title: string; lines: ResumeLine[] }[];
 };
 
-export function ResumePaper({ doc, base = 8, mark, highlight, cam, className }: {
-  doc: ResumeDoc; base?: number; mark?: string; highlight?: string; cam?: (bullet: string) => string | undefined; className?: string;
+/**
+ * `letter`: drawn as the app's editor draws it, a US Letter page (816 by
+ * 1056 px, one-inch margins, 10pt Calibri) scaled to the width it is given.
+ * The scale comes from container query units, not a transform.
+ */
+export function ResumePaper({ doc, base = 8, letter, mark, highlight, cam, className }: {
+  doc: ResumeDoc; base?: number; letter?: boolean; mark?: string; highlight?: string; cam?: (bullet: string) => string | undefined; className?: string;
 }) {
-  return (
-    <div className={cn("bg-white text-left leading-[1.32] text-black", className)} style={{ fontSize: base, fontFamily: "Calibri, Carlito, 'Segoe UI', sans-serif" }}>
+  const page = (
+    <div className={cn("overflow-hidden bg-white text-left leading-[1.32] text-black", className)}
+      style={letter
+        ? { fontSize: "calc(100cqw * 13.33 / 816)", aspectRatio: "816 / 1056", padding: "5.4em", fontFamily: "Calibri, Carlito, 'Segoe UI', sans-serif" }
+        : { fontSize: base, fontFamily: "Calibri, Carlito, 'Segoe UI', sans-serif" }}>
       <p className="text-center text-[2.1em] font-bold uppercase leading-none tracking-[0.01em]">{doc.name}</p>
       <p className="mt-[0.5em] text-center text-[0.95em]">
         {doc.contact.map((c, i) => (
@@ -56,4 +64,5 @@ export function ResumePaper({ doc, base = 8, mark, highlight, cam, className }: 
       ))}
     </div>
   );
+  return letter ? <div className="w-full" style={{ containerType: "inline-size" }}>{page}</div> : page;
 }

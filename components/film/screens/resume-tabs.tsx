@@ -33,7 +33,7 @@ import { ResumePaper, type ResumeDoc } from "./resume-paper";
  * targets. `mark` paints the editor's hover highlight (#fde68a, amber outline).
  */
 function ResumePage({ doc, mark, cam, className }: { doc: ResumeDoc; mark?: string; cam?: (bullet: string) => string | undefined; className?: string }) {
-  return <ResumePaper doc={doc} base={7.6} mark={mark} cam={cam} className={className} />;
+  return <ResumePaper doc={doc} letter mark={mark} cam={cam} className={className} />;
 }
 
 /** components/resume/ResumePreview.tsx: the PDF canvas at full width, with View PDF and Download over it. */
@@ -41,7 +41,7 @@ function PdfPreview({ doc }: { doc: ResumeDoc }) {
   return (
     <div className="flex h-full min-w-0 flex-col overflow-hidden">
       <div className="relative min-h-0 flex-1 overflow-hidden bg-white/[0.024]">
-        <ResumePage doc={doc} className="h-full px-7 py-7" />
+        <div className="p-4"><ResumePage doc={doc} className="rounded shadow-2xl" /></div>
         <div className="absolute bottom-3 left-3 right-3 z-20 flex gap-2">
           <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/60 px-3 py-2 text-[11px] font-medium text-white backdrop-blur-sm"><Eye className="h-3 w-3" /> View PDF</span>
           <span className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/60 px-3 py-2 text-[11px] font-medium text-white backdrop-blur-sm"><Download className="h-3 w-3" /> Download</span>
@@ -95,8 +95,8 @@ function Editor({ doc, mark, cam, save }: { doc: ResumeDoc; mark?: string; cam?:
         </div>
       </div>
       <div className="relative min-h-0 flex-1 overflow-hidden bg-white/[0.024]">
-        <div className="flex h-full justify-center px-4 pt-6">
-          <ResumePage doc={doc} mark={mark} cam={cam} className="min-h-full w-full rounded-t border border-b-0 border-white/10 px-7 py-7 shadow-2xl" />
+        <div className="flex justify-center px-4 py-6">
+          <ResumePage doc={doc} mark={mark} cam={cam} className="rounded border border-white/10 shadow-2xl" />
         </div>
       </div>
       <div className="flex h-8 flex-shrink-0 items-center justify-center border-t border-white/[0.05]"><p className="text-[11px] text-[#5c6068]">Saves automatically 3 seconds after you stop typing</p></div>

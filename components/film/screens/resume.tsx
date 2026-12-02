@@ -21,8 +21,8 @@ export type { ResumeDoc } from "./resume-paper";
 function Page({ doc, highlight }: { doc: ResumeDoc; highlight?: string }) {
   return (
     <div className="flex h-full flex-col bg-white/[0.024]">
-      <div className="min-h-0 flex-1 overflow-hidden px-3 pt-3">
-        <ResumePaper doc={doc} base={7.2} highlight={highlight} className="min-h-full rounded-t-md border border-b-0 border-white/10 px-5 py-5 shadow-2xl" />
+      <div className="min-h-0 flex-1 overflow-hidden p-4">
+        <ResumePaper doc={doc} letter highlight={highlight} className="rounded-md border border-white/10 shadow-2xl" />
       </div>
       <div className="flex h-8 items-center px-4 text-[11px] text-[#5c6068]">Saves automatically 3 seconds after you stop typing</div>
     </div>
