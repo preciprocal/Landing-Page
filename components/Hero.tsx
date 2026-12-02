@@ -270,7 +270,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className={`mt-7 max-w-2xl ${LEAD}`}
         >
-          Preciprocal is the job search platform for international students: your resume tailored to each job, AI mock interviews, and H-1B sponsor and E-Verify checks on every employer before you apply.
+          Tailored resumes, AI mock interviews and H-1B sponsor checks, built for international students.
         </motion.p>
 
         {/* The core tools, linked */}
