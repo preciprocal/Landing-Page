@@ -79,9 +79,9 @@ export default function ProblemSection() {
           />
         </RevealOnScroll>
 
-        <StaggerChildren className="grid gap-3 lg:grid-cols-2">
+        <StaggerChildren className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FACTS.map((f, i) => (
-            <StaggerItem key={f.stat}>
+            <StaggerItem className="h-full" key={f.stat}>
               {/* The card, not the stripe, watches the viewport: a stripe at
                   scaleY(0) has no height, so it could miss its own reveal and
                   stay hidden (the first two did). */}
@@ -89,27 +89,22 @@ export default function ProblemSection() {
                 initial="hidden"
                 whileInView="shown"
                 viewport={{ once: true, amount: 0.4 }}
-                className={`relative flex flex-col items-start gap-2 overflow-hidden rounded-xl border p-5 pl-6 sm:flex-row sm:items-center sm:gap-5 sm:pl-7 ${f.card}`}
+                className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6"
               >
-                {/* An accent stripe in the fact's colour, drawn top to bottom
-                    on reveal. It marks the rule; it is not a measure, so it
-                    has no length to misread. */}
+                {/* A thin line in the fact's colour across the top, drawn on reveal. */}
                 <motion.span
                   aria-hidden="true"
                   variants={{
-                    hidden: { scaleY: 0 },
-                    shown: { scaleY: 1, transition: { delay: 0.25 + i * 0.12, duration: 0.6, ease: "easeOut" } },
+                    hidden: { scaleX: 0 },
+                    shown: { scaleX: 1, transition: { delay: 0.25 + i * 0.12, duration: 0.6, ease: "easeOut" } },
                   }}
-                  className={`absolute inset-y-0 left-0 w-1 origin-top bg-gradient-to-b ${f.bar}`}
+                  className={`absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r ${f.bar}`}
                 />
-                <div className="flex-shrink-0 sm:w-24 sm:text-right">
-                  <span className={`text-2xl font-semibold tracking-[-0.03em] sm:text-3xl ${f.color}`}>{f.stat}</span>
-                  {f.unit && <span className="ml-1 text-xs font-semibold text-slate-500">{f.unit}</span>}
-                </div>
-                <div className={`hidden h-10 w-px flex-shrink-0 sm:block ${f.divider}`} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[15px] leading-snug text-slate-200">{f.line}</p>
-                </div>
+                <p className="flex items-baseline gap-1.5">
+                  <span className={`text-4xl font-semibold tracking-[-0.03em] ${f.color}`}>{f.stat}</span>
+                  {f.unit && <span className="text-sm font-medium text-slate-500">{f.unit}</span>}
+                </p>
+                <p className="mt-4 text-[15px] leading-relaxed text-slate-300">{f.line}</p>
               </motion.div>
             </StaggerItem>
           ))}

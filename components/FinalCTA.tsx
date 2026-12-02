@@ -6,7 +6,7 @@ import { APP_URL } from "@/lib/site";
 import { MagneticHover } from "@/components/LandingAnimations";
 import SmoothGlow from "@/components/ui/SmoothGlow";
 
-import { BTN_PRIMARY, H2 } from "@/components/page/Layout";
+import { BTN_PRIMARY } from "@/components/page/Layout";
 export default function FinalCTA() {
   return (
     <section className="relative py-32 overflow-hidden">
@@ -28,7 +28,7 @@ export default function FinalCTA() {
           className="h-[1px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-[800px] mx-auto px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-[1000px] px-6 text-center">
         <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
           className="text-[13px] text-indigo-400 font-medium mb-6">
           You read this far. The clock did not stop while you did.
@@ -36,7 +36,7 @@ export default function FinalCTA() {
 
         <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className={`${H2} mb-5`}>
+          className="mb-6 text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[3.5rem] lg:text-[4.25rem]">
           Make the days you have left
           <br />
           <span className="text-gradient">count.</span>

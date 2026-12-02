@@ -63,6 +63,7 @@ const RESOURCES_GROUPS = [
       { label: "All Features",           href: "/features",                   sub: "Every tool, by search stage" },
       { label: "Free ATS Checker",       href: "/free-ats-checker",           sub: "Score your resume in 60s" },
       { label: "Resume Tailoring",       href: "/resume-tailoring",           sub: "Match any job description" },
+      { label: "Auto-apply",             href: "/auto-apply",                 sub: "A tailored resume for every job" },
       { label: "LinkedIn Optimizer",     href: "/linkedin-profile-optimizer", sub: "Get found by recruiters" },
       { label: "Cover Letter Generator", href: "/cover-letter-generator",     sub: "Tailored letters in seconds" },
     ],

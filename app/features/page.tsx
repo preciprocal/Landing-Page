@@ -67,6 +67,13 @@ const STAGES: Stage[] = [
           "Paste a job description and get bullet-level rewrites for that role.",
       },
       {
+        name: "Auto-apply",
+        href: "/auto-apply",
+        pain: "Every job wants its own resume, letter and form.",
+        promise:
+          "A fact-checked resume and cover letter per job, with the form filled in for you to submit.",
+      },
+      {
         name: "LinkedIn optimisation",
         href: "/linkedin-profile-optimizer",
         pain: "Recruiters are searching for people like you and not finding you.",
@@ -246,8 +253,8 @@ export default function FeaturesPage() {
           badge="Everything included"
           title={
             <span className="block lg:text-[3.35rem] lg:leading-[1.06]">
-              The job search asks for twelve different things.{" "}
-              <span className={`block pb-1 ${ACCENT_TEXT}`}>All twelve are here.</span>
+              The job search asks for thirteen different things.{" "}
+              <span className={`block pb-1 ${ACCENT_TEXT}`}>All thirteen are here.</span>
             </span>
           }
           subhead={

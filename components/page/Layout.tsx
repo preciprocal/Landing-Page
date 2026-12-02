@@ -153,7 +153,7 @@ export const LINK_ACTION = "inline-flex items-center gap-1 text-sm font-semibold
  * 3.6rem so it stays on three lines (at 4rem the illustrated heroes wrap to four).
  */
 export const H1 = "text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.032em] text-white sm:text-[2.75rem] lg:text-[3.25rem]";
-export const H2 = "text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.625rem]";
+export const H2 = "text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[2.5rem] lg:text-[3rem]";
 export const H3 = "text-[17px] font-semibold leading-snug tracking-[-0.01em] text-white";
 
 /** Body text: the hero subhead, running text, captions, and labels. */

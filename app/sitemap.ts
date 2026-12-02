@@ -134,6 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[
       "linkedin-profile-optimizer",
       "resume-tailoring",
+      "auto-apply",
       "job-application-tracker",
       "interview-study-planner",
       "cold-email-generator",
@@ -381,7 +382,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const commercial = new Set([
     "/", "/pricing", "/how-it-works", "/features",
     "/ai-mock-interview", "/cover-letter-generator", "/free-ats-checker",
-    "/linkedin-profile-optimizer", "/resume-tailoring", "/job-application-tracker",
+    "/linkedin-profile-optimizer", "/resume-tailoring", "/auto-apply", "/job-application-tracker",
     "/interview-study-planner", "/cold-email-generator", "/recruiter-contact-finder",
     "/interview-debrief", "/chrome-extension",
     "/for/international-students", "/for/new-grads", "/for/career-changers",

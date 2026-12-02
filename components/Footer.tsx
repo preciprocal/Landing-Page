@@ -19,6 +19,7 @@ const FOOTER_COLUMNS = [
       { label: "All Features",       href: "/features" },
       { label: "Free ATS Checker",   href: "/free-ats-checker" },
       { label: "Resume Tailoring",   href: "/resume-tailoring" },
+      { label: "Auto-apply",         href: "/auto-apply" },
       { label: "LinkedIn Optimizer", href: "/linkedin-profile-optimizer" },
       { label: "Cover Letters",      href: "/cover-letter-generator" },
       { label: "Pricing",            href: "/pricing" },

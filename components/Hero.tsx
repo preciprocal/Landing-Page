@@ -324,7 +324,7 @@ export default function Hero() {
             { href: "/ai-mock-interview", label: "AI mock interviews" },
             { href: "/opt/employer-lookup", label: "H-1B sponsor checker" },
             { href: "/job-application-tracker", label: "Job tracker" },
-            { href: "/chrome-extension", label: "Autofill extension" },
+            { href: "/auto-apply", label: "Auto-apply" },
           ].map((t, i) => (
             <span key={t.href} className="flex items-center">
               {i > 0 && <span aria-hidden="true" className="mx-2 h-1 w-1 rounded-full bg-slate-700" />}
