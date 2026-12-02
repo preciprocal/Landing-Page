@@ -21,7 +21,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, ChevronDown, Clock, ExternalLink, Minus, Search, X } from "lucide-react";
+import { Check, ChevronDown, Clock, Minus, Search, X } from "lucide-react";
 
 const EVERIFY_SEARCH = "https://www.e-verify.gov/e-verify-employer-search";
 const H1B_HUB = "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub";
@@ -241,22 +241,14 @@ export default function EverifySearch() {
           )}
         </AnimatePresence>
 
-        <p className="mt-5 text-[13px] leading-relaxed text-slate-400">
-          Sources:{" "}
-          <a href={EVERIFY_SEARCH} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-0.5 ${link}`}>
-            USCIS E-Verify Employer Search
-            <ExternalLink aria-hidden="true" className="h-3 w-3" />
-          </a>
-          {result?.everify.sourceUpdated ? ` (current as of ${day(result.everify.sourceUpdated)})` : ""} and{" "}
-          <a href={H1B_HUB} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-0.5 ${link}`}>
-            USCIS H-1B Employer Data Hub
-            <ExternalLink aria-hidden="true" className="h-3 w-3" />
-          </a>
-          {result?.h1b?.dataThrough ? ` (through ${day(result.h1b.dataThrough)})` : ""}. E-Verify records are self-reported by
-          employers. H-1B figures count workers approved on USCIS&apos;s first decision and show past petitions, not whether an
-          employer will sponsor you. For reference only; Preciprocal is not affiliated with USCIS or the Department of Homeland
-          Security.
-        </p>
+        {/* Sources only once there is a result to explain. */}
+        {result && (
+          <p className="mt-5 text-[12.5px] leading-relaxed text-slate-500">
+            From <a href={EVERIFY_SEARCH} target="_blank" rel="noopener noreferrer" className={link}>USCIS E-Verify</a>
+            {result.everify.sourceUpdated ? ` (${day(result.everify.sourceUpdated)})` : ""} and{" "}
+            <a href={H1B_HUB} target="_blank" rel="noopener noreferrer" className={link}>H-1B</a> records. Past petitions, not a promise of sponsorship.
+          </p>
+        )}
       </div>
     </div>
   );
