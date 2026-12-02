@@ -60,8 +60,7 @@ export default function FinalCTA() {
             </a>
           </MagneticHover>
           <p className="text-[12px] text-slate-600 mt-3">
-            Free plan available · No credit card · Cancel anytime ·{" "}
-            <a href="/faq" className="text-indigo-400/60 hover:text-indigo-400 transition-colors">FAQ</a>
+            Questions? <a href="/faq" className="text-indigo-400/60 hover:text-indigo-400 transition-colors">Read the FAQ</a>
           </p>
         </motion.div>
       </div>
