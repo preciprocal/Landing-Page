@@ -23,7 +23,7 @@ import OptGuidePage from "@/components/OptGuidePage";
 import EverifySearch from "@/components/opt/EverifySearch";
 import { SRC } from "@/lib/optSources";
 
-const TITLE = "H-1B Sponsor Checker and E-Verify Employer Search for OPT";
+const TITLE = "H-1B Sponsor Checker and E-Verify Employer Search";
 const DESCRIPTION =
   "Free employer lookup for F-1 students: see if a company is enrolled in E-Verify for STEM OPT, and how many H-1B workers USCIS approved for it each year.";
 

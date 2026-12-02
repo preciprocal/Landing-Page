@@ -1,425 +1,196 @@
 "use client";
+// The homepage feature grid: six real pieces of the app (the same components
+// the product films use, copied from the Dashboard), each in a quiet card with
+// one line of copy and a link to its feature page. The app pieces drift a few
+// pixels against the page as it scrolls (transform only, one motion value per
+// card). Example data, labelled under the grid.
+import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, AlertTriangle, Ghost } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { H2, LEAD, SECTION } from "@/components/page/Layout";
+import { satoshi } from "@/components/film/fonts";
+import { AppCard, Pipeline, type Job } from "@/components/film/screens/tracker";
+import { KpiStrip } from "@/components/film/app-ui";
+import { trackerKpis } from "@/components/film/screens/tracker";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Zap, Shield, Target, Users, TrendingUp,
-  CheckCircle2, Lock,
-  BarChart3, Brain, Mic, FileText, Sparkles, Award,
-  Globe, Briefcase, MonitorSmartphone,
-} from "lucide-react";
-import { BODY, H2, H3, LABEL, SMALL } from "@/components/page/Layout";
+/** Renders an app piece at its natural width, scaled to fit the card. */
+function Scaled({ width, children }: { width: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(0.6);
+  const [h, setH] = useState<number | null>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current, In = inner.current;
+    if (!el || !In) return;
+    const fit = () => { const s = Math.min(1, el.offsetWidth / width); setK(s); setH(In.offsetHeight * s); };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el); ro.observe(In);
+    return () => ro.disconnect();
+  }, [width]);
+  return (
+    <div ref={ref} className="relative w-full" style={{ height: h ?? undefined }}>
+      <div ref={inner} className="absolute left-0 top-0 origin-top-left text-left" style={{ width, transform: `scale(${k})` }}>{children}</div>
+    </div>
+  );
+}
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// SHARED, Card with cursor-follow glow
-// ═══════════════════════════════════════════════════════════════════════════════
-
-function Card({ children, className = "", delay = 0 }: {
-  children: React.ReactNode; className?: string; delay?: number;
+function Tile({ title, body, href, link, children, className, depth = 18 }: {
+  title: string; body: string; href: string; link: string; children: ReactNode; className?: string; depth?: number;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [depth, -depth]);
   return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ delay, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative rounded-xl border border-white/[0.07] bg-[#0a0f1e]/80 overflow-hidden group transition-colors duration-500 ${className}`}
-      style={{ borderColor: isHovered ? "rgba(99,102,241,0.3)" : undefined }}
-    >
-      <div className="pointer-events-none absolute inset-0 z-[1] transition-opacity duration-300"
-        style={{ opacity: isHovered ? 1 : 0, background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(99,102,241,0.07), transparent 40%)` }} />
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-px z-[1] transition-opacity duration-300"
-        style={{ opacity: isHovered ? 1 : 0, background: `radial-gradient(300px circle at ${mousePos.x}px 0px, rgba(99,102,241,0.5), transparent 60%)` }} />
-      {children}
-    </motion.div>
+    <article ref={ref} className={cn("group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0d14]", className)}>
+      <div className="p-6 pb-0 sm:p-7 sm:pb-0">
+        <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
+        <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-slate-400">{body}</p>
+        <Link href={href} className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-indigo-300 transition-colors hover:text-white">
+          {link}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+      <div aria-hidden="true" className="relative mt-6 flex-1 overflow-hidden px-6 sm:px-7 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+        <motion.div style={{ y }} className="will-change-transform">{children}</motion.div>
+      </div>
+    </article>
   );
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// ROW 1, WHAT IT DOES (3 large cards)
-// ═══════════════════════════════════════════════════════════════════════════════
+// Example data (Google's records are real: USCIS H-1B data for GOOGLE LLC and the E-Verify list).
+const GOOGLE: Job = { company: "Google", role: "Software Engineer, New Grad", location: "Mountain View, CA", type: "Onsite", when: "Today", everify: "verified", h1b: { count: 6163, year: "FY2026" }, status: "Wishlist", source: "LinkedIn" };
+const PARCEL: Job = { company: "Parcel & Co", role: "Software Engineer I", location: "Austin, TX", type: "Onsite", when: "12 days ago", everify: "ended", status: "Applied", source: "Indeed" };
 
-// SpeedCard, shows actual product speed facts (not user outcome claims)
-function SpeedCard() {
-  const [active, setActive] = useState(0);
-  const items = [
-    { label: "Resume scanned & scored", time: "~60s", icon: FileText },
-    { label: "Cover letter generated", time: "~30s", icon: Sparkles },
-    { label: "Contact found", time: "~5s",  icon: Users },
-  ];
-
-  useEffect(() => {
-    const iv = setInterval(() => setActive(p => (p + 1) % 3), 2500);
-    return () => clearInterval(iv);
-  }, []);
-
+function KeywordMatch() {
   return (
-    <Card delay={0}>
-      <div className="p-6 h-full flex flex-col">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-            <Zap className="w-4 h-4 text-white" />
+    <div className="space-y-3 font-sans">
+      <div className="rounded-xl border border-white/[0.06] bg-white/[0.035] p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Job keyword match</p>
+          <span className="text-xs font-bold text-emerald-400">+37 pts</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="text-center"><p className="text-xl font-bold tabular-nums text-red-400">41</p><p className="text-[11px] text-slate-400">Before</p></div>
+          <div className="flex flex-1 items-center gap-2">
+            <div className="h-1.5 flex-1 rounded-full bg-white/[0.08]"><div className="h-full w-[41%] rounded-full bg-red-500/60" /></div>
+            <ArrowRight className="h-3.5 w-3.5 text-slate-500" />
+            <div className="h-1.5 flex-1 rounded-full bg-white/[0.08]"><div className="h-full w-[78%] rounded-full bg-emerald-500" /></div>
           </div>
-          <div>
-            <h3 className={H3}>Seconds, not hours</h3>
-            <p className={SMALL}>What used to take a full day now takes a coffee break</p>
+          <div className="text-center"><p className="text-xl font-bold tabular-nums text-emerald-400">78</p><p className="text-[11px] text-slate-400">After</p></div>
+        </div>
+      </div>
+      <div className="space-y-2.5 rounded-xl border border-white/[0.06] bg-white/[0.035] p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Keyword Coverage</p>
+        <div className="flex flex-wrap gap-1">{["Java", "REST APIs", "SQL", "Distributed systems", "Testing"].map(k => <span key={k} className="rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] text-emerald-300">{k}</span>)}</div>
+        <p className="text-[11px] font-medium text-amber-400">Not shown on your resume:</p>
+        <div className="flex flex-wrap gap-1">{["Go", "CI/CD"].map(k => <span key={k} className="rounded border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[11px] text-amber-300">{k}</span>)}</div>
+      </div>
+    </div>
+  );
+}
+
+function Panel() {
+  const P = [
+    { i: "PM", n: "Priya Menon", r: "HR Manager", g: "from-pink-500 to-rose-600" },
+    { i: "RS", n: "Rohan Sharma", r: "Software Engineer Lead", g: "from-blue-500 to-indigo-600", on: true },
+  ];
+  return (
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-3">
+        {P.map(p => (
+          <div key={p.n} className={cn("relative flex flex-col items-center rounded-2xl border bg-white/[0.024] px-3 py-6", p.on ? "border-blue-500/30 ring-2 ring-blue-500/50" : "border-slate-800")}>
+            {p.on && <span className="absolute right-3 top-3 rounded-full bg-[#6e79d6] px-2.5 py-0.5 text-xs font-medium text-white">Lead</span>}
+            <span className={cn("flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/[0.08] bg-gradient-to-br text-lg font-bold text-white", p.g)}>{p.i}</span>
+            <p className={cn("mt-2.5 text-sm font-medium", p.on ? "text-blue-300" : "text-white")}>{p.n}</p>
+            <p className="text-xs text-slate-400">{p.r}</p>
+            <span className={cn("mt-2 rounded-full border px-2.5 py-0.5 text-[11px]", p.on ? "border-blue-500/20 bg-blue-500/10 text-blue-400" : "border-emerald-500/20 bg-emerald-500/10 text-emerald-400")}>{p.on ? "Speaking" : "Available"}</span>
           </div>
-        </div>
-
-        <div className="flex-1 flex flex-col justify-center">
-          <AnimatePresence mode="wait">
-            <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }} className="text-center py-4">
-              {(() => { const Icon = items[active].icon; return <Icon className="w-6 h-6 text-amber-400 mx-auto mb-2" />; })()}
-              <p className="text-[36px] font-semibold tracking-[-0.035em] text-white leading-none">{items[active].time}</p>
-              <p className="text-[12px] text-slate-400 mt-1">{items[active].label}</p>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="flex gap-1.5 justify-center mt-auto">
-          {items.map((_, i) => (
-            <div key={i} className={`h-1 rounded-full transition-all duration-300 ${active === i ? "w-6 bg-amber-500" : "w-1.5 bg-white/[0.1]"}`} />
-          ))}
-        </div>
+        ))}
       </div>
-    </Card>
+      <div className="rounded-xl border border-white/[0.08] bg-white/[0.042] px-4 py-3">
+        <p className="mb-1.5 flex items-center gap-2 text-sm font-medium text-slate-400"><span className="h-2 w-2 rounded-full bg-[#6e79d6]" />Live Transcript</p>
+        <p className="text-sm text-white">Walk me through how you&apos;d design a URL shortener that handles a spike in traffic.</p>
+      </div>
+    </div>
   );
 }
 
-// ─── AccuracyCard replaced with DepthCard ─────────────────────────────────────
-// The original AccuracyCard showed "ATS pass rate 89%", "Interview callback 3.2x",
-// "Offer rate lift 47%", all fabricated, labelled "Real results, not promises".
-// Replaced with product capability facts: what the resume analysis actually checks.
-
-function DepthCard() {
-  const dimensions = [
-    { label: "ATS keyword match",       color: "bg-emerald-500", pct: "w-[78%]" },
-    { label: "Formatting compatibility",color: "bg-blue-500",    pct: "w-[92%]" },
-    { label: "Section structure",        color: "bg-purple-500",  pct: "w-[85%]" },
-    { label: "Impact quantification",    color: "bg-amber-500",   pct: "w-[60%]" },
-  ];
-
+function Unemployment() {
   return (
-    <Card delay={0.1}>
-      <div className="p-6 h-full flex flex-col">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
-            <Target className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <h3 className={H3}>A resume score out of 100</h3>
-            <p className={SMALL}>Scored on content, ATS fit, skills, structure and tone</p>
-          </div>
-        </div>
-
-        <div className="space-y-3 flex-1 flex flex-col justify-center">
-          {dimensions.map((d, i) => (
-            <div key={d.label}>
-              <div className="flex items-baseline justify-between mb-1">
-                <span className="text-[11px] text-slate-300 font-medium">{d.label}</span>
-              </div>
-              <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: d.pct.replace("w-[", "").replace("]", "") }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + i * 0.15, duration: 1 }}
-                  className={`h-full rounded-full ${d.color}`}
-                  style={{ width: undefined }}
-                >
-                  {/* Use framer-motion width animation via style instead of class */}
-                </motion.div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-white/[0.04]">
-          <BarChart3 className="w-3 h-3 text-indigo-400" />
-          <span className="text-[12px] text-slate-500">Score updates instantly as you edit your resume</span>
-        </div>
-      </div>
-    </Card>
+    <div className="rounded-xl bg-white/[0.02] px-4 py-4 ring-1 ring-inset ring-white/[0.06]">
+      <p className="text-[12px] text-[#8a8f98]">Unemployment days</p>
+      <p className="mt-1 text-[15px] text-white"><span className="font-semibold tabular-nums">29</span> of 90 left</p>
+      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"><div className="h-full w-[68%] rounded-full bg-amber-400" /></div>
+      <p className="mt-3 text-[12px] leading-relaxed text-[#8a8f98]">195 days left on OPT, ends Jun 14, 2027</p>
+    </div>
   );
 }
 
-function CoverageCard() {
-  const features = [
-    { icon: FileText,    label: "Resume analysis", sub: "5 analysis types" },
-    { icon: Mic,         label: "Mock interviews",  sub: "A voice AI panel" },
-    { icon: Sparkles,    label: "Cover letters",    sub: "Company-researched" },
-    { icon: Brain,       label: "Study planner",    sub: "AI-generated schedule" },
-    { icon: Briefcase,   label: "Job tracker",      sub: "Kanban + contacts" },
-    { icon: TrendingUp,  label: "Career tools",     sub: "LinkedIn + outreach" },
-  ];
-
+function Areas() {
+  const A = [["Communication Skills", 81, "bg-emerald-400", "text-emerald-300"], ["Technical Knowledge", 74, "bg-sky-400", "text-sky-300"], ["Confidence and Clarity", 58, "bg-amber-400", "text-amber-300"]] as const;
   return (
-    <Card delay={0.2}>
-      <div className="p-6 h-full flex flex-col">
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center">
-            <Shield className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <h3 className={H3}>One platform, zero gaps</h3>
-            <p className={SMALL}>Everything you need, nothing you have to piece together</p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 flex-1">
-          {features.map((f, i) => {
-            const Icon = f.icon;
-            return (
-              <motion.div key={f.label}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 + i * 0.08 }}
-                className="p-2.5 bg-white/[0.02] border border-white/[0.05] rounded-xl flex items-center gap-2 hover:border-indigo-500/20 hover:bg-white/[0.03] transition-all"
-              >
-                <Icon className="w-4 h-4 text-indigo-400 flex-shrink-0" />
-                <div>
-                  <p className="text-[9px] font-semibold text-white">{f.label}</p>
-                  <p className="text-[7px] text-slate-500">{f.sub}</p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-1.5 mt-3 pt-3 border-t border-white/[0.04]">
-          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-          <span className="text-[12px] text-slate-500">Competitors charge $50-100/mo for one of these tools</span>
-        </div>
-      </div>
-    </Card>
+    <ul className="space-y-3.5 rounded-xl border border-white/[0.08] p-4">
+      {A.map(([n, s, bar, txt]) => (
+        <li key={n}>
+          <div className="flex justify-between text-[13px]"><span className="font-medium text-white">{n}</span><span className={cn("font-semibold tabular-nums", txt)}>{s}</span></div>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]"><div className={cn("h-full rounded-full", bar)} style={{ width: `${s}%` }} /></div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// ROW 2, DIFFERENTIATORS (4 cards)
-// ═══════════════════════════════════════════════════════════════════════════════
-
-function NotChatbotCard() {
-  const panelMembers = [
-    { name: "HR",   color: "bg-pink-500" },
-    { name: "Lead", color: "bg-blue-500" },
-    { name: "Dev",  color: "bg-green-500" },
-    { name: "You",  color: "bg-indigo-500" },
-  ];
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const iv = setInterval(() => setActive(p => (p + 1) % 4), 2000);
-    return () => clearInterval(iv);
-  }, []);
-
+function Warnings() {
   return (
-    <Card delay={0}>
-      <div className="p-5 h-full flex flex-col">
-        <h3 className={`${H3} mb-1`}>Not a chatbot.</h3>
-        <p className={`${SMALL} mb-3`}>A voice panel, an HR interviewer and a technical lead, asks the questions and follows up like a real round.</p>
-
-        <div className="flex items-center gap-2 flex-1 justify-center">
-          {panelMembers.map((m, i) => (
-            <div key={m.name} className="text-center">
-              <div className={`w-10 h-10 ${m.color} rounded-full flex items-center justify-center text-[8px] font-bold text-white mx-auto transition-all duration-500 ${
-                active === i ? "ring-2 ring-blue-400 scale-110" : "opacity-60"
-              }`}>{m.name[0]}</div>
-              <p className={`text-[7px] mt-1 transition-colors ${active === i ? "text-white font-semibold" : "text-slate-600"}`}>{m.name}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-3 flex items-center gap-1.5">
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 font-semibold">Voice-based</span>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 font-semibold">Multi-round</span>
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">Scored</span>
-        </div>
-      </div>
-    </Card>
+    <div className="space-y-2">
+      {[
+        { I: AlertTriangle, t: "Says no visa sponsorship", c: "border-red-500/25 bg-red-500/10 text-red-300" },
+        { I: Ghost, t: "Likely a ghost job", c: "border-amber-500/25 bg-amber-500/10 text-amber-300" },
+      ].map(({ I, t, c }) => (
+        <div key={t} className={cn("flex items-center gap-2 rounded-lg border px-3 py-2.5 text-[13px] font-medium", c)}><I className="h-4 w-4" />{t}</div>
+      ))}
+      <div className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[12.5px] text-slate-400">2 questions left for you: work authorization and sponsorship are never guessed.</div>
+    </div>
   );
 }
-
-function BrutallyHonestCard() {
-  const scores = [
-    { label: "What you think",  value: "Great resume!",  color: "text-emerald-400", bg: "bg-emerald-500/10" },
-    { label: "What we tell you", value: "65/100: missing summary, weak verbs, no metrics on 3 bullets", color: "text-amber-400", bg: "bg-amber-500/10" },
-  ];
-
-  return (
-    <Card delay={0.1}>
-      <div className="p-5 h-full flex flex-col">
-        <h3 className={`${H3} mb-1`}>Brutally honest.</h3>
-        <p className={`${SMALL} mb-3`}>A straight score against the posting, showing exactly what is costing you interviews and how to fix it.</p>
-
-        <div className="space-y-2 flex-1">
-          {scores.map((s, i) => (
-            <motion.div key={s.label}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 + i * 0.2 }}
-              className={`p-3 rounded-xl ${s.bg} border border-white/[0.05]`}
-            >
-              <p className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold mb-1">{s.label}</p>
-              <p className={`text-[11px] font-semibold leading-snug ${s.color}`}>{s.value}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1.5 mt-3">
-          <BarChart3 className="w-3 h-3 text-indigo-400" />
-          <span className="text-[12px] text-slate-500">Benchmarked against hired candidates at your level</span>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// ─── StudentPriceCard ─────────────────────────────────────────────────────────
-function AINotGenericCard() {
-  const [step, setStep] = useState(0);
-  const examples = [
-    { label: "Generic AI output",      text: "I am a hardworking professional with experience in software development…",                                                            color: "text-red-400",     tag: "❌ Ignored" },
-    { label: "Preciprocal output",     text: "Built reconciliation pipeline processing $2.4B daily across 14 currencies, reducing failed transaction alerts by 38%…",             color: "text-emerald-400", tag: "✓ Specific & strong" },
-  ];
-
-  useEffect(() => {
-    const iv = setInterval(() => setStep(p => (p + 1) % 2), 3500);
-    return () => clearInterval(iv);
-  }, []);
-
-  return (
-    <Card delay={0.3}>
-      <div className="p-5 h-full flex flex-col">
-        <h3 className={`${H3} mb-1`}>Your story, not filler.</h3>
-        <p className={`${SMALL} mb-3`}>Written from your actual resume and the job description, not a template.</p>
-
-        <div className="flex-1">
-          <AnimatePresence mode="wait">
-            <motion.div key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              className="p-3 bg-white/[0.02] border border-white/[0.05] rounded-xl h-full flex flex-col"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[8px] text-slate-500 uppercase tracking-wider font-semibold">{examples[step].label}</span>
-                <span className={`text-[8px] font-semibold ${examples[step].color}`}>{examples[step].tag}</span>
-              </div>
-              <p className={`text-[11px] leading-relaxed flex-1 ${examples[step].color}`}>
-                &ldquo;{examples[step].text}&rdquo;
-              </p>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// ROW 3, TRUST BAR (full width)
-// ═══════════════════════════════════════════════════════════════════════════════
-
-function TrustBar() {
-  const items = [
-    { icon: Lock,              label: "Encrypted",              sub: "In transit and at rest. Never sold." },
-    { icon: MonitorSmartphone, label: "Chrome extension",        sub: "One-click import from any job board" },
-    { icon: Globe,             label: "Works everywhere",        sub: "Web app, no downloads, any device" },
-    // ⚠️  Refund wording: see REFUND_POLICY in lib/pricing.ts. Do not restate
-    // the retired "30-day money-back, no questions asked" claim here.
-    // Original read "Land an interview in 30 days or refund", that implies
-    // a guaranteed outcome we cannot promise and creates legal liability.
-    { icon: Award,             label: "Success Refund",          sub: "Land the job while subscribed, share your story, and that month is on us" },
-  ];
-
-  return (
-    <Card className="md:col-span-full" delay={0.1}>
-      <div className="p-5">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {items.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <motion.div key={item.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + i * 0.1 }}
-                className="flex items-center gap-3 p-3 bg-white/[0.02] border border-white/[0.05] rounded-lg"
-              >
-                <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-4 h-4 text-slate-400" />
-                </div>
-                <div>
-                  <p className="text-[13px] font-semibold text-white">{item.label}</p>
-                  <p className="text-[12px] text-slate-500">{item.sub}</p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// MAIN EXPORT
-// ═══════════════════════════════════════════════════════════════════════════════
 
 export default function BentoFeatures() {
   return (
-    <section id="features" className="relative py-20">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-            className={`${LABEL} text-indigo-400 mb-3`}>
-            Why Preciprocal
-          </motion.p>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className={`${H2} mb-4`}>
-            You&apos;ve seen what it does.
-            <br />
-            <span className="text-gradient">Here&apos;s why it works.</span>
-          </motion.h2>
-          <p className={`${BODY} max-w-lg mx-auto`}>
-            Every feature answers one question: does this help you get hired before your OPT days run out?
-          </p>
+    <div className={cn(SECTION, satoshi.variable)}>
+      <div className="mx-auto max-w-[1200px] px-6">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <h2 className={H2}>Everything you need to get hired on OPT</h2>
+          <p className={cn(LEAD, "mt-4")}>Each tool answers one problem international students actually hit, inside one app.</p>
         </div>
-
-        {/* Row 1: What it does, 3 equal cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <SpeedCard />
-          <DepthCard />
-          <CoverageCard />
+        <div className="grid gap-4 md:grid-cols-12">
+          <Tile className="md:col-span-7" title="Know who can hire you on OPT" body="Every job shows the employer's E-Verify status and past H-1B approvals, before you spend time applying."
+            href="/opt/employer-lookup" link="Check an employer">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><Scaled width={340}><AppCard job={GOOGLE} /></Scaled><div className="hidden sm:block"><Scaled width={340}><AppCard job={PARCEL} /></Scaled></div></div>
+          </Tile>
+          <Tile className="md:col-span-5" title="Your resume, tailored to each job" body="See your job keyword match before and after, and the keywords the posting asks for that you are missing."
+            href="/resume-tailoring" link="Tailor your resume">
+            <Scaled width={440}><KeywordMatch /></Scaled>
+          </Tile>
+          <Tile className="md:col-span-5" title="Practise the interview out loud" body="An AI panel built from the job description: an HR interviewer and a technical lead ask, you answer." href="/ai-mock-interview" link="Try a mock interview">
+            <Scaled width={440}><Panel /></Scaled>
+          </Tile>
+          <Tile className="md:col-span-7" title="Every application in one place" body="Replies, interviews and follow-ups at a glance, with the ones waiting over a week ready to chase." href="/job-application-tracker" link="See the tracker">
+            <Scaled width={640}><div className="space-y-3"><KpiStrip items={trackerKpis({ applied: 14, prev: 8, replied: 4, sent: 31, interviews: 1, next: "Tue, Dec 8", waiting: 9 })} /><Pipeline counts={{ Wishlist: 3, Applied: 26, "Phone Screen": 1, Technical: 1 }} /></div></Scaled>
+          </Tile>
+          <Tile className="md:col-span-4" title="Your OPT clock, counted" body="Add your dates once. The days left on OPT and your unemployment days stay on your dashboard." href="/opt/unemployment-calculator" link="How the 90 days work">
+            <Scaled width={360}><Unemployment /></Scaled>
+          </Tile>
+          <Tile className="md:col-span-4" title="Feedback that shows the gap" body="Scores by area after every practice interview, so you know what to fix before the real one." href="/ai-mock-interview" link="See the feedback">
+            <Scaled width={360}><Areas /></Scaled>
+          </Tile>
+          <Tile className="md:col-span-4" title="An extension that reads the fine print" body="Flags 'no sponsorship' lines and ghost jobs, and autofills without guessing sensitive answers." href="/chrome-extension" link="Get the extension">
+            <Scaled width={360}><Warnings /></Scaled>
+          </Tile>
         </div>
-
-        {/* Row 2: Differentiators, 3 equal cards. Price lives in the
-            pricing section below, so it is not repeated here. */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <NotChatbotCard />
-          <BrutallyHonestCard />
-          <AINotGenericCard />
-        </div>
-
-        {/* Row 3: Trust bar */}
-        <TrustBar />
+        <p className="mt-5 text-center text-[12.5px] text-slate-500">Screens from the app with example data. Google&apos;s E-Verify and H-1B figures are from USCIS and E-Verify records.</p>
       </div>
-    </section>
+    </div>
   );
 }

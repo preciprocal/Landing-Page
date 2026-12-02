@@ -29,13 +29,19 @@ import FreeToolsStrip from "@/components/FreeToolsStrip";
 
 export const metadata: Metadata = {
   // Page-level overrides (layout.tsx handles the base/template)
-  title: "Preciprocal | Land the Job Before Your OPT Clock Runs Out",
-
-  // 155 chars - specific, keyword-rich, includes price/guarantee for CTR
+  // Matched to real searches (Google suggestions, 2026-12-01): "ai job search",
+  // "jobs for international students in usa", "opt job search",
+  // "h1b sponsorship companies", "ai mock interview".
+  title: { absolute: "AI Job Search for International Students on OPT | Preciprocal" },
   description:
-    "Career prep for F-1 students on OPT: tailored resumes, AI mock interviews and a job tracker, so every application counts before your unemployment days run out. Free plan.",
+    "AI job search for F-1 students on OPT: your resume tailored to each job, AI mock interviews, and H-1B sponsor and E-Verify checks before you apply. Free plan.",
 
   keywords: [
+    "AI job search",
+    "jobs for international students in USA",
+    "OPT jobs for international students",
+    "H-1B sponsorship jobs",
+    "H-1B sponsor checker",
     "OPT job search",
     "F-1 OPT jobs",
     "international student job search",
@@ -55,9 +61,9 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
-    title: "Preciprocal | Your OPT Clock Is Running",
+    title: "Preciprocal: AI Job Search for F-1 Students on OPT",
     description:
-      "Up to 90 days of unemployment on OPT, 150 with STEM. Tailored resumes, interview practice and a tracker that make every application count. Free plan.",
+      "Resumes tailored to each job, AI mock interviews, and H-1B sponsor and E-Verify checks on every employer. Get hired on OPT before time runs out. Free plan.",
     url: "https://preciprocal.com",
     siteName: "Preciprocal",
     images: [
@@ -73,9 +79,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Preciprocal | Your OPT Clock Is Running",
+    title: "Preciprocal: AI Job Search for F-1 Students on OPT",
     description:
-      "Career prep for F-1 students on OPT. Make every application count before your unemployment days run out.",
+      "Tailored resumes, AI mock interviews, and H-1B sponsor and E-Verify checks. Get hired on OPT before time runs out.",
     images: [{ url: "https://preciprocal.com/og-image-v3.png", alt: "Preciprocal" }],
   },
 
@@ -104,7 +110,7 @@ export default function Home() {
         </div>
 
         {/* 1b. Product demo - visually part of hero */}
-        <div data-section="product-demo" data-section-name="Product demo">
+        <div id="demo" data-section="product-demo" data-section-name="Product demo" className="scroll-mt-20">
           <ProductFilm />
         </div>
 

@@ -232,7 +232,7 @@ export default function Hero() {
           transition={{ duration: 1, ease: "easeOut" }}
           className={`mb-8 ${LABEL} text-indigo-400/70`}
         >
-          For F-1 students on OPT
+          AI job search for F-1 students on OPT
         </motion.p>
 
         {/* Main headline */}
@@ -241,9 +241,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="font-extrabold tracking-[-0.04em] leading-[0.92] text-white select-none"
-          style={{ fontSize: "clamp(3.8rem, 10vw, 8.5rem)" }}
+          style={{ fontSize: "clamp(3rem, 8.2vw, 7rem)" }}
         >
-          Your OPT clock
+          Get hired on OPT
           <br />
           <span
             className="relative inline-block"
@@ -259,37 +259,48 @@ export default function Hero() {
               marginBottom: "-0.14em",
             }}
           >
-            is running.
+            before time runs out.
           </span>
         </motion.h1>
 
-        {/* Flip sub-headline */}
+        {/* What it is, in the words people search for */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 text-xl sm:text-2xl font-semibold text-slate-400"
+          className={`mt-7 max-w-2xl ${LEAD}`}
         >
-          Land the job{" "}
-          <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text font-bold text-transparent">before it runs out.</span>
+          Preciprocal is the job search platform for international students: your resume tailored to each job, AI mock interviews, and H-1B sponsor and E-Verify checks on every employer before you apply.
         </motion.p>
 
-        {/* One-liner */}
-        <motion.p
+        {/* The core tools, linked */}
+        <motion.ul
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className={`mt-5 max-w-xl ${LEAD}`}
+          className="mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2"
         >
-          Up to 90 days of unemployment on OPT, 150 with the STEM extension. Spend them on tailored resumes, interviews practised out loud and every lead tracked.
-        </motion.p>
+          {[
+            { href: "/resume-tailoring", label: "Resume tailoring" },
+            { href: "/ai-mock-interview", label: "AI mock interviews" },
+            { href: "/opt/employer-lookup", label: "H-1B sponsor checker" },
+            { href: "/job-application-tracker", label: "Job application tracker" },
+            { href: "/chrome-extension", label: "Autofill extension" },
+          ].map(t => (
+            <li key={t.href}>
+              <a href={t.href} className="inline-flex h-8 items-center rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-[13px] font-medium text-slate-300 transition-colors hover:border-white/[0.16] hover:text-white">
+                {t.label}
+              </a>
+            </li>
+          ))}
+        </motion.ul>
 
         {/* CTA row */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.62 }}
-          className="mt-11 flex flex-col sm:flex-row items-center gap-3"
+          className="mt-9 flex flex-col sm:flex-row items-center gap-3"
         >
           <a
             href={`${APP_URL}/sign-up`}
@@ -305,10 +316,10 @@ export default function Hero() {
           </a>
 
           <a
-            href="/opt/unemployment-calculator"
+            href="#demo"
             className={BTN_SECONDARY}
           >
-            Count my OPT days
+            Watch the demo
           </a>
         </motion.div>
 

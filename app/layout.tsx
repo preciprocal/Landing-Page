@@ -19,12 +19,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://preciprocal.com"),
 
   title: {
-    default: "Preciprocal: AI Career Prep Platform for Students and New Grads",
+    default: "Preciprocal: AI Job Search for International Students on OPT",
     template: "%s | Preciprocal",
   },
 
   description:
-    "The all-in-one AI career prep platform built for students and new grads. AI mock interviews, ATS resume scoring, cover letter generator, study planner, and job tracker. From $9.99/mo.",
+    "AI job search for F-1 students on OPT: resumes tailored to each job, AI mock interviews, H-1B sponsor and E-Verify checks, and a job application tracker. Free plan.",
 
   keywords: [
     // Core product

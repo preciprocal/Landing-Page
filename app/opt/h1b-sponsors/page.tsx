@@ -21,7 +21,7 @@ import { SRC } from "@/lib/optSources";
 
 export const revalidate = 86400;
 
-const TITLE = "Companies That Sponsor H-1B Visas: USCIS Approvals by Employer";
+const TITLE = "Companies That Sponsor H-1B Visas (USCIS Data)";
 const DESCRIPTION =
   "Which large US employers sponsor H-1B visas, ranked by USCIS approvals in the latest fiscal year, with new-hire counts and E-Verify status for STEM OPT. Free, from USCIS data.";
 

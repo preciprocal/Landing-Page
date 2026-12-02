@@ -18,7 +18,7 @@ import QuestionPredictorVisual from "@/components/page/visuals/QuestionPredictor
 import InterviewQuestionPredictor from "@/components/InterviewQuestionPredictor";
 
 export const metadata: Metadata = {
-  title: "Interview Question Predictor: Paste a Job Description (Free)",
+  title: "Interview Question Predictor From a Job Description",
   description:
     "Paste a job description and get the 5 interview questions you are most likely to be asked. Then say your answer out loud and get your pace, filler words and a score out of 10. Free, no sign-up.",
   keywords: [
