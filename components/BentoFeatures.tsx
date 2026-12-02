@@ -19,12 +19,14 @@ import { trackerKpis } from "@/components/film/screens/tracker";
 function Scaled({ width, children }: { width: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0.6);
+  const [w, setW] = useState(width);
   const [h, setH] = useState<number | null>(null);
   const inner = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current, In = inner.current;
     if (!el || !In) return;
-    const fit = () => { const s = Math.min(1, el.offsetWidth / width); setK(s); setH(In.offsetHeight * s); };
+    // Narrower than the design width: scale down. Wider: lay out at the full width, so the piece fills the card.
+    const fit = () => { const cw = el.offsetWidth; const s = Math.min(1, cw / width); setK(s); setW(Math.max(width, cw)); setH(In.offsetHeight * s); };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el); ro.observe(In);
@@ -32,12 +34,12 @@ function Scaled({ width, children }: { width: number; children: ReactNode }) {
   }, [width]);
   return (
     <div ref={ref} className="relative w-full" style={{ height: h ?? undefined }}>
-      <div ref={inner} className="absolute left-0 top-0 origin-top-left text-left" style={{ width, transform: `scale(${k})` }}>{children}</div>
+      <div ref={inner} className="absolute left-0 top-0 origin-top-left text-left" style={{ width: w, transform: `scale(${k})` }}>{children}</div>
     </div>
   );
 }
 
-function Tile({ title, body, href, link, children, className, depth = 18 }: {
+function Tile({ title, body, href, link, children, className, depth = 8 }: {
   title: string; body: string; href: string; link: string; children: ReactNode; className?: string; depth?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,7 +54,7 @@ function Tile({ title, body, href, link, children, className, depth = 18 }: {
           {link}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
-      <div aria-hidden="true" className="relative mt-6 flex-1 overflow-hidden px-6 sm:px-7 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+      <div aria-hidden="true" className="relative mt-6 flex-1 px-6 pb-6 pt-2 sm:px-7 sm:pb-7">
         <motion.div style={{ y }} className="will-change-transform">{children}</motion.div>
       </div>
     </article>
@@ -60,7 +62,9 @@ function Tile({ title, body, href, link, children, className, depth = 18 }: {
 }
 
 // Example data (Google's records are real: USCIS H-1B data for GOOGLE LLC and the E-Verify list).
-const GOOGLE: Job = { company: "Google", role: "Software Engineer, New Grad", location: "Mountain View, CA", type: "Onsite", when: "Today", everify: "verified", h1b: { count: 6163, year: "FY2026" }, status: "Wishlist", source: "LinkedIn" };
+const GOOGLE: Job = { company: "Google", role: "Software Engineer, New Grad", location: "Mountain View, CA", type: "Onsite", when: "Today", everify: "verified", h1b: { count: 6163, year: "FY2026" }, status: "Applied", source: "LinkedIn" };
+const BRIGHTLINE: Job = { company: "Brightline Labs", role: "Backend Engineer", location: "Remote", type: "Remote", when: "8 days ago", status: "Phone Screen", source: "LinkedIn", interview: "Thu, Dec 3, 2:00 PM" };
+const NORTHWIND: Job = { company: "Northwind Health", role: "Data Engineer I", location: "Boston, MA", type: "Hybrid", when: "9 days ago", status: "Applied", source: "Company site", notes: "No reply yet. Follow up this week." };
 const PARCEL: Job = { company: "Parcel & Co", role: "Software Engineer I", location: "Austin, TX", type: "Onsite", when: "12 days ago", everify: "ended", status: "Applied", source: "Indeed" };
 
 function KeywordMatch() {
@@ -159,25 +163,26 @@ function Warnings() {
 export default function BentoFeatures() {
   return (
     <div className={cn(SECTION, satoshi.variable)}>
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+      <div className="mx-auto max-w-[1400px] px-6">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
           <h2 className={H2}>Everything you need to get hired on OPT</h2>
           <p className={cn(LEAD, "mt-4")}>Each tool answers one problem international students actually hit, inside one app.</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-12">
+        <div className="grid gap-5 md:grid-cols-12">
           <Tile className="md:col-span-7" title="Know who can hire you on OPT" body="Every job shows the employer's E-Verify status and past H-1B approvals, before you spend time applying."
             href="/opt/employer-lookup" link="Check an employer">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><Scaled width={340}><AppCard job={GOOGLE} /></Scaled><div className="hidden sm:block"><Scaled width={340}><AppCard job={PARCEL} /></Scaled></div></div>
+            <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2"><Scaled width={380}><AppCard job={GOOGLE} /></Scaled><div className="hidden sm:block"><Scaled width={380}><AppCard job={PARCEL} /></Scaled></div></div>
           </Tile>
           <Tile className="md:col-span-5" title="Your resume, tailored to each job" body="See your job keyword match before and after, and the keywords the posting asks for that you are missing."
             href="/resume-tailoring" link="Tailor your resume">
             <Scaled width={440}><KeywordMatch /></Scaled>
           </Tile>
+          <Tile className="md:col-span-7" title="Every application in one place" body="Replies, interviews and follow-ups at a glance, with the ones waiting over a week ready to chase." href="/job-application-tracker" link="See the tracker">
+            <Scaled width={880}><div className="space-y-3"><KpiStrip items={trackerKpis({ applied: 14, prev: 8, replied: 4, sent: 31, interviews: 1, next: "Tue, Dec 8", waiting: 9 })} /><Pipeline counts={{ Wishlist: 3, Applied: 26, "Phone Screen": 1, Technical: 1 }} />
+              <div className="grid grid-cols-2 items-start gap-4 pt-2"><AppCard job={BRIGHTLINE} /><AppCard job={NORTHWIND} /></div></div></Scaled>
+          </Tile>
           <Tile className="md:col-span-5" title="Practise the interview out loud" body="An AI panel built from the job description: an HR interviewer and a technical lead ask, you answer." href="/ai-mock-interview" link="Try a mock interview">
             <Scaled width={440}><Panel /></Scaled>
-          </Tile>
-          <Tile className="md:col-span-7" title="Every application in one place" body="Replies, interviews and follow-ups at a glance, with the ones waiting over a week ready to chase." href="/job-application-tracker" link="See the tracker">
-            <Scaled width={640}><div className="space-y-3"><KpiStrip items={trackerKpis({ applied: 14, prev: 8, replied: 4, sent: 31, interviews: 1, next: "Tue, Dec 8", waiting: 9 })} /><Pipeline counts={{ Wishlist: 3, Applied: 26, "Phone Screen": 1, Technical: 1 }} /></div></Scaled>
           </Tile>
           <Tile className="md:col-span-4" title="Your OPT clock, counted" body="Add your dates once. The days left on OPT and your unemployment days stay on your dashboard." href="/opt/unemployment-calculator" link="How the 90 days work">
             <Scaled width={360}><Unemployment /></Scaled>
