@@ -11,41 +11,18 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BTN_PRIMARY, BTN_SECONDARY, DISPLAY } from "../app-ui";
+import { ResumePaper, type ResumeDoc } from "./resume-paper";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
-export type ResumeDoc = {
-  name: string; contact: string;
-  sections: { title: string; lines: { head?: string; meta?: string; bullets?: string[]; text?: string }[] }[];
-};
+export type { ResumeDoc } from "./resume-paper";
 
-/** The white "page" of InlineResumeEditor, scaled to fit the left column. */
+/** The white "page" of InlineResumeEditor in the left column. */
 function Page({ doc, highlight }: { doc: ResumeDoc; highlight?: string }) {
   return (
     <div className="flex h-full flex-col bg-white/[0.024]">
-      <div className="flex-1 overflow-hidden p-4">
-        <div className="mx-auto w-full origin-top rounded-md border border-white/10 bg-white px-6 py-6 text-left text-[9px] leading-[1.4] text-black shadow-2xl" style={{ fontFamily: "Calibri, Carlito, 'Segoe UI', sans-serif" }}>
-          <p className="text-center text-[15px] font-bold">{doc.name}</p>
-          <p className="mt-0.5 text-center text-[8.5px] text-neutral-600">{doc.contact}</p>
-          {doc.sections.map(s => (
-            <div key={s.title} className="mt-2.5">
-              <p className="border-b border-neutral-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-wide">{s.title}</p>
-              {s.lines.map((l, i) => (
-                <div key={i} className="mt-1">
-                  {l.head && <p className="flex justify-between font-bold"><span>{l.head}</span><span className="font-normal text-neutral-600">{l.meta}</span></p>}
-                  {l.text && <p>{l.text}</p>}
-                  {l.bullets && (
-                    <ul className="ml-3 list-disc">
-                      {l.bullets.map(b => (
-                        <li key={b} className={cn("transition-colors duration-500", highlight && b === highlight && "bg-emerald-100")}>{b}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+      <div className="flex-1 overflow-hidden p-3">
+        <ResumePaper doc={doc} base={7.2} highlight={highlight} className="rounded-md border border-white/10 px-5 py-5 shadow-2xl" />
       </div>
       <div className="flex h-8 items-center px-4 text-[11px] text-[#5c6068]">Saves automatically 3 seconds after you stop typing</div>
     </div>

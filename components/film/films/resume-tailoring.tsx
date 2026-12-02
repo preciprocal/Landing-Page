@@ -10,24 +10,16 @@ import { Eye, ScanSearch, Target } from "lucide-react";
 import { Accent, Big, Eyebrow, Facts, Line, Unit } from "../cards";
 import type { Scene } from "../engine";
 import type { FilmDef, ScreenProps } from "../types";
-import type { ResumeDoc } from "../screens/resume";
+import { AISHA_RESUME } from "./aisha-resume";
 import { AnalysisView, RecruiterView, ResumeTabs, WriterTailor, scoreWord, type Area, type RecruiterSim, type ResumeMeta, type SaveState, type Tailored } from "../screens/resume-tabs";
 
 // ── Data ───────────────────────────────────────────────────────────────────
-const DOC: ResumeDoc = {
-  name: "Aisha Khan", contact: "aisha@example.edu · Boston, MA · linkedin.com/in/aisha-example",
-  sections: [
-    { title: "Education", lines: [{ head: "Riverside University", meta: "May 2026", text: "M.S. in Computer Science · GPA 3.8" }] },
-    { title: "Experience", lines: [{ head: "Software Engineering Intern, Parcel & Co", meta: "Summer 2025", bullets: ["Helped the team with backend tickets.", "Wrote scripts to clean up data.", "Attended stand-ups and code reviews."] }] },
-    { title: "Projects", lines: [{ head: "Inventory API", meta: "2025", bullets: ["Worked on the backend for a class project.", "Used a database to store items."] }, { head: "Campus Events App", meta: "2024", bullets: ["Built screens for an events app with a team of four."] }] },
-    { title: "Skills", lines: [{ text: "Python, Java, JavaScript, SQL, Git, React, REST APIs, JUnit" }] },
-  ],
-};
+const DOC = AISHA_RESUME;
 const META: ResumeMeta = { doc: DOC, file: "Aisha_Khan_Resume.pdf", job: "Backend Engineer, New Grad", company: "Brightline Labs", score: 58 };
 
 const AREAS: Area[] = [
   { key: "ATS", score: 66, tips: [
-    { tip: "Dates use seasons, such as Summer 2025. Some systems read a month and year more reliably.", solution: "Write Jun 2025 to Aug 2025." },
+    { tip: "The header links show only words, such as LinkedIn. Some systems drop the address behind them.", solution: "Write the address out: linkedin.com/in/your-name." },
     { tip: "Standard section headings a system can find.", good: true },
   ] },
   { key: "content", score: 48, tips: [
@@ -52,7 +44,7 @@ const AREAS: Area[] = [
 
 const SIM: RecruiterSim = {
   score: 52, pass: false, review: 8, glance: 6,
-  standout: ["M.S. in Computer Science, Riverside University, GPA 3.8."],
+  standout: ["M.S. in Computer Science, Riverside University, and a year as a software engineer."],
   concerns: [
     "\"Helped the team with backend tickets\" does not say what was built.",
     "No bullet in Experience or Projects shows a result.",

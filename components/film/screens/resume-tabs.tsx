@@ -22,7 +22,7 @@ import {
 import { cn } from "@/lib/utils";
 import { BTN_PRIMARY, BTN_SECONDARY, DISPLAY } from "../app-ui";
 import { APPEAR, EASE } from "../parts";
-import type { ResumeDoc } from "./resume";
+import { ResumePaper, type ResumeDoc } from "./resume-paper";
 
 // ── The resume itself ───────────────────────────────────────────────────────
 
@@ -33,30 +33,7 @@ import type { ResumeDoc } from "./resume";
  * targets. `mark` paints the editor's hover highlight (#fde68a, amber outline).
  */
 function ResumePage({ doc, mark, cam, className }: { doc: ResumeDoc; mark?: string; cam?: (bullet: string) => string | undefined; className?: string }) {
-  return (
-    <div className={cn("bg-white text-left text-[9px] leading-[1.4] text-black", className)} style={{ fontFamily: "Calibri, Carlito, 'Segoe UI', sans-serif" }}>
-      <p className="text-center text-[15px] font-bold">{doc.name}</p>
-      <p className="mt-0.5 text-center text-[8.5px] text-neutral-600">{doc.contact}</p>
-      {doc.sections.map(s => (
-        <div key={s.title} className="mt-2.5">
-          <p className="border-b border-neutral-400 pb-0.5 text-[9.5px] font-bold uppercase tracking-wide">{s.title}</p>
-          {s.lines.map((l, i) => (
-            <div key={i} className="mt-1">
-              {l.head && <p className="flex justify-between font-bold"><span>{l.head}</span><span className="font-normal text-neutral-600">{l.meta}</span></p>}
-              {l.text && <p>{l.text}</p>}
-              {l.bullets && (
-                <ul className="ml-3 list-disc">
-                  {l.bullets.map(b => (
-                    <li key={b} data-cam={cam?.(b)} className={cn("rounded-[3px] transition-colors duration-300", mark === b && "bg-[#fde68a] outline outline-2 outline-[#f59e0b]")}>{b}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+  return <ResumePaper doc={doc} base={7.6} mark={mark} cam={cam} className={className} />;
 }
 
 /** components/resume/ResumePreview.tsx: the PDF canvas at full width, with View PDF and Download over it. */

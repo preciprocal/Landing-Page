@@ -15,7 +15,8 @@ import type { Scene } from "../engine";
 import type { FilmDef, ScreenProps } from "../types";
 import { Greeting, KpiStrip, PipelineAndUpNext, Stack, UP_NEXT_ICONS, WorkAuthorization, overviewKpis, type Visa } from "../screens/overview";
 import { AppCard, Pipeline, TrackerPage, trackerKpis, type Job } from "../screens/tracker";
-import { ResumeWriter, type ResumeDoc, type TailorResult } from "../screens/resume";
+import { ResumeWriter, type TailorResult } from "../screens/resume";
+import { AISHA_RESUME } from "./aisha-resume";
 import { InterviewConference, type Line as TLine, type Panelist } from "../screens/interview";
 import { FeedbackPage, feedbackLabel, type Feedback } from "../screens/feedback";
 
@@ -40,18 +41,10 @@ const OTHERS: Job[] = [
   { company: "Lumen Robotics", role: "Platform Engineer", location: "Pittsburgh, PA", type: "Onsite", when: "3 days ago", status: "Wishlist", source: "Referral" },
 ];
 
-const DOC: ResumeDoc = {
-  name: "Aisha Khan", contact: "aisha@example.edu · Boston, MA · linkedin.com/in/aisha-example",
-  sections: [
-    { title: "Education", lines: [{ head: "Riverside University", meta: "May 2026", text: "M.S. in Computer Science · GPA 3.8" }] },
-    { title: "Experience", lines: [{ head: "Software Engineering Intern, Parcel & Co", meta: "Summer 2025", bullets: ["Helped the team with backend tickets.", "Wrote scripts to clean up data.", "Attended stand-ups and code reviews."] }] },
-    { title: "Projects", lines: [{ head: "Inventory API", meta: "2025", bullets: ["Worked on the backend for a class project.", "Used a database to store items."] }, { head: "Campus Events App", meta: "2024", bullets: ["Built screens for an events app with a team of four."] }] },
-    { title: "Skills", lines: [{ text: "Python, Java, JavaScript, SQL, Git, React" }] },
-  ],
-};
+const DOC = AISHA_RESUME;
 const TAILOR: TailorResult = {
   before: 41, after: 78,
-  matched: ["Java", "REST APIs", "SQL", "Distributed systems", "Data structures", "Testing"], missing: ["Go", "CI/CD"],
+  matched: ["Java", "REST APIs", "SQL", "Distributed systems", "Algorithms", "JUnit"], missing: ["Go", "CI/CD"],
   section: "Projects", keywords: 4,
   current: "Worked on the backend for a class project.",
   // The tailor route only rewords what the resume already shows (Java and
@@ -174,7 +167,7 @@ const SCENES: Scene[] = [
       { at: 8300, dur: 900, target: null },
     ],
     lifts: [{ id: "h1b", target: "gh1b", at: 5300, hold: 1900 }],
-    points: [{ at: 2700, target: "peverify", move: 900 }, { at: 5000, target: "gh1b", move: 900, ax: 0.4 }, { at: 9600, target: "gapply", move: 900, click: 9700 }],
+    points: [{ at: 2700, target: "peverify", move: 900 }, { at: 5000, target: "gh1b", move: 900, ax: 0.4 }, { at: 9600, target: "nav-resume", move: 900, ax: 0.4, click: 9700 }],
     navAt: 9700,
   },
   {

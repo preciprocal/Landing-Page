@@ -159,11 +159,15 @@ export function AppCard({ job, cam, menu, hoverStatus, highlight }: { job: Job; 
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="px-4 pb-2">
-        <span data-cam={c("apply")} className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white/[0.05] text-[12.5px] font-semibold text-[#f7f8f8] ring-1 ring-inset ring-white/[0.09]">
-          <Send className="h-3.5 w-3.5" /> {job.status === "Wishlist" ? "Apply: tailor resume and letter" : "Prep pack and follow-up"}
-        </span>
-      </div>
+      {/* The films never show applying from the tracker (owner, 2026-12-01), so a
+          Wishlist card has no Apply button here; other stages keep Prep pack. */}
+      {job.status !== "Wishlist" && (
+        <div className="px-4 pb-2">
+          <span data-cam={c("apply")} className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white/[0.05] text-[12.5px] font-semibold text-[#f7f8f8] ring-1 ring-inset ring-white/[0.09]">
+            <Send className="h-3.5 w-3.5" /> Prep pack and follow-up
+          </span>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-2 px-4 pb-4">
         <span data-cam={c("contacts")} className="flex h-9 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-medium text-[#d0d3d8] ring-1 ring-inset ring-white/[0.07]"><UserSearch className="h-3.5 w-3.5 text-sky-300" /> Find Contacts</span>
         <span data-cam={c("plan")} className="flex h-9 items-center justify-center gap-1.5 rounded-lg text-[12.5px] font-medium text-[#d0d3d8] ring-1 ring-inset ring-white/[0.07]"><CalendarPlus className="h-3.5 w-3.5 text-emerald-300" /> Create Plan</span>
