@@ -118,7 +118,7 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
               <div className="max-w-4xl animate-fade-up opacity-0">
                 <div className="mb-7 flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-deep/[0.08] px-3 py-1 text-[12px] font-medium text-accent-soft">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     {meta.tier}
                   </span>
                   <span

@@ -239,17 +239,17 @@ export default function AlternativePage({
             <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-20">
               <div className="max-w-4xl animate-fade-up opacity-0">
                 <div className={`mb-7 ${PILL} border-accent/25 bg-accent/[0.08] text-accent-soft`}>
-                  <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                   Comparison · Updated {pricingChecked}
                 </div>
                 <h1 className={H1}>
                   {`The Best ${competitor} Alternative `}
-                  <span className="block bg-gradient-to-r from-accent-soft via-accent to-accent-2 bg-clip-text text-transparent">in 2026</span>
+                  <span className="block bg-gradient-to-r from-accent-soft to-accent bg-clip-text text-transparent">in 2026</span>
                 </h1>
                 {/* Two sentences: what they do and where the gap is. The
                     positioning line is not repeated here; the price callout
                     and the verdict below carry it. */}
-                <p className={`mt-6 max-w-3xl ${LEAD}`}>{firstSentences(intro)}</p>
+                <p className={`mt-5 max-w-xl ${LEAD}`}>{firstSentences(intro)}</p>
                 <div className="mt-9">
                   <a href={`${APP_URL}/sign-up`} className={`${BTN_PRIMARY} w-full sm:w-auto`}>
                     Try Preciprocal free <Chevron />

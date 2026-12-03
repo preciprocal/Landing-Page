@@ -187,7 +187,7 @@ export default function PricingPage() {
             </RevealOnScroll>
 
             {/* ── Plan cards ── */}
-            <StaggerChildren className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-4 md:grid-cols-3">
+            <StaggerChildren className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
               {TIERS.map((plan) => (
                 <StaggerItem key={plan.name} className="flex flex-col">
                   <div

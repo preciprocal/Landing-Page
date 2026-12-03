@@ -283,11 +283,6 @@ export default function Hero() {
           <a
             href={`${APP_URL}/sign-up`}
             className={BTN_PRIMARY}
-            style={{
-              background: "linear-gradient(135deg, #7c3aed, #a855f7, #7c3aed)",
-              backgroundSize: "200% 100%",
-              animation: "shimmer 4s ease infinite",
-            }}
           >
             Start free
             <ChevronRightIcon className="transition-transform duration-300 group-hover:translate-x-1" />

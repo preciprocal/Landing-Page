@@ -14,7 +14,6 @@
 
 import type { Metadata } from "next";
 import ToolPage from "@/components/ToolPage";
-import QuestionPredictorVisual from "@/components/page/visuals/QuestionPredictorVisual";
 import InterviewQuestionPredictor from "@/components/InterviewQuestionPredictor";
 
 export const metadata: Metadata = {
@@ -108,7 +107,6 @@ export default function InterviewQuestionPredictorPage() {
       breadcrumbName="Interview Question Predictor"
       canonicalPath="/interview-question-predictor"
       accent="violet"
-      visual={<QuestionPredictorVisual />}
       badge="Free, no sign-up"
       h1="Paste a job description."
       h1Accent="Get your 5 likely questions."
