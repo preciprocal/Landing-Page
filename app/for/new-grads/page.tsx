@@ -10,6 +10,7 @@
  */
 
 import type { Metadata } from "next";
+import ForNewGradsFilm from "@/components/film/features/for-new-grads";
 import ToolPage from "@/components/ToolPage";
 
 export const metadata: Metadata = {
@@ -133,6 +134,7 @@ export default function NewGradsPage() {
       canonicalPath="/for/new-grads"
       accent="emerald"
       demo="resume"
+      film={<ForNewGradsFilm />}
       badge="For new grads"
       h1="Your first job search"
       h1Accent="without the guesswork"

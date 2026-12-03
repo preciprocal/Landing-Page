@@ -13,8 +13,8 @@
  */
 
 import type { Metadata } from "next";
+import ForInternationalStudentsFilm from "@/components/film/features/for-international-students";
 import ToolPage from "@/components/ToolPage";
-import OptJourneyAd from "@/components/page/visuals/OptJourneyAd";
 
 export const metadata: Metadata = {
   title: "Jobs for International Students in the USA: OPT Job Search",
@@ -161,7 +161,7 @@ export default function InternationalStudentsPage() {
       canonicalPath="/for/international-students"
       accent="indigo"
       demo="resume"
-      heroScene={<OptJourneyAd />}
+      film={<ForInternationalStudentsFilm />}
       badge="Built by students"
       h1="The job search for international students"
       h1Accent="built around the OPT clock"

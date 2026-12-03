@@ -10,16 +10,13 @@
 //   4 the tracker: every application, then a reply and a technical round
 //   5 a first real interview: practise it out loud with the AI panel
 //   6 the feedback: the weakest area, and a retake
-// Screens copy the Dashboard (see screens/*). The app window is
-// screens/grad-shell.tsx, the same sidebar and top bar signed in as Jordan.
+// Screens copy the Dashboard (see screens/*); the sidebar and top bar are
+// signed in as Jordan (FilmDef.user).
 // Every person, school, employer, posting and score is example data.
-import type { ReactNode } from "react";
 import { Mic, ScanSearch, Target } from "lucide-react";
 import { Accent, Big, Eyebrow, Facts, Line, Unit } from "../cards";
 import type { Scene } from "../engine";
 import type { FilmDef, ScreenProps } from "../types";
-import type { NavKey } from "../app-ui";
-import { UserShell, type ShellUser } from "../screens/grad-shell";
 import { AnalysisView, ResumeTabs, WriterTailor, scoreWord, type Area, type ResumeMeta, type Tailored } from "../screens/resume-tabs";
 import type { ResumeDoc } from "../screens/resume-paper";
 import { CareerToolsPage, LinkedInFormView, LinkedInResultsView, STICK, type LinkedInResult, type LinkedInValues } from "../screens/career-tools";
@@ -29,7 +26,7 @@ import { FeedbackPage, feedbackLabel, type Feedback } from "../screens/feedback"
 import { Scroll } from "../screens/mock-kit";
 
 // ── Data ───────────────────────────────────────────────────────────────────
-const USER: ShellUser = { name: "Jordan Reyes", initials: "JR", email: "jordan@example.edu" };
+const USER = { name: "Jordan Reyes", initials: "JR", email: "jordan@example.edu" };
 
 // A full one-page resume, laid out like films/aisha-resume.ts. Its bullets
 // describe duties, not results, and its projects are a line or two each: the
@@ -187,62 +184,43 @@ const FEEDBACK: Feedback = {
 };
 
 // ── Screens ────────────────────────────────────────────────────────────────
-// The first screen fades in with its window; the rest are marked `continues`,
-// so only the page under the top bar changes (screens/grad-shell.tsx).
-const shell = (nav: NavKey, o: { next?: NavKey; navAt?: number; flush?: boolean } = {}) =>
-  function Shelled({ t, live, children }: ScreenProps & { children: ReactNode }) {
-    return <UserShell user={USER} nav={nav} next={o.next} navAt={o.navAt} flush={o.flush} t={t} live={live}>{children}</UserShell>;
-  };
-
 const AN = { scroll: 262, scrollAt: 3.6 };
-const ResumeShell = shell("resume", { flush: true });
-function AnalysisScreen({ t, live }: ScreenProps) {
+function AnalysisScreen({ live }: ScreenProps) {
   return (
-    <ResumeShell t={t} live={live}>
-      <ResumeTabs meta={META} tab="Analysis"><AnalysisView overall={META.score} areas={AREAS} scroll={AN.scroll} scrollDelay={AN.scrollAt} live={live} /></ResumeTabs>
-    </ResumeShell>
+    <ResumeTabs meta={META} tab="Analysis"><AnalysisView overall={META.score} areas={AREAS} scroll={AN.scroll} scrollDelay={AN.scrollAt} live={live} /></ResumeTabs>
   );
 }
 
 const TL = { press: 2200, results: 3300, scroll: 60, nav: 9300 };
-const TailorShell = shell("resume", { flush: true, next: "career-tools", navAt: TL.nav });
 function TailorScreen({ t, live }: ScreenProps) {
   const phase = !live || t >= TL.results ? "results" : t >= TL.press ? "loading" : "form";
   return (
-    <TailorShell t={t} live={live}>
-      <WriterTailor meta={META} r={TAILOR} phase={phase} card="closed" save="idle" scroll={phase === "results" ? TL.scroll : 0} scrollDelay={0.15} live={live} />
-    </TailorShell>
+    <WriterTailor meta={META} r={TAILOR} phase={phase} card="closed" save="idle" scroll={phase === "results" ? TL.scroll : 0} scrollDelay={0.15} live={live} />
   );
 }
 
 const LI = { scroll: 2600, copy: 5500, nav: 7700 };
-const CareerShell = shell("career-tools", { next: "tracker", navAt: LI.nav });
 function LinkedInScreen({ t, live }: ScreenProps) {
   const copied = live && t >= LI.copy + 100 && t < LI.copy + 2100;
   return (
-    <CareerShell t={t} live={live}>
-      <CareerToolsPage tool="linkedin" usage={USAGE} live={live} scroll={!live || t >= LI.scroll ? AT_HEADLINE : STICK}
-        form={<LinkedInFormView v={PROFILE} />} results={<LinkedInResultsView data={LINKEDIN} live={live} copied={copied} />} />
-    </CareerShell>
+    <CareerToolsPage tool="linkedin" usage={USAGE} live={live} scroll={!live || t >= LI.scroll ? AT_HEADLINE : STICK}
+      form={<LinkedInFormView v={PROFILE} />} results={<LinkedInResultsView data={LINKEDIN} live={live} copied={copied} />} />
   );
 }
 
 // The page scrolls down once to bring the cards up (the finished copy sits there).
 const TRK = { scroll: 1500, by: 230, open: 3400, pick: 4200, practise: 8000 };
-const TrackerShell = shell("tracker", { next: "interviews", navAt: TRK.practise });
 function TrackerScreen({ t, live }: ScreenProps) {
   const picked = !live || t >= TRK.pick + 120;
   const open = live && t >= TRK.open + 80 && !picked;
   const f: Job = { ...FERNWAY, status: picked ? "Technical" : "Applied", notes: picked ? "Recruiter replied: a technical round with the analytics team." : undefined };
   return (
-    <TrackerShell t={t} live={live}>
       <Scroll t={t} live={live} to={TRK.by} at={TRK.scroll}><TrackerPage kpis={trackerKpis({ applied: 7, prev: 5, replied: picked ? 2 : 1, sent: 18, interviews: picked ? 1 : 0, next: "Thu, Dec 10", waiting: 6 })}
         jobs={[f, ...OTHERS].map(j => (
           <AppCard key={j.company} job={j} cam={j === f ? "f" : undefined} highlight={j === f} menu={j === f && open} hoverStatus={j === f && t >= TRK.pick - 350 ? "Technical" : undefined} />
         ))}>
         <Pipeline counts={{ Wishlist: 3, Applied: picked ? 17 : 18, Technical: picked ? 1 : 0 }} />
       </TrackerPage></Scroll>
-    </TrackerShell>
   );
 }
 
@@ -251,9 +229,8 @@ function InterviewScreen({ t, live }: ScreenProps) {
   return <InterviewConference role="Data Analyst" round="Technical (Technical Round)" panel={PANEL} lines={LINES} question="Q 2/5" t={t} live={live} pressEnd={IV.end} />;
 }
 
-const FeedbackShell = shell("interviews");
-function FeedbackScreen({ t, live }: ScreenProps) {
-  return <FeedbackShell t={t} live={live}><FeedbackPage f={FEEDBACK} live={live} /></FeedbackShell>;
+function FeedbackScreen({ live }: ScreenProps) {
+  return <FeedbackPage f={FEEDBACK} live={live} />;
 }
 
 // ── Story ──────────────────────────────────────────────────────────────────
@@ -292,6 +269,7 @@ const SCENES: Scene[] = [
       { at: 7400, target: "missing", move: 900, ax: 0.2, ay: 0.75 },
       { at: 9200, target: "nav-career-tools", move: 900, ax: 0.4, click: TL.nav },
     ],
+    navAt: TL.nav,
   },
   {
     id: "linkedin", chapter: "No network yet", ms: 7800,
@@ -302,6 +280,7 @@ const SCENES: Scene[] = [
     shots: [{ at: 3000, dur: 900, target: "hl-problem", fill: 0.85, max: 1.9 }, { at: 4600, dur: 900, target: "hl-rewritten", fill: 0.85, max: 1.9 }, { at: 6800, dur: 800, target: null }],
     lifts: [],
     points: [{ at: 3600, target: "hl-problem", move: 900, ax: 0.3 }, { at: 5200, target: "hl-rewritten-copy", move: 900, click: LI.copy }, { at: 7600, target: "nav-tracker", move: 900, ax: 0.4, click: LI.nav }],
+    navAt: LI.nav,
   },
   {
     id: "tracker", chapter: "Every application", ms: 8400,
@@ -317,6 +296,7 @@ const SCENES: Scene[] = [
       { at: 4050, target: "fstatus", move: 500, ax: 0.4, ay: 5.8, click: TRK.pick },
       { at: 7900, target: "fpractise", move: 900, click: TRK.practise },
     ],
+    navAt: TRK.practise,
   },
   {
     id: "interview", chapter: "Practise it", ms: 7000,
@@ -388,13 +368,14 @@ const FILM: FilmDef = {
   label: "A short film of the Preciprocal app with example data: a new grad's resume scores 52 of 100 and the analysis lists what to fix first, tailoring it to an entry-level posting raises the keyword match from 38 to 69 while the skills it does not show stay listed, not added, the LinkedIn tool rewrites a headline that names no skills, the job tracker shows a reply with a technical round, and the student practises it with an AI interview panel and reads which area to work on.",
   scenes: SCENES,
   screens: [
-    { Screen: AnalysisScreen, nav: "resume", frame: "bare" },
-    { Screen: TailorScreen, nav: "resume", frame: "bare", continues: true },
-    { Screen: LinkedInScreen, nav: "career-tools", frame: "bare", continues: true },
-    { Screen: TrackerScreen, nav: "tracker", frame: "bare", continues: true },
+    { Screen: AnalysisScreen, nav: "resume", frame: "flush" },
+    { Screen: TailorScreen, nav: "resume", frame: "flush" },
+    { Screen: LinkedInScreen, nav: "career-tools" },
+    { Screen: TrackerScreen, nav: "tracker" },
     { Screen: InterviewScreen, nav: "interviews", frame: "bare" },
-    { Screen: FeedbackScreen, nav: "interviews", frame: "bare" },
+    { Screen: FeedbackScreen, nav: "interviews" },
   ],
+  user: USER,
   still: 1,
   lift: Lift,
   end: {
