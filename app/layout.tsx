@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { OrganizationJsonLd, SoftwareAppJsonLd } from "@/components/JsonLd";
+import { OrganizationJsonLd } from "@/components/JsonLd";
 import CookieBanner from "@/components/CookieBanner";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import Script from "next/script";
@@ -149,7 +149,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           analytics network requests at all.
         */}
         <OrganizationJsonLd />
-        <SoftwareAppJsonLd />
       </head>
       <body className="font-sans">
         {/* Rendered here rather than per page so it survives navigation and

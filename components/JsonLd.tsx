@@ -34,7 +34,6 @@
  */
 
 import { FAQS } from "@/lib/faqs";
-import { TIERS, tierFeatureLines, tierSchemaPrice } from "@/lib/pricing";
 
 export function OrganizationJsonLd() {
   const schema = {
@@ -108,59 +107,12 @@ export function OrganizationJsonLd() {
   );
 }
 
-export function SoftwareAppJsonLd() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://preciprocal.com/#software",
-    name: "Preciprocal",
-    // Changed from "EducationalApplication" → "BusinessApplication".
-    // Preciprocal is a productivity/career tool, not a learning app.
-    // "BusinessApplication" is the correct schema.org category and
-    // improves rich-result eligibility for software apps on Google.
-    applicationCategory: "BusinessApplication",
-    applicationSubCategory: "Career Preparation",
-    operatingSystem: "Web",
-    url: "https://preciprocal.com",
-    description:
-      "AI-powered career prep platform with mock interviews, resume ATS scoring, cover letter generation, study planning, and job tracking.",
-    screenshot: "https://preciprocal.com/og-image-v3.png",
-    featureList: [
-      "AI Mock Interviews with multi-agent panel",
-      "Resume ATS Scoring",
-      "Recruiter Eye Simulation",
-      "Candidate Benchmarking",
-      "Cover Letter Generator tailored to each company and job",
-      "AI Study Planner",
-      "Job Tracker with Kanban board",
-      "Chrome Extension",
-      "Cold Outreach Generator",
-      "Interview Debrief Journal",
-    ],
-    // Derived from lib/pricing.ts. Never restate a price or quota here; this
-    // block previously carried its own copy and went stale behind the cards.
-    offers: TIERS.map((tier) => ({
-      "@type": "Offer",
-      price: tierSchemaPrice(tier.id),
-      priceCurrency: "USD",
-      name: tier.name,
-      ...(tier.priceUsd > 0 ? { billingIncrement: "P1M" } : {}),
-      description: tierFeatureLines(tier).join(", "),
-      availability: "https://schema.org/InStock",
-    })),
-    // aggregateRating intentionally omitted, add once real reviews exist.
-    author: {
-      "@id": "https://preciprocal.com/#organization",
-    },
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
+// SoftwareApplication markup was removed on 2026-12-02. Google only accepts
+// it with aggregateRating or review, and Semrush flagged it on every page
+// (it sat in the root layout). Preciprocal has no published reviews, so the
+// honest fix is no SoftwareApplication block at all; Organization and
+// WebSite carry the brand. Add it back, on the homepage only, once a real
+// review source exists (see the note at the top of this file).
 
 /** FAQPage schema. Pass the questions the page actually shows; Google expects them to match. */
 export function FAQJsonLd({ items = FAQS }: { items?: readonly { q: string; a: string }[] } = {}) {
