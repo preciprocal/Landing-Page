@@ -178,8 +178,10 @@ export default function BentoFeatures() {
             <Scaled width={440}><KeywordMatch /></Scaled>
           </Tile>
           <Tile className="md:col-span-7" title="Every application in one place" body="Replies, interviews and follow-ups at a glance, with the ones waiting over a week ready to chase." href="/job-application-tracker" link="See the tracker">
-            <Scaled width={880}><div className="space-y-3"><KpiStrip items={trackerKpis({ applied: 14, prev: 8, replied: 4, sent: 31, interviews: 1, next: "Tue, Dec 8", waiting: 9 })} /><Pipeline counts={{ Wishlist: 3, Applied: 26, "Phone Screen": 1, Technical: 1 }} />
-              <div className="grid grid-cols-2 items-start gap-4 pt-2"><AppCard job={BRIGHTLINE} /><AppCard job={NORTHWIND} /></div></div></Scaled>
+            {/* Phones: just the two cards, readable. Wider: the whole strip. */}
+            <div className="sm:hidden"><Scaled width={380}><AppCard job={BRIGHTLINE} /></Scaled></div>
+            <div className="hidden sm:block"><Scaled width={880}><div className="space-y-3"><KpiStrip items={trackerKpis({ applied: 14, prev: 8, replied: 4, sent: 31, interviews: 1, next: "Tue, Dec 8", waiting: 9 })} /><Pipeline counts={{ Wishlist: 3, Applied: 26, "Phone Screen": 1, Technical: 1 }} />
+              <div className="grid grid-cols-2 items-start gap-4 pt-2"><AppCard job={BRIGHTLINE} /><AppCard job={NORTHWIND} /></div></div></Scaled></div>
           </Tile>
           <Tile className="md:col-span-5" title="Practise the interview out loud" body="An AI panel built from the job description: an HR interviewer and a technical lead ask, you answer." href="/ai-mock-interview" link="Try a mock interview">
             <Scaled width={440}><Panel /></Scaled>

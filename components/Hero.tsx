@@ -317,7 +317,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.95 }}
-          className="mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-1 gap-y-2 text-[13px] text-slate-500"
+          className="mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-slate-500 sm:gap-x-1"
         >
           {[
             { href: "/resume-tailoring", label: "Resume tailoring" },
@@ -327,7 +327,7 @@ export default function Hero() {
             { href: "/auto-apply", label: "Auto-apply" },
           ].map((t, i) => (
             <span key={t.href} className="flex items-center">
-              {i > 0 && <span aria-hidden="true" className="mx-2 h-1 w-1 rounded-full bg-slate-700" />}
+              {i > 0 && <span aria-hidden="true" className="mx-2 hidden h-1 w-1 rounded-full bg-slate-700 sm:block" />}
               <a href={t.href} className="rounded px-1 py-0.5 transition-colors hover:text-slate-200">{t.label}</a>
             </span>
           ))}
