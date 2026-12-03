@@ -6,7 +6,7 @@
 // .field, tokens). The Dashboard is Tailwind v4 with CSS variables; here the
 // variables are written out as their hex values.
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import {
   Home, Building2, FileText, Pen, Video, Calendar, NotebookPen, Sparkles, Briefcase, Contact, CircleDollarSign, Puzzle,
   BookOpen, Settings, ArrowUpRight, ArrowDownRight, HelpCircle, Crown, LogOut, Search, Bell, ChevronRight, Info, type LucideIcon,
@@ -83,7 +83,11 @@ const MENU: { id: NavKey; label: string; icon: LucideIcon; isNew?: boolean }[] =
 const RESOURCES: typeof MENU = [{ id: "templates", label: "Templates", icon: BookOpen }];
 const OTHER: typeof MENU = [{ id: "settings", label: "Settings", icon: Settings }, { id: "support", label: "Support", icon: HelpCircle }];
 
-export const USER = { name: "Aisha Khan", initials: "AK", email: "aisha@example.edu" };
+export type FilmUser = { name: string; initials: string; email: string };
+export const USER: FilmUser = { name: "Aisha Khan", initials: "AK", email: "aisha@example.edu" };
+/** The signed-in person a film shows in the sidebar and top bar (FilmDef.user, default Aisha). */
+export const FilmUserContext = createContext<FilmUser>(USER);
+const useUser = () => useContext(FilmUserContext);
 
 function NavItem({ n, on }: { n: (typeof MENU)[number]; on: boolean }) {
   const I = n.icon;
@@ -109,6 +113,7 @@ function Group({ label, items, active, className }: { label: string; items: type
 }
 
 export function Sidebar({ active }: { active: NavKey }) {
+  const USER = useUser();
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col overflow-hidden border-r border-white/[0.06] bg-[#0a0b0c]">
       <div className="px-4 pb-3 pt-4">
@@ -147,6 +152,7 @@ export function Sidebar({ active }: { active: NavKey }) {
 }
 
 export function TopBar() {
+  const USER = useUser();
   return (
     <header className="flex h-[65px] shrink-0 items-center justify-between border-b border-white/[0.06] bg-[#0f1011] px-6">
       <div className="relative w-full max-w-xl">

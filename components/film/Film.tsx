@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 const DISPLAY_FONT = "[font-family:var(--font-satoshi),var(--font-inter),system-ui,sans-serif]";
 import { useSafeReducedMotion } from "@/components/page/useSafeReducedMotion";
 import { EndCard } from "./cards";
-import { Sidebar, TopBar, type NavKey } from "./app-ui";
+import { FilmUserContext, Sidebar, TopBar, USER, type NavKey } from "./app-ui";
 import { satoshi } from "./fonts";
 import type { FilmDef, Frame } from "./types";
 import {
@@ -371,6 +371,7 @@ export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: 
   )), [film]);
 
   return (
+    <FilmUserContext.Provider value={film.user ?? USER}>
     <div ref={rootRef} role="region" aria-roledescription="animated demo"
       aria-label={film.label}
       className={cn("group/film relative w-full bg-[#0b0c0e] font-sans", satoshi.variable)}>
@@ -518,5 +519,6 @@ export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: 
         )}
       </div>
     </div>
+    </FilmUserContext.Provider>
   );
 }

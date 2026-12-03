@@ -11,6 +11,7 @@
  */
 
 import type { Metadata } from "next";
+import ForCareerChangersFilm from "@/components/film/features/for-career-changers";
 import ToolPage from "@/components/ToolPage";
 
 export const metadata: Metadata = {
@@ -134,6 +135,7 @@ export default function CareerChangersPage() {
       canonicalPath="/for/career-changers"
       accent="amber"
       demo="resume"
+      film={<ForCareerChangersFilm />}
       badge="For career changers"
       h1="Changing careers?"
       h1Accent="Make your experience translate"

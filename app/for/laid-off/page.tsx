@@ -11,6 +11,7 @@
  */
 
 import type { Metadata } from "next";
+import ForLaidOffFilm from "@/components/film/features/for-laid-off";
 import ToolPage from "@/components/ToolPage";
 
 export const metadata: Metadata = {
@@ -132,6 +133,7 @@ export default function LaidOffPage() {
       canonicalPath="/for/laid-off"
       accent="rose"
       demo="job-tracker"
+      film={<ForLaidOffFilm />}
       badge="After a layoff"
       h1="Laid off?"
       h1Accent="Here is the plan"

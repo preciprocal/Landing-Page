@@ -2,7 +2,7 @@
 // each screen is framed, the lifted cards and the end card.
 import type { ComponentType, ReactNode } from "react";
 import type { Scene } from "./engine";
-import type { NavKey } from "./app-ui";
+import type { FilmUser, NavKey } from "./app-ui";
 
 /** What every screen receives: time since its scene started, and whether it plays or shows its finished state. */
 export type ScreenProps = { t: number; live: boolean };
@@ -28,4 +28,6 @@ export type FilmDef = {
   /** What each lifted card says, by lift id. */
   lift: (id: string) => ReactNode;
   end: { headline: ReactNode; note: string };
+  /** Who is signed in, shown in the sidebar and top bar. Defaults to Aisha. */
+  user?: FilmUser;
 };
