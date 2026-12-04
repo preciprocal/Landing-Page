@@ -21,10 +21,12 @@ import ToolPage from "@/components/ToolPage";
 import ResumeAtsChecker from "@/components/ResumeAtsChecker";
 
 export const metadata: Metadata = {
-  title: "Free ATS Resume Checker With Job Description",
+  title: "Free ATS Resume Checker: Get Your Resume Score",
   description:
-    "Upload your resume and get a free ATS score out of 100, scored across ATS compatibility, content, skills, structure and tone, with your top fixes and rewrites. No sign-up to see your score.",
+    "Get a free resume score out of 100 from an ATS resume checker, scored across ATS compatibility, content, skills, structure and tone, with your top fixes and rewrites. No sign-up to see your score.",
   keywords: [
+    "resume score",
+    "resume score checker",
     "free ATS checker",
     "ATS resume checker",
     "ATS score checker",
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/free-ats-checker" },
   openGraph: {
-    title: "Free ATS Resume Checker: See Your Score and Top Fixes",
+    title: "Free ATS Resume Checker: Get Your Resume Score and Top Fixes",
     description:
       "Upload your resume, get an honest ATS score out of 100 and the fixes that matter most. No sign-up to see your score.",
     url: "https://preciprocal.com/free-ats-checker",
@@ -109,8 +111,8 @@ export default function FreeATSCheckerPage() {
       accent="blue"
       badge="Free, no sign-up"
       h1="Free ATS resume checker"
-      h1Accent="your score and top fixes"
-      subhead="Upload your resume for an honest score out of 100 across five dimensions, with the fixes that will move it most."
+      h1Accent="your resume score and top fixes"
+      subhead="Upload your resume for an honest resume score out of 100 across five dimensions, with the fixes that will move it most."
       ctaTool="ats-checker"
       ctaLabel="Get the full report free"
       ctaMicrocopy="Free account · 2 resume analyses a month · No credit card"

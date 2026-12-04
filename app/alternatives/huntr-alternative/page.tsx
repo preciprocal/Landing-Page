@@ -12,12 +12,12 @@ import type { Metadata } from "next";
 import AlternativePage, { type ComparisonRow, type AlternativeFaq, type AlternativeReason } from "@/components/AlternativePage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Huntr Alternative: Preciprocal vs Huntr" },
+  title: { absolute: "Huntr Alternatives (2026): Preciprocal vs Huntr" },
   description: "A Huntr alternative with job tracking, ATS resume scoring, AI mock interviews and cover letters at $9.99/mo, against Huntr Pro at $40/mo monthly.",
-  keywords: ["Huntr alternative","Huntr vs Preciprocal","cheaper than Huntr","job application tracker alternative","Huntr pricing","Huntr for students","free job tracker"],
+  keywords: ["Huntr alternatives","Huntr alternative","Huntr vs Preciprocal","cheaper than Huntr","job application tracker alternative","Huntr pricing","Huntr for students","free job tracker"],
   alternates: { canonical: "https://preciprocal.com/alternatives/huntr-alternative" },
   openGraph: {
-    title: "Huntr Alternative: Preciprocal Compared (2026)",
+    title: "Huntr Alternatives: Preciprocal Compared (2026)",
     description: "A Huntr alternative with job tracking, ATS resume scoring, AI mock interviews and cover letters at $9.99/mo, against Huntr Pro at $40/mo monthly.",
     url: "https://preciprocal.com/alternatives/huntr-alternative",
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Huntr Alternative | Preciprocal",
+    title: "Huntr Alternatives | Preciprocal",
     description: "A Huntr alternative with job tracking, ATS resume scoring, AI mock interviews and cover letters at $9.99/mo, against Huntr Pro at $40/mo monthly.",
   },
 };
@@ -132,6 +132,10 @@ const FAQS: AlternativeFaq[] = [
       "a": "For tracking alone, yes, and we would say so plainly. 100 tracked jobs and unlimited resumes at no cost covers most searches. The reason to look elsewhere is either needing interview preparation, or reaching the point of paying $40 a month for Pro."
     },
     {
+      "q": "What are the best Huntr alternatives?",
+      "a": "It depends on what you use Huntr for. If you want tracking plus resume scoring and interview practice in one place, Preciprocal is the alternative this page compares. If you mainly want a resume builder with a tracker, or autofill for applications, we compare Teal and Simplify on their own pages, linked from our full list of alternatives."
+    },
+    {
       "q": "Why do people look for a Huntr alternative?",
       "a": "Almost always the Pro price. At $40 monthly it is among the more expensive tools in this category, and the jump from a generous free tier to that price is steep. The absence of interview preparation is the other common reason."
     },
@@ -142,10 +146,6 @@ const FAQS: AlternativeFaq[] = [
     {
       "q": "Does Huntr include interview practice?",
       "a": "No. Huntr's AI features are focused on resumes and cover letters. There is no mock interview, study planning or debrief functionality."
-    },
-    {
-      "q": "Can I use both?",
-      "a": "Yes, and it is a sensible combination: Huntr's free tier for tracking and Preciprocal for resume scoring and interview preparation. That costs $9.99 a month in total rather than $40."
     }
   ];
 
