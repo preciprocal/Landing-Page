@@ -22,6 +22,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, Clock, Minus, Search, X } from "lucide-react";
+import AlertSignup from "@/components/alerts/AlertSignup";
 
 const EVERIFY_SEARCH = "https://www.e-verify.gov/e-verify-employer-search";
 const H1B_HUB = "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub";
@@ -241,6 +242,8 @@ export default function EverifySearch() {
           )}
         </AnimatePresence>
 
+        {result && open !== null && result.matches[open] && <JobAlert key={result.matches[open].name} m={result.matches[open]} />}
+
         {/* Sources only once there is a result to explain. */}
         {result && (
           <p className="mt-5 text-[12.5px] leading-relaxed text-slate-500">
@@ -440,5 +443,35 @@ function Records({ m }: { m: Match }) {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * "Email me new jobs at ..." for the open match, offered only when the job
+ * feed reads that employer's board (exact name match, /api/alerts/jobs).
+ */
+function JobAlert({ m }: { m: Match }) {
+  const [info, setInfo] = useState<{ name: string; open: number; names: string[] } | null>(null);
+  useEffect(() => {
+    const names = [m.h1b?.employer, m.enrolledAs, m.name].filter((x): x is string => !!x);
+    const qs = names.map((x) => `n=${encodeURIComponent(x)}`).join("&");
+    let live = true;
+    fetch(`/api/alerts/jobs?${qs}`)
+      .then((r) => r.json())
+      .then((d) => live && d.tracked && setInfo({ name: d.name, open: d.open, names }))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [m]);
+  if (!info) return null;
+  return (
+    <AlertSignup
+      className="mt-4"
+      kind="employer-jobs"
+      payload={{ names: info.names }}
+      title={`Email me new jobs at ${info.name}`}
+      note={`${info.open ? `${info.open} US ${info.open === 1 ? "role" : "roles"} open now, sent with the confirmation.` : "No US roles open right now."} Then at most one email a week, only when something new is posted.`}
+      button="Get job alerts"
+      done={`Job alerts on for ${info.name}. Check your inbox.`}
+    />
   );
 }

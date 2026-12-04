@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import DatePicker from "@/components/ui/DatePicker";
+import AlertSignup from "@/components/alerts/AlertSignup";
 import { addDays, daysBetween, formatDay, parseDay, toInputValue, todayUtc } from "@/lib/optDates";
 
 type Mode = "opt" | "stem";
@@ -61,7 +62,22 @@ export default function UnemploymentCalculator() {
     const employedToday = ranges.some((r) => t >= r.a && t <= r.b);
     const limitDate = !employedToday && remaining > 0 ? addDays(t, remaining) : null;
 
-    return { used, limit, remaining, employedToday, limitDate, t };
+    // The reminder: the day 30 are left (day 60 of 90), or 10 left if that
+    // has passed. Only while the clock is running and the day is still ahead.
+    const today = todayUtc();
+    const iso = (d: Date) => toInputValue(d);
+    let reminder: { threshold: number; sendOn: Date } | null = null;
+    if (limitDate) {
+      for (const left of [30, 10]) {
+        const sendOn = addDays(t, limit - left - used);
+        if (sendOn > today) { reminder = { threshold: limit - left, sendOn }; break; }
+      }
+    }
+    const alert = reminder && limitDate
+      ? { threshold: reminder.threshold, sendOn: iso(reminder.sendOn), lastDay: iso(limitDate), sendOnLabel: formatDay(reminder.sendOn) }
+      : null;
+
+    return { used, limit, remaining, employedToday, limitDate, t, alert };
   }, [mode, start, through, prior, jobs]);
 
   const setJob = (id: number, key: "start" | "end", value: string) =>
@@ -81,7 +97,7 @@ export default function UnemploymentCalculator() {
       <div className="relative flex flex-col gap-5 border-b border-white/[0.06] p-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[17px] font-semibold leading-snug tracking-[-0.01em] text-white">OPT unemployment day calculator</p>
-          <p className="mt-1.5 text-[13px] text-slate-400">Runs in your browser. Nothing you enter is sent anywhere.</p>
+          <p className="mt-1.5 text-[13px] text-slate-400">Runs in your browser. Nothing is sent unless you ask for a reminder.</p>
         </div>
 
         <div role="group" aria-label="OPT type" className="inline-flex w-full rounded-lg border border-white/[0.08] bg-white/[0.02] p-1 md:w-auto">
@@ -198,6 +214,18 @@ export default function UnemploymentCalculator() {
                     </p>
                   ) : (
                     <p className="text-[15px] text-slate-300">You are counted as employed on {formatDay(result.t)}, so the clock is stopped.</p>
+                  )}
+                  {result.alert && (
+                    <AlertSignup
+                      key={`${result.alert.sendOn}-${result.limit}`}
+                      className="mt-5"
+                      kind="opt-day"
+                      payload={{ limit: result.limit, threshold: result.alert.threshold, sendOn: result.alert.sendOn, lastDay: result.alert.lastDay }}
+                      title={result.limit - result.alert.threshold === 30 ? `Email me when I hit day ${result.alert.threshold}` : "Email me 10 days before my last day"}
+                      note={`One reminder on ${result.alert.sendOnLabel}, if you stay unemployed.`}
+                      button="Remind me"
+                      done={`Reminder set for ${result.alert.sendOnLabel}. Check your inbox for the confirmation.`}
+                    />
                   )}
                 </motion.div>
               ) : (

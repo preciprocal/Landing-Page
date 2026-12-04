@@ -35,6 +35,7 @@ import { APP_URL } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics/client";
 import type { ResumeCheckResult } from "@/lib/resumeCheck/analysis";
 import Chevron from "@/components/Chevron";
+import AlertSignup from "@/components/alerts/AlertSignup";
 
 import { BTN_PRIMARY, BTN_PRIMARY_SM } from "@/components/page/Layout";
 const SIGN_UP_URL = `${APP_URL}/sign-up?tool=ats-checker`;
@@ -358,6 +359,18 @@ export default function ResumeAtsChecker() {
             <motion.div variants={rise}>
               <ScoreCard result={result} />
             </motion.div>
+            {/* Only the browser that ran the check: a network match may be someone else. */}
+            {result.restored !== "network" && (
+              <motion.div variants={rise}>
+                <AlertSignup
+                  kind="ats-report"
+                  title="Email me this report"
+                  note="Your score and fixes, sent once, to keep."
+                  button="Send it"
+                  done="Report sent. Check your inbox."
+                />
+              </motion.div>
+            )}
             {result.strengths.length > 0 && (
               <motion.div variants={rise}>
                 <Strengths items={result.strengths} />
@@ -694,12 +707,6 @@ function Locked({ result }: { result: ResumeCheckResult }) {
       <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#050810]/5 via-[#050810]/75 to-[#050810]/95 p-6">
         <div className="max-w-md rounded-2xl border border-white/[0.08] bg-[#0a0f1c]/90 p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-sm">
           <div className="relative mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-indigo-400/30 bg-indigo-500/15">
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full border border-indigo-400/40"
-              animate={{ scale: [1, 1.5], opacity: [0.6, 0] }}
-              transition={{ duration: 2.2, ease: "easeOut", repeat: Infinity }}
-            />
             <svg className="h-5 w-5 text-indigo-200" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="4" y="11" width="16" height="10" rx="2" />
               <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -729,13 +736,6 @@ function Locked({ result }: { result: ResumeCheckResult }) {
             onClick={() => trackEvent("ats-check-unlock-click", { locked: n, score: result.overallScore }, "tool")}
             className={`${BTN_PRIMARY} relative w-full overflow-hidden sm:w-auto`}
           >
-            <motion.span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-              initial={{ left: "-40%" }}
-              animate={{ left: ["-40%", "130%"] }}
-              transition={{ duration: 1.4, ease: "easeInOut", repeat: Infinity, repeatDelay: 2.6 }}
-            />
             <span className="relative inline-flex items-center gap-2">
               Unlock my full analysis, free <Chevron />
             </span>

@@ -200,6 +200,8 @@ Service emails are not marketing, and you cannot unsubscribe from them while you
 
 **Product Update Emails.** Every account receives occasional emails about new features by default. You can switch them off at any time in Settings > Notifications > Product updates, with the link in each of these emails, with your email app's unsubscribe button, or by emailing support@preciprocal.com. Unsubscribing from all optional emails in Settings also switches them off. Switching them off takes effect promptly and does not affect your access to the Service or the service emails described above.
 
+**Free Tool Alerts.** You can ask for an email from three free tools without an account: a reminder from the OPT unemployment calculator, alerts about new jobs at an employer from the employer lookup, and a copy of your report from the ATS checker. We store your email address with only what that alert needs: two dates for the reminder, or the employer's name for job alerts. The report is built from the check result we already hold (see above) and sent once. We may also send these addresses occasional job-search tips. Every one of these emails has a one-click unsubscribe link, which stops all of them and removes the address from our list.
+
 **The address we use.** We send to the email address on your account, including an address provided by a sign-in provider if you registered with one. Keeping that address current is your responsibility; if it stops working we may be unable to reach you about billing or security.
 
 **Delivery and measurement.** A third-party email delivery provider sends these messages on our instructions under a data processing agreement. It processes your email address and the contents of the message only in order to deliver it. We receive delivery information such as whether a message was delivered, opened, or clicked. We use that information to confirm important messages are reaching you and to measure how our marketing performs, not to build a profile of you for sale or disclosure.
@@ -439,7 +441,7 @@ export default function PrivacyPage() {
                 This Policy explains how Preciprocal collects, uses, and protects your personal information.
               </p>
               <p className="mt-4 font-mono text-[13px] text-slate-400">
-                Last updated: November 20, 2026. Effective date: November 20, 2026.
+                Last updated: December 3, 2026. Effective date: December 3, 2026.
               </p>
             </>
           }
