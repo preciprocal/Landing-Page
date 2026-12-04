@@ -94,7 +94,7 @@ export default function InterviewPrepIndexPage() {
         ]}
       />
 
-      <div data-accent="rose" className="min-h-screen bg-[#050810]">
+      <div data-accent="violet" className="min-h-screen bg-[#050810]">
         <Navbar />
 
         <main>

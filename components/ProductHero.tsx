@@ -110,11 +110,11 @@ export default function ProductHero({ chapter, scene, sceneOnMobile, breadcrumb,
     <>
       {breadcrumb && <Breadcrumbs items={breadcrumb} />}
       <section {...sectionProps} className={`relative overflow-hidden ${PAD} pb-20 pt-10 sm:pt-12 md:min-h-[calc(100svh-72px)]`}>
-        {/* Backdrop: a lit accent field behind the headline, a masked grid, and a fade into the page. */}
+        {/* Backdrop: a faint accent wash behind the headline, a masked grid, and a fade into the page. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-[-12%] h-[620px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent)/0.20),transparent)] blur-2xl" />
-          <div className="absolute left-[12%] top-[38%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-2)/0.10),transparent)] blur-3xl" />
-          <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black,transparent)]" style={GRID_BG} />
+          <div className="absolute left-1/2 top-[-18%] h-[640px] w-[1200px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-deep)/0.09),transparent)] blur-3xl" />
+          <div className="absolute left-[12%] top-[38%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(var(--accent-2)/0.04),transparent)] blur-3xl" />
+          <div className="absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_45%_at_50%_0%,black,transparent)]" style={GRID_BG} />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#050810]" />
         </div>
 

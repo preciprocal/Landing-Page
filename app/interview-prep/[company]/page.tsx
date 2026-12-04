@@ -96,7 +96,7 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
   const mockUrl = `${APP_URL}/sign-up?tool=mock-interview`;
 
   return (
-    <div data-accent="rose" className="min-h-screen bg-[#050810]">
+    <div data-accent="violet" className="min-h-screen bg-[#050810]">
       <CompanyPageJsonLd
         company={meta.displayName}
         slug={company}

@@ -131,7 +131,7 @@ export default function LaidOffPage() {
     <ToolPage
       breadcrumbName="After a Layoff"
       canonicalPath="/for/laid-off"
-      accent="rose"
+      accent="blue"
       demo="job-tracker"
       film={<ForLaidOffFilm />}
       badge="After a layoff"

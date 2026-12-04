@@ -95,7 +95,7 @@ export default function InterviewDebriefPage() {
   return (
     <ToolPage
       breadcrumbName="Interview Debrief Journal"
-      accent="rose"
+      accent="violet"
       demo="debrief"
       film={<InterviewDebriefFilm />}
       canonicalPath="/interview-debrief"
