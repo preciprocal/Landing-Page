@@ -111,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/free-ats-checker`,
-      lastModified: new Date("2026-04-15"),
+      lastModified: new Date("2026-12-03"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -295,7 +295,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "simplify-alternative",
     ].map((slug) => ({
       url: `${SITE_URL}/alternatives/${slug}`,
-      lastModified: new Date("2026-09-03"),
+      // Huntr and Simplify gained a "best alternatives" question on 2026-12-03.
+      lastModified: new Date(slug === "huntr-alternative" || slug === "simplify-alternative" ? "2026-12-03" : "2026-09-03"),
       changeFrequency: "monthly" as const,
       priority: 0.78,
     })),
