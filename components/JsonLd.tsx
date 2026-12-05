@@ -81,8 +81,9 @@ export function OrganizationJsonLd() {
     sameAs: [
       // "https://twitter.com/preciprocal",          // uncomment once live
       "https://www.linkedin.com/company/preciprocal-ai",
-      // "https://github.com/preciprocal",           // uncomment once live
+      "https://github.com/preciprocal",
       "https://www.producthunt.com/products/preciprocal",
+      "https://chromewebstore.google.com/detail/iiomkjnpkaefapdajnabiljngkjddmoi",
     ],
     contactPoint: [
       {

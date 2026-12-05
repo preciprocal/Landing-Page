@@ -85,6 +85,7 @@ const FOOTER_COLUMNS = [
 // tooltip. Keep these in step with sameAs in components/JsonLd.tsx.
 const socials: { label: string; href?: string }[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/preciprocal-ai" },
+  { label: "GitHub", href: "https://github.com/preciprocal" },
 ];
 
 function SocialLink({ label, href }: { label: string; href?: string }) {
