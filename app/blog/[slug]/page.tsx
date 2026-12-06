@@ -464,7 +464,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
               </Reveal>
 
               {/* Google preferred source: readers who liked the post see more of ours in Top Stories */}
-              <PreferredSourceCallout className="mt-10" text="Want more guides like this in your Google results?" />
+              <PreferredSourceCallout className="mt-10" title="Found this useful?" text="Follow Preciprocal on Google to see more guides like it." />
 
               {/* Footer CTA */}
               <Reveal>

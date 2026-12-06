@@ -261,7 +261,8 @@ export default function OptGuidePage(props: OptGuideProps) {
                   </p>
                   <PreferredSourceCallout
                     className="mt-6"
-                    text="OPT rules and USCIS processing change. Follow our updates in Google:"
+                    title="Rules and processing times change"
+                    text="Follow Preciprocal on Google to see our updates first."
                   />
                 </div>
               </section>

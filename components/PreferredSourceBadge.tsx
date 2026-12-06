@@ -54,15 +54,19 @@ export default function PreferredSourceBadge({ className = "" }: { className?: s
 }
 
 /**
- * One line of context plus the badge, for pages whose content changes often
- * enough to be worth following in Google: the visa rule trackers, the OPT
- * guides, the blog. Commercial pages keep only the footer badge, so it never
- * competes with their sign-up CTA.
+ * A short heading, one line of context and the badge, in a quiet card, for
+ * pages whose content changes often enough to be worth following in Google:
+ * the visa rule trackers, the OPT guides, the blog. Commercial pages keep
+ * only the footer badge, so it never competes with their sign-up CTA.
+ * Stacks and centres on phones; one row from sm up.
  */
-export function PreferredSourceCallout({ text, className = "" }: { text: string; className?: string }) {
+export function PreferredSourceCallout({ title, text, className = "" }: { title: string; text: string; className?: string }) {
   return (
-    <div className={`flex flex-col sm:flex-row sm:items-center gap-3 ${className}`}>
-      <p className="text-sm text-slate-400">{text}</p>
+    <div className={`flex w-fit max-w-full flex-col items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-4 text-center sm:flex-row sm:gap-8 sm:py-3 sm:pr-3 sm:text-left ${className}`}>
+      <div>
+        <p className="text-sm font-semibold text-slate-200">{title}</p>
+        <p className="mt-0.5 text-[13px] text-slate-500">{text}</p>
+      </div>
       <PreferredSourceBadge />
     </div>
   );
