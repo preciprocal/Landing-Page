@@ -90,7 +90,7 @@ const RESOURCES_GROUPS = [
     group: "OPT and learning",
     items: [
       { label: "Employer Lookup", href: "/opt/employer-lookup", sub: "E-Verify and H-1B sponsor records" },
-      { label: "H-1B Sponsors",   href: "/opt/h1b-sponsors",    sub: "Companies ranked by H-1B approvals" },
+      { label: "H-1B Sponsors",   href: "/opt/h1b-sponsors",    sub: "Ranked by H-1B approvals" },
       { label: "OPT Guides",      href: "/opt",                 sub: "Rules, dates and calculators" },
       { label: "Blog", href: "/blog", sub: "Interview and career guides" },
       { label: "FAQ",  href: "/faq",  sub: "Common questions answered" },
@@ -120,7 +120,7 @@ function PrepDropdown({ active, setActive }: MenuProps) {
       item="Interview Prep"
       panelClassName="w-[720px] max-w-[calc(100vw-2rem)]"
     >
-      <div className="grid grid-cols-3 gap-0 p-2">
+      <div className="grid grid-cols-3 gap-0 p-2 whitespace-normal">
         {PREP_LINKS.map((group) => (
           <div key={group.group} className="p-4">
             <p className={`${LABEL} text-slate-500 mb-3`}>
@@ -159,7 +159,7 @@ function ResourcesDropdown({ active, setActive }: MenuProps) {
       {/* One row of four rather than a 2x2. Stacked, the four groups made the
           panel tall enough to run off the bottom of the viewport and left a
           dead gap under the shorter column. */}
-      <div className="grid grid-cols-4 gap-0 p-2 items-start">
+      <div className="grid grid-cols-4 gap-0 p-2 items-start whitespace-normal">
         {RESOURCES_GROUPS.map((group) => (
           <div key={group.group} className="p-4">
             <p className={`${LABEL} text-slate-500 mb-3`}>
