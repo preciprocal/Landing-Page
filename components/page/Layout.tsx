@@ -370,14 +370,14 @@ export function PageHero({
           <div>
             {text}
             {aside && (
-              <div className="mt-9 flex animate-fade-up justify-center text-center opacity-0" style={{ animationDelay: "120ms" }}>
+              <div className="mt-9 flex animate-fade-up flex-col items-center text-center opacity-0" style={{ animationDelay: "120ms" }}>
                 {aside}
               </div>
             )}
           </div>
         )}
         {children && (
-          <div className={`mt-10 animate-fade-up opacity-0 ${centred ? "flex justify-center" : ""}`} style={{ animationDelay: "200ms" }}>
+          <div className={`mt-10 animate-fade-up opacity-0 ${centred ? "flex flex-col items-center" : ""}`} style={{ animationDelay: "200ms" }}>
             {children}
           </div>
         )}

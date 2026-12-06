@@ -118,8 +118,6 @@ export default function SupportPage() {
             </p>
           }
         >
-          {/* One wrapper: the centred hero lays its children out in a row. */}
-          <div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={`${APP_URL}/help`} className={`${BTN_PRIMARY} w-full sm:w-auto`}>
               Open a support ticket <Chevron />
@@ -135,7 +133,6 @@ export default function SupportPage() {
             </Link>
             .
           </p>
-          </div>
         </PageHero>
 
         {/* Self-serve */}
