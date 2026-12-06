@@ -1,9 +1,8 @@
 "use client";
-// A product film in a feature page's hero: a short honest label, then the
-// film in its Stage. The film module is passed in, so each page only ships
+// A product film in a feature page's hero: the film in its Stage, with no
+// caption (the owner asked for no "example data" note). The film module is passed in, so each page only ships
 // its own film.
 import { cn } from "@/lib/utils";
-import { LABEL } from "@/components/page/Layout";
 import Film from "./Film";
 import { Stage } from "./Stage";
 import type { FilmDef } from "./types";
