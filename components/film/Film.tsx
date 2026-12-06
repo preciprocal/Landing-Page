@@ -10,7 +10,7 @@
 // camera, spotlight, pointer, lifted cards and end card straight to the DOM as
 // transforms and opacity; React only hears about it ten times a second. It
 // runs only while the film is on screen, the tab is visible and nobody pressed
-// pause. With reduced motion it waits for Play.
+// pause. It autoplays on every device, reduced motion included.
 //
 // mode "player" shows captions, chapters, time and a pause button; "video"
 // plays on its own like a muted autoplay video, with captions and a progress
@@ -23,7 +23,6 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 const DISPLAY_FONT = "[font-family:var(--font-satoshi),var(--font-inter),system-ui,sans-serif]";
-import { useSafeReducedMotion } from "@/components/page/useSafeReducedMotion";
 import { EndCard } from "./cards";
 import { FilmUserContext, Sidebar, TopBar, USER, type NavKey } from "./app-ui";
 import { satoshi } from "./fonts";
@@ -89,7 +88,6 @@ export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: 
   const envRef = useRef<Env | null>(null);
 
   const inView = useInView(rootRef, { margin: "0px 0px -15% 0px" });
-  const reduce = useSafeReducedMotion();
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
   const [coarse, setCoarse] = useState<Coarse>(STILL_COARSE);
   const [seek, setSeek] = useState({ T: 0, run: 0 });
@@ -115,9 +113,11 @@ export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: 
     setCoarse({ scene: locate(T).scene, q: 0, loop: 0, dissolve: false });
   }, [locate]);
 
-  // The film starts from the beginning the first time it comes into view
-  // (unless the device asks for reduced motion: then it waits for Play).
-  if (!reduce && inView && !started) start(0);
+  // The film starts from the beginning the first time it comes into view, on
+  // every device. It used to wait for Play when the phone asked for reduced
+  // motion, which left a play button on many phones; the owner wants it to
+  // autoplay. The pause button still stops it.
+  if (inView && !started) start(0);
 
   useEffect(() => {
     const onVis = () => setTabHidden(document.hidden);
@@ -454,13 +454,6 @@ export default function Film({ film, mode = "player" }: { film: FilmDef; mode?: 
 
         <div aria-hidden="true" className={cn("pointer-events-none absolute inset-x-0 bottom-0 hidden h-[120px] bg-[linear-gradient(to_top,rgb(8_9_10/0.88),rgb(8_9_10/0.55)_55%,transparent)] transition-opacity duration-500 sm:block", scene === OUTRO && "opacity-0")} />
 
-        {/* Before it starts (reduced motion): a play button over the still frame. */}
-        {still && reduce && (
-          <button type="button" onClick={togglePlay} className="absolute inset-0 z-10 flex items-center justify-center bg-black/30 focus-visible:outline-none">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-[#08090a] shadow-xl"><Play size={22} className="ml-0.5" fill="currentColor" /></span>
-            <span className="sr-only">Play demo</span>
-          </button>
-        )}
       </div>
       <div aria-hidden="true" className="h-[84px] border-t border-white/[0.06] sm:hidden" />
 
