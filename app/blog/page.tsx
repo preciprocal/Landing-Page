@@ -97,7 +97,7 @@ export default function BlogIndexPage() {
           subhead={
             <>
               <p>Practical guides on landing interviews, acing them, and negotiating the offer.</p>
-              <PreferredSourceCallout className="mx-auto mt-8" title="Follow Preciprocal on Google" text="See our new guides first in your Google results." />
+              <PreferredSourceCallout className="mx-auto mt-8" title="Follow us on Google" text="See our new guides first." />
             </>
           }
         >
