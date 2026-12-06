@@ -289,7 +289,6 @@ export default function RuleTrackerPage(props: RuleTrackerProps) {
             }
             aside={
               <PreferredSourceCallout
-                className="lg:max-w-xs lg:flex-col lg:items-start lg:gap-3 lg:py-4 lg:pr-5"
                 title="These rules keep changing"
                 text="Follow Preciprocal on Google to see our updates in Top Stories."
               />
