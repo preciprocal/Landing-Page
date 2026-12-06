@@ -11,7 +11,6 @@ import type { FilmDef } from "./types";
 export default function FeatureFilm({ film, mode = "player", className }: { film: FilmDef; mode?: "player" | "video"; className?: string }) {
   return (
     <div className={cn("relative mx-auto max-w-[1240px]", className)}>
-      <p className={cn("mb-3 text-center text-slate-500", LABEL)}>The real app, with example data</p>
       <Stage><Film film={film} mode={mode} /></Stage>
     </div>
   );

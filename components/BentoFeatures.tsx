@@ -196,7 +196,6 @@ export default function BentoFeatures() {
             <Scaled width={360}><Warnings /></Scaled>
           </Tile>
         </div>
-        <p className="mt-5 text-center text-[12.5px] text-slate-500">Screens from the app with example data. Google&apos;s E-Verify and H-1B figures are from USCIS and E-Verify records.</p>
       </div>
     </div>
   );

@@ -48,7 +48,6 @@ export default function ProductFilm({ title = "See Preciprocal in action", sub =
           <p className={cn(LEAD, "mt-4")}><BlurWords text={sub} on={on} delay={0.35} /></p>
         </div>
         <Stage><Film film={HOME_FILM} /></Stage>
-        <p className="mt-4 text-center text-[12.5px] text-slate-500">Example data for a fictional student. Google&apos;s E-Verify and H-1B figures are from USCIS and E-Verify records.</p>
       </div>
     </div>
   );
