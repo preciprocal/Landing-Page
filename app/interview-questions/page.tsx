@@ -21,11 +21,11 @@ import { Reveal } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
   title: "Interview Questions by Role: 40+ Careers",
-  description: "Free interview question guides for 40+ roles: software engineer, product manager, data scientist, financial analyst, marketing manager, and more. Real Q&As with detailed answers, salary benchmarks, and prep tips for 2026.",
+  description: "Free interview question guides for 40+ roles: software engineer, product manager, data scientist, financial analyst, marketing manager, and more. Real Q&As with detailed answers, salary benchmarks, and prep tips for 2027.",
   alternates: { canonical: "https://preciprocal.com/interview-questions" },
   openGraph: {
-    title: "Interview Questions by Role 2026: Preciprocal",
-    description: "Free Q&A guides for 40+ roles. Real questions, detailed answers, salary ranges, and preparation tips updated for 2026.",
+    title: "Interview Questions by Role 2027: Preciprocal",
+    description: "Free Q&A guides for 40+ roles. Real questions, detailed answers, salary ranges, and preparation tips updated for 2027.",
     url: "https://preciprocal.com/interview-questions",
     type: "website",
   },

@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   // template would duplicate. Build a short title and keep the longer stored
   // one for the social cards.
   const name = ROLE_DISPLAY[role]?.name ?? role;
-  const title = titleField(fitTitle(`${name} Interview Questions`, " (2026)"));
+  const title = titleField(fitTitle(`${name} Interview Questions`, " (2027)"));
   return {
     title,
     description: meta.description,

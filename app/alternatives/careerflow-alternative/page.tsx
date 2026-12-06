@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Careerflow alternative","Careerflow vs Preciprocal","Careerflow.ai alternative","LinkedIn optimizer alternative","cheaper than Careerflow","Careerflow for students","LinkedIn optimization tool"],
   alternates: { canonical: "https://preciprocal.com/alternatives/careerflow-alternative" },
   openGraph: {
-    title: "Careerflow Alternative: Preciprocal Compared (2026)",
+    title: "Careerflow Alternative: Preciprocal Compared (2027)",
     description: "A Careerflow alternative with LinkedIn optimisation, ATS resume scoring, AI mock interviews and job tracking at $9.99/mo, against Careerflow Premium at $23.99/mo.",
     url: "https://preciprocal.com/alternatives/careerflow-alternative",
     type: "website",

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: "Free interview prep guides for 56 top employers across tech, investment banking, consulting, healthcare and retail. Google, Amazon, Goldman Sachs, McKinsey, Citadel, Mayo Clinic and more, with process breakdowns, difficulty ratings and culture tips.",
   alternates: { canonical: "https://preciprocal.com/interview-prep" },
   openGraph: {
-    title: "Company Interview Prep Guides 2026: Preciprocal",
+    title: "Company Interview Prep Guides 2027: Preciprocal",
     description: "How to prepare for Google, Amazon, Goldman Sachs, McKinsey, Stripe, Mayo Clinic and 50 more top employers. Process breakdown, culture tips, and real Q&As.",
     url: "https://preciprocal.com/interview-prep",
     type: "website",

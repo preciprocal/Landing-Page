@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     canonical: "https://preciprocal.com/alternatives/final-round-ai-alternative",
   },
   openGraph: {
-    title: "Final Round AI Alternative: Preciprocal vs Final Round AI (2026)",
+    title: "Final Round AI Alternative: Preciprocal vs Final Round AI (2027)",
     description:
       "Honest comparison: Preciprocal vs Final Round AI. Features, pricing, and which is better for students and new grads.",
     url: "https://preciprocal.com/alternatives/final-round-ai-alternative",
@@ -131,7 +131,7 @@ export default function FinalRoundAIAlternativePage() {
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Alternatives", href: "/alternatives" }, { label: "Final Round AI Alternative" }]}
           badge="Comparison · Updated May 2026"
           title="The Best Final Round AI Alternative "
-          accent="in 2026"
+          accent="in 2027"
           subhead={
             <p>
               Final Round AI covers interview prep, while{" "}

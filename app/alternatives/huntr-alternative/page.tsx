@@ -12,12 +12,12 @@ import type { Metadata } from "next";
 import AlternativePage, { type ComparisonRow, type AlternativeFaq, type AlternativeReason } from "@/components/AlternativePage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Huntr Alternatives (2026): Preciprocal vs Huntr" },
+  title: { absolute: "Huntr Alternatives (2027): Preciprocal vs Huntr" },
   description: "A Huntr alternative with job tracking, ATS resume scoring, AI mock interviews and cover letters at $9.99/mo, against Huntr Pro at $40/mo monthly.",
   keywords: ["Huntr alternatives","Huntr alternative","Huntr vs Preciprocal","cheaper than Huntr","job application tracker alternative","Huntr pricing","Huntr for students","free job tracker"],
   alternates: { canonical: "https://preciprocal.com/alternatives/huntr-alternative" },
   openGraph: {
-    title: "Huntr Alternatives: Preciprocal Compared (2026)",
+    title: "Huntr Alternatives: Preciprocal Compared (2027)",
     description: "A Huntr alternative with job tracking, ATS resume scoring, AI mock interviews and cover letters at $9.99/mo, against Huntr Pro at $40/mo monthly.",
     url: "https://preciprocal.com/alternatives/huntr-alternative",
     type: "website",

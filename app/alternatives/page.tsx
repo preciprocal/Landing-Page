@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "Honest comparisons of Preciprocal against Jobscan, Teal, Rezi, Huntr, Enhancv, Kickresume, Careerflow, Big Interview, interviewing.io, Simplify, Resume Worded and Final Round AI. Pricing checked September 2026.",
   keywords: [
     "job search tool comparison",
-    "best resume tool 2026",
+    "best resume tool 2027",
     "AI resume builder comparison",
     "mock interview tool comparison",
     "Jobscan vs Teal",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/alternatives" },
   openGraph: {
-    title: "Job Search Tool Comparisons: 12 Tools Compared (2026)",
+    title: "Job Search Tool Comparisons: 12 Tools Compared (2027)",
     description:
       "Honest comparisons against the 12 tools people evaluate alongside Preciprocal, with current pricing.",
     url: "https://preciprocal.com/alternatives",

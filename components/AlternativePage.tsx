@@ -244,7 +244,7 @@ export default function AlternativePage({
                 </div>
                 <h1 className={H1}>
                   {`The Best ${competitor} Alternative `}
-                  <span className="block bg-gradient-to-r from-accent-soft to-accent bg-clip-text text-transparent">in 2026</span>
+                  <span className="block bg-gradient-to-r from-accent-soft to-accent bg-clip-text text-transparent">in 2027</span>
                 </h1>
                 {/* Two sentences: what they do and where the gap is. The
                     positioning line is not repeated here; the price callout

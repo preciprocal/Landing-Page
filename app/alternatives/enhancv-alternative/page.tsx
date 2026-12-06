@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Enhancv alternative","Enhancv vs Preciprocal","cheaper than Enhancv","Enhancv for students","resume builder alternative","Enhancv pricing","ATS resume checker alternative"],
   alternates: { canonical: "https://preciprocal.com/alternatives/enhancv-alternative" },
   openGraph: {
-    title: "Enhancv Alternative: Preciprocal Compared (2026)",
+    title: "Enhancv Alternative: Preciprocal Compared (2027)",
     description: "An Enhancv alternative that adds AI mock interviews, job tracking and per-posting ATS scoring to resume building, at $9.99/mo against Enhancv Pro at $39/mo.",
     url: "https://preciprocal.com/alternatives/enhancv-alternative",
     type: "website",

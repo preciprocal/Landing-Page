@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["interviewing.io alternative","interviewing.io vs Preciprocal","cheaper than interviewing.io","AI mock interview alternative","mock interview practice cheap","technical interview practice","interviewing.io pricing"],
   alternates: { canonical: "https://preciprocal.com/alternatives/interviewing-io-alternative" },
   openGraph: {
-    title: "interviewing.io Alternative: Preciprocal Compared (2026)",
+    title: "interviewing.io Alternative: Preciprocal Compared (2027)",
     description: "An interviewing.io alternative for AI mock interview practice at $9.99/mo, against roughly $179 to $339 per session with human FAANG engineers.",
     url: "https://preciprocal.com/alternatives/interviewing-io-alternative",
     type: "website",

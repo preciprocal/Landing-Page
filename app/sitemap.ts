@@ -68,13 +68,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * last genuinely change?"
    */
   const CONTENT_UPDATED = {
-    /** getRoleInterviewQuestions in lib/roleContent.ts */
-    interviewQuestions: new Date("2026-09-03"),
-    /** COMPANY_META expansion to 56 employers */
-    companies: new Date("2026-09-03"),
-    /** ROLE_KEYWORDS, ROLE_NOTES and CATEGORY_PROFILES rewrite */
-    resumeTips: new Date("2026-09-03"),
-    coverLetterExamples: new Date("2026-09-03"),
+    /** getRoleInterviewQuestions in lib/roleContent.ts; titles moved to 2027 on 2026-12-06 */
+    interviewQuestions: new Date("2026-12-06"),
+    /** COMPANY_META expansion to 56 employers; titles moved to 2027 on 2026-12-06 */
+    companies: new Date("2026-12-06"),
+    /** ROLE_KEYWORDS, ROLE_NOTES and CATEGORY_PROFILES rewrite; titles moved to 2027 on 2026-12-06 */
+    resumeTips: new Date("2026-12-06"),
+    coverLetterExamples: new Date("2026-12-06"),
     /** CATEGORY_NEGOTIATION and the added prose sections */
     salaryGuide: new Date("2026-09-10"),
     /** Hub pages change whenever their section does */
@@ -185,13 +185,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Interview prep hubs ──────────────────────────────────────────────────
     {
       url: `${SITE_URL}/interview-questions`,
-      lastModified: new Date("2026-06-05"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.88,
     },
     {
       url: `${SITE_URL}/interview-prep`,
-      lastModified: new Date("2026-06-05"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.85,
     },
@@ -256,19 +256,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // High commercial intent, searchers are in buying mode.
     {
       url: `${SITE_URL}/alternatives/final-round-ai-alternative`,
-      lastModified: new Date("2026-05-08"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.82,
     },
     {
       url: `${SITE_URL}/alternatives/jobscan-alternative`,
-      lastModified: new Date("2026-05-08"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.78,
     },
     {
       url: `${SITE_URL}/alternatives/resumeworded-alternative`,
-      lastModified: new Date("2026-05-08"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.78,
     },
@@ -276,7 +276,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // Hub for the comparison pages. Every comparison page's breadcrumb schema
       // already pointed here before this route existed.
       url: `${SITE_URL}/alternatives`,
-      lastModified: new Date("2026-09-03"),
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -295,8 +295,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "simplify-alternative",
     ].map((slug) => ({
       url: `${SITE_URL}/alternatives/${slug}`,
-      // Huntr and Simplify gained a "best alternatives" question on 2026-12-03.
-      lastModified: new Date(slug === "huntr-alternative" || slug === "simplify-alternative" ? "2026-12-03" : "2026-09-03"),
+      // Every comparison's title moved from 2026 to 2027 on 2026-12-06.
+      lastModified: new Date("2026-12-06"),
       changeFrequency: "monthly" as const,
       priority: 0.78,
     })),

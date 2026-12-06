@@ -22,11 +22,11 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 
 export const metadata: Metadata = {
   title: "Career Advice: Interviews, Resumes, Jobs",
-  description: "Practical guides on acing interviews, writing resumes that pass ATS, negotiating offers, networking, visa sponsorship, and landing jobs at top companies. Updated for 2026.",
+  description: "Practical guides on acing interviews, writing resumes that pass ATS, negotiating offers, networking, visa sponsorship, and landing jobs at top companies. Updated for 2027.",
   alternates: { canonical: "https://preciprocal.com/blog" },
   openGraph: {
     title: "Preciprocal Blog: Interview Prep & Career Advice",
-    description: "Practical guides on interviews, resumes, job search strategy, visa sponsorship, and landing tech and finance jobs in 2026.",
+    description: "Practical guides on interviews, resumes, job search strategy, visa sponsorship, and landing tech and finance jobs in 2027.",
     url: "https://preciprocal.com/blog",
     type: "website",
   },

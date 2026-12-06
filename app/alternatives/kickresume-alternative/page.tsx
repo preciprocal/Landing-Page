@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Kickresume alternative","Kickresume vs Preciprocal","cheaper than Kickresume","Kickresume for students","resume builder alternative","AI resume builder alternative","Kickresume pricing"],
   alternates: { canonical: "https://preciprocal.com/alternatives/kickresume-alternative" },
   openGraph: {
-    title: "Kickresume Alternative: Preciprocal Compared (2026)",
+    title: "Kickresume Alternative: Preciprocal Compared (2027)",
     description: "A Kickresume alternative that adds AI mock interviews, job tracking and interview prep to resume and cover letter building, at $9.99/mo against $24/mo monthly.",
     url: "https://preciprocal.com/alternatives/kickresume-alternative",
     type: "website",

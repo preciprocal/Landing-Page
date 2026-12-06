@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Big Interview alternative","Big Interview vs Preciprocal","cheaper than Big Interview","mock interview platform alternative","AI mock interview tool","Big Interview pricing","interview prep alternative"],
   alternates: { canonical: "https://preciprocal.com/alternatives/big-interview-alternative" },
   openGraph: {
-    title: "Big Interview Alternative: Preciprocal Compared (2026)",
+    title: "Big Interview Alternative: Preciprocal Compared (2027)",
     description: "A Big Interview alternative with voice AI mock interviews, ATS resume scoring, cover letters and job tracking at $9.99/mo, against $39/mo or $299 lifetime.",
     url: "https://preciprocal.com/alternatives/big-interview-alternative",
     type: "website",

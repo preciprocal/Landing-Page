@@ -12,12 +12,12 @@ import type { Metadata } from "next";
 import AlternativePage, { type ComparisonRow, type AlternativeFaq, type AlternativeReason } from "@/components/AlternativePage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Simplify Jobs Alternatives (2026): Preciprocal vs Simplify" },
+  title: { absolute: "Simplify Jobs Alternatives (2027): Preciprocal vs Simplify" },
   description: "A Simplify alternative with ATS resume scoring, AI mock interviews, cover letters and job tracking at $9.99/mo, against Simplify+ at $39.99/mo.",
   keywords: ["Simplify jobs alternatives","Simplify alternatives","Simplify alternative","Simplify jobs alternative","Simplify vs Preciprocal","Simplify+ pricing","autofill job applications","cheaper than Simplify","job application autofill alternative"],
   alternates: { canonical: "https://preciprocal.com/alternatives/simplify-alternative" },
   openGraph: {
-    title: "Simplify Jobs Alternatives: Preciprocal Compared (2026)",
+    title: "Simplify Jobs Alternatives: Preciprocal Compared (2027)",
     description: "A Simplify alternative with ATS resume scoring, AI mock interviews, cover letters and job tracking at $9.99/mo, against Simplify+ at $39.99/mo.",
     url: "https://preciprocal.com/alternatives/simplify-alternative",
     type: "website",

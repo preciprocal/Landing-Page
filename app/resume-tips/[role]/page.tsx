@@ -208,12 +208,12 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const display = ROLE_DISPLAY[role];
   if (!display) return { title: "Resume Tips, Preciprocal" };
   return {
-    title: fitTitle(`${display.name} Resume Tips`, " (2026)"),
-    description: `Step-by-step resume guide for ${display.name}s: ATS keywords, bullet formulas, format tips, and common mistakes to avoid. Updated for 2026.`,
+    title: fitTitle(`${display.name} Resume Tips`, " (2027)"),
+    description: `Step-by-step resume guide for ${display.name}s: ATS keywords, bullet formulas, format tips, and common mistakes to avoid. Updated for 2027.`,
     alternates: { canonical: `https://preciprocal.com/resume-tips/${role}` },
     openGraph: {
       title: `${display.name} Resume Tips, Preciprocal`,
-      description: `ATS keywords, bullet formulas, and format tips for ${display.name} resumes. Get more interviews in 2026.`,
+      description: `ATS keywords, bullet formulas, and format tips for ${display.name} resumes. Get more interviews in 2027.`,
       url: `https://preciprocal.com/resume-tips/${role}`,
       type: "article",
     },
@@ -257,7 +257,7 @@ export default async function ResumeTipsRolePage({ params }: { params: Promise<{
     url: `https://preciprocal.com/resume-tips/${role}`,
     author: { "@type": "Organization", name: "Preciprocal", url: "https://preciprocal.com" },
     publisher: { "@id": "https://preciprocal.com/#organization" },
-    datePublished: "2026-01-01",
+    datePublished: "2027-01-01",
     dateModified: new Date().toISOString().split("T")[0],
     mainEntityOfPage: `https://preciprocal.com/resume-tips/${role}`,
   };

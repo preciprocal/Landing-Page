@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Rezi alternative","Rezi vs Preciprocal","Rezi.ai alternative","cheaper than Rezi","Rezi for students","ATS resume builder alternative","Rezi pricing","Rezi Score"],
   alternates: { canonical: "https://preciprocal.com/alternatives/rezi-alternative" },
   openGraph: {
-    title: "Rezi Alternative: Preciprocal Compared (2026)",
+    title: "Rezi Alternative: Preciprocal Compared (2027)",
     description: "A Rezi alternative with ATS resume scoring, voice AI mock interviews, cover letters and job tracking at $9.99/mo, against Rezi Pro at $29/mo.",
     url: "https://preciprocal.com/alternatives/rezi-alternative",
     type: "website",

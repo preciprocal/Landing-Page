@@ -48,8 +48,8 @@ export async function generateMetadata({
   const roleName = display?.name ?? role.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   const canonical = `https://preciprocal.com/cover-letter-examples/${role}`;
 
-  const title = titleField(fitTitle(`${roleName} Cover Letter Example`, " (2026)"));
-  const description = `Free ${roleName} cover letter example and writing guide for 2026. What to include, what to avoid, and a full annotated template that gets past ATS and makes hiring managers keep reading.`;
+  const title = titleField(fitTitle(`${roleName} Cover Letter Example`, " (2027)"));
+  const description = `Free ${roleName} cover letter example and writing guide for 2027. What to include, what to avoid, and a full annotated template that gets past ATS and makes hiring managers keep reading.`;
 
   return {
     title,
@@ -59,7 +59,7 @@ export async function generateMetadata({
       `${roleName.toLowerCase()} cover letter example`,
       `${roleName.toLowerCase()} cover letter template`,
       `how to write a cover letter for ${roleName.toLowerCase()}`,
-      `${roleName.toLowerCase()} cover letter 2026`,
+      `${roleName.toLowerCase()} cover letter 2027`,
       `cover letter example ${roleName.toLowerCase()}`,
       `${roleName.toLowerCase()} cover letter no experience`,
       `${roleName.toLowerCase()} cover letter new grad`,
@@ -270,12 +270,12 @@ export default async function CoverLetterExampleRolePage({
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: `${roleName} Cover Letter Example (2026)`,
-    description: `Free ${roleName} cover letter example and writing guide for 2026.`,
+    headline: `${roleName} Cover Letter Example (2027)`,
+    description: `Free ${roleName} cover letter example and writing guide for 2027.`,
     url: `https://preciprocal.com/cover-letter-examples/${role}`,
     image: "https://preciprocal.com/og-image-v3.png",
-    datePublished: "2026-05-01",
-    dateModified: "2026-05-14",
+    datePublished: "2027-05-01",
+    dateModified: "2027-05-14",
     author: {
       "@type": "Organization",
       name: "Preciprocal",
@@ -326,7 +326,7 @@ export default async function CoverLetterExampleRolePage({
       <main>
         <PageHero
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Cover Letter Examples", href: "/cover-letter-examples" }, { label: roleName }]}
-          title={<>{roleName} Cover Letter Example (2026)</>}
+          title={<>{roleName} Cover Letter Example (2027)</>}
           subhead={
             <p>
               A free {roleName} cover letter example, annotated with what to include, what to avoid and how to

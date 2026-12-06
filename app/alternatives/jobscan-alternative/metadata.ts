@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Best Jobscan Alternative in 2026: Preciprocal vs Jobscan",
+  title: "Best Jobscan Alternative in 2027: Preciprocal vs Jobscan",
   description:
     "Looking for a Jobscan alternative? See how Preciprocal compares on ATS resume scoring, keyword matching, pricing, and features. Get more for less, including mock interviews Jobscan does not offer.",
   keywords: [
     "Jobscan alternative",
-    "best Jobscan alternative 2026",
+    "best Jobscan alternative 2027",
     "Jobscan vs Preciprocal",
     "Jobscan competitor",
     "cheaper Jobscan alternative",
@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     "Jobscan free alternative",
     "resume ATS checker alternative",
     "Jobscan comparison",
-    "Jobscan review 2026",
+    "Jobscan review 2027",
   ],
   alternates: { canonical: "https://preciprocal.com/alternatives/jobscan-alternative" },
   openGraph: {
-    title: "Jobscan Alternative 2026: Preciprocal vs Jobscan",
+    title: "Jobscan Alternative 2027: Preciprocal vs Jobscan",
     description:
       "Full comparison of Jobscan vs Preciprocal. ATS scoring, keyword matching, pricing, and which gives you more for less.",
     url: "https://preciprocal.com/alternatives/jobscan-alternative",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jobscan Alternative 2026: Preciprocal vs Jobscan",
+    title: "Jobscan Alternative 2027: Preciprocal vs Jobscan",
     description:
       "Full comparison of Jobscan vs Preciprocal. ATS scoring, pricing, and which wins.",
   },

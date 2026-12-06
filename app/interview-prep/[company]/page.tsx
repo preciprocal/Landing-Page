@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ company: 
   // template appends it again, so a short title is built here instead. The
   // long stored title is still used for the OG and Twitter cards, which have
   // a much larger display budget.
-  const title = fitTitle(`${meta.displayName} Interview Prep`, " (2026)");
+  const title = fitTitle(`${meta.displayName} Interview Prep`, " (2027)");
   return {
     title,
     description: meta.description,
@@ -132,7 +132,7 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
                 <h1 className={H1}>
                   {"How to Get a Job at "}
                   <span className="block bg-gradient-to-r from-accent-soft via-accent to-accent-2 bg-clip-text text-transparent">
-                    {meta.displayName} (2026)
+                    {meta.displayName} (2027)
                   </span>
                 </h1>
 

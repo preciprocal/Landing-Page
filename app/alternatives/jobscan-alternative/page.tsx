@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     canonical: "https://preciprocal.com/alternatives/jobscan-alternative",
   },
   openGraph: {
-    title: "Jobscan Alternative: Preciprocal vs Jobscan (2026)",
+    title: "Jobscan Alternative: Preciprocal vs Jobscan (2027)",
     description:
       "Honest comparison: Preciprocal vs Jobscan. ATS scoring, pricing, and which is better for students and new grads.",
     url: "https://preciprocal.com/alternatives/jobscan-alternative",
@@ -138,7 +138,7 @@ export default function JobscanAlternativePage() {
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Alternatives", href: "/alternatives" }, { label: "Jobscan Alternative" }]}
           badge="Comparison · Updated May 2026"
           title="The Best Jobscan Alternative "
-          accent="in 2026"
+          accent="in 2027"
           subhead={
             <p>
               Jobscan does ATS resume scanning at $49.95/mo, while{" "}

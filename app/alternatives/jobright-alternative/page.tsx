@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://preciprocal.com/alternatives/jobright-alternative" },
   openGraph: {
-    title: "Jobright Alternative: Preciprocal Compared (2026)",
+    title: "Jobright Alternative: Preciprocal Compared (2027)",
     description:
       "A Jobright alternative with voice AI mock interviews, ATS resume scoring, cover letters and interview debriefs at $9.99/mo, against Jobright Turbo at $39.99/mo.",
     url: "https://preciprocal.com/alternatives/jobright-alternative",

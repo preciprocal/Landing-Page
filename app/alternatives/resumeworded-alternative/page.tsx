@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "free resume feedback tool",
     "resume scoring tool for students",
     "resume review AI",
-    "best resume checker 2026",
+    "best resume checker 2027",
     "AI resume feedback",
   ],
   alternates: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     canonical: "https://preciprocal.com/alternatives/resumeworded-alternative",
   },
   openGraph: {
-    title: "Resume Worded Alternative: Preciprocal vs Resume Worded (2026)",
+    title: "Resume Worded Alternative: Preciprocal vs Resume Worded (2027)",
     description:
       "Honest comparison: Preciprocal vs Resume Worded. Features, pricing, and which is better for students and new grads.",
     url: "https://preciprocal.com/alternatives/resume-worded-alternative",
@@ -141,7 +141,7 @@ export default function ResumeWordedAlternativePage() {
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Alternatives", href: "/alternatives" }, { label: "Resume Worded Alternative" }]}
           badge="Comparison · Updated May 2026"
           title="The Best Resume Worded Alternative "
-          accent="in 2026"
+          accent="in 2027"
           subhead={
             <p>
               Resume Worded gives line-by-line resume feedback, while{" "}

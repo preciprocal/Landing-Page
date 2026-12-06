@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   description:
     "Career advice, ATS resume tips, STAR method guides, system design prep, salary negotiation, H-1B, OPT, EAD, and visa guides for international students. Updated weekly.",
   keywords: [
-    "job search advice 2026",
+    "job search advice 2027",
     "interview prep tips",
     "resume ATS tips blog",
     "career advice for students",
-    "how to get a job 2026",
+    "how to get a job 2027",
     "F1 OPT visa guide",
     "H1B visa guide 2026",
     "EAD card process",

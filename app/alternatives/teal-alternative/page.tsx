@@ -12,12 +12,12 @@ import type { Metadata } from "next";
 import AlternativePage, { type ComparisonRow, type AlternativeFaq, type AlternativeReason } from "@/components/AlternativePage";
 
 export const metadata: Metadata = {
-  title: { absolute: "Teal Alternative 2026: Preciprocal vs Teal" },
+  title: { absolute: "Teal Alternative 2027: Preciprocal vs Teal" },
   description: "Looking for a Teal alternative? Preciprocal covers resume ATS scoring, AI mock interviews, cover letters and job tracking at $9.99/mo, against Teal+ at $29/mo with no interview prep.",
   keywords: ["Teal alternative","Teal vs Preciprocal","TealHQ alternative","Teal resume builder alternative","cheaper than Teal","Teal for students","job tracker alternative","Teal+ pricing"],
   alternates: { canonical: "https://preciprocal.com/alternatives/teal-alternative" },
   openGraph: {
-    title: "Teal Alternative: Preciprocal Compared (2026)",
+    title: "Teal Alternative: Preciprocal Compared (2027)",
     description: "Looking for a Teal alternative? Preciprocal covers resume ATS scoring, AI mock interviews, cover letters and job tracking at $9.99/mo, against Teal+ at $29/mo with no interview prep.",
     url: "https://preciprocal.com/alternatives/teal-alternative",
     type: "website",

@@ -23,12 +23,12 @@ import { Reveal } from "@/components/page/Reveal";
 export const metadata: Metadata = {
   title: "Cover Letter Examples by Role: 41 Templates",
   description:
-    "Free cover letter examples and templates for 40+ roles. Real examples for software engineers, product managers, data scientists, marketing managers, and more, updated for 2026.",
+    "Free cover letter examples and templates for 40+ roles. Real examples for software engineers, product managers, data scientists, marketing managers, and more, updated for 2027.",
   alternates: { canonical: "https://preciprocal.com/cover-letter-examples" },
   openGraph: {
     title: "Cover Letter Examples by Role, Preciprocal",
     description:
-      "Free cover letter templates for every major career path. Real examples with breakdowns for 2026.",
+      "Free cover letter templates for every major career path. Real examples with breakdowns for 2027.",
     url: "https://preciprocal.com/cover-letter-examples",
     type: "website",
   },
