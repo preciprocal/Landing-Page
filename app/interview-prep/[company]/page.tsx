@@ -256,11 +256,11 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
 
         {/* What the company looks for, in its own words from the data. */}
         <section className={`border-t border-white/[0.05] py-20 sm:py-24 ${PAD}`}>
-          <div className={`${INNER} max-w-3xl`}>
+          <div className={INNER}>
             <Reveal>
               <SectionHead align="center" className="mb-8" eyebrow="Culture" title={`What ${name} looks for`} accent="in candidates" />
-              <p className="text-center text-[17px] leading-relaxed text-slate-300">{meta.culture}</p>
-              <p className={`mt-6 text-center ${SMALL}`}>
+              <p className="mx-auto max-w-2xl text-center text-[17px] leading-relaxed text-slate-300">{meta.culture}</p>
+              <p className={`mx-auto mt-6 max-w-2xl text-center ${SMALL}`}>
                 Most hired for: {meta.topRoles.join(", ")}.
               </p>
             </Reveal>
