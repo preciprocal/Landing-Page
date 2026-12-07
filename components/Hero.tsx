@@ -40,18 +40,6 @@ export default function Hero() {
         }}
       />
 
-      {/* Vertical rule accent */}
-      <div
-        aria-hidden
-        className="absolute left-1/2 -translate-x-1/2 pointer-events-none z-[4]"
-        style={{
-          top: "calc(50% - 240px)",
-          width: "1px",
-          height: "80px",
-          background: "linear-gradient(to bottom, transparent, rgba(139,92,246,0.5), transparent)",
-        }}
-      />
-
       {/* Content */}
       {/* The navbar is fixed and transparent over this hero, and FloatingNavbar
           reserves no spacer on the homepage so the gradient runs behind it.

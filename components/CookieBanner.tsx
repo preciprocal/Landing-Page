@@ -72,9 +72,9 @@ export default function CookieBanner() {
           role="dialog"
           aria-label="Cookie consent"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-[9999]"
+          className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-[9999]"
         >
-          <div className="rounded-2xl border border-white/[0.1] bg-[#0d1221]/95 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] p-5">
+          <div className="rounded-2xl border border-white/[0.1] bg-[#0d1221]/95 backdrop-blur-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] p-4 sm:p-5">
             {/* Close / dismiss */}
             <button
               onClick={handleDecline}
@@ -84,7 +84,16 @@ export default function CookieBanner() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex items-start gap-3 mb-4">
+            {/* Phones get one short line: the full version covered the hero's
+                "Start free" button on a 375px screen. Same meaning, same choice. */}
+            <p className="sm:hidden mb-3 pr-6 text-[12px] leading-snug text-slate-300">
+              Essential cookies keep you logged in; analytics cookies are optional.{" "}
+              <Link href="/privacy" className="text-indigo-400 underline underline-offset-2">
+                Privacy policy
+              </Link>
+            </p>
+
+            <div className="hidden sm:flex items-start gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
                 <Cookie className="w-4 h-4 text-indigo-400" />
               </div>
