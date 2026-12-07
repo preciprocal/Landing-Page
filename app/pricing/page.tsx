@@ -19,7 +19,7 @@
 
 import { CheckIcon } from "@/components/Icons";
 import { APP_URL } from "@/lib/site";
-import { RevealOnScroll, StaggerChildren, StaggerItem } from "@/components/LandingAnimations";
+import { StaggerChildren, StaggerItem } from "@/components/LandingAnimations";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ExploreLinks from "@/components/page/ExploreLinks";
@@ -172,7 +172,9 @@ export default function PricingPage() {
         {/* ── Plans first: a short head, then the three cards ── */}
         <section data-section="pricing-plans" data-section-name="Pricing plans" aria-label="Pricing plans" className={`relative pb-6 pt-12 sm:pt-16 ${PAD}`}>
           <div className={INNER}>
-            <RevealOnScroll className="mx-auto mb-14 max-w-2xl text-center">
+            {/* Plain div, not RevealOnScroll: the h1 is the page's largest paint
+                and must be visible in the first frame, not after hydration. */}
+            <div className="mx-auto mb-14 max-w-2xl text-center">
               <p className={`mb-3 ${LABEL} text-indigo-400`}>
                 Pricing
               </p>
@@ -184,7 +186,7 @@ export default function PricingPage() {
               <p className={`mx-auto max-w-lg ${LEAD}`}>
                 Everything you need to make each application count, for less than a coffee a week.
               </p>
-            </RevealOnScroll>
+            </div>
 
             {/* ── Plan cards ── */}
             <StaggerChildren className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
