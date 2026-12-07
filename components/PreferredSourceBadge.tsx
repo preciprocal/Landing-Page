@@ -62,7 +62,7 @@ export default function PreferredSourceBadge({ className = "" }: { className?: s
  */
 export function PreferredSourceCallout({ title, text, className = "" }: { title: string; text: string; className?: string }) {
   return (
-    <div className={`flex w-fit max-w-full flex-col items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-4 text-center sm:flex-row sm:gap-8 sm:py-3 sm:pr-3 sm:text-left ${className}`}>
+    <div className={`flex w-fit max-w-full flex-col items-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-4 text-center sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:py-3 sm:pr-3 sm:text-left ${className}`}>
       <div className="sm:whitespace-nowrap">
         <p className="text-sm font-semibold text-slate-200">{title}</p>
         <p className="mt-0.5 text-[13px] text-slate-500">{text}</p>
