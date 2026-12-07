@@ -21,9 +21,33 @@ import { CompanyPageJsonLd } from "@/components/JsonLd";
 import { ALL_COMPANIES, getCompanyMeta, getCompanyQuestions, COMPANY_META, APP_URL } from "@/lib/constants";
 import { fitTitle, stripBrand } from "@/lib/seoTitle";
 import Chevron from "@/components/Chevron";
-import { PAD, INNER, BTN_PRIMARY, BTN_SECONDARY, ACCENT_TEXT, Breadcrumbs, HeroBackdrop, SectionHead, CtaPanel, FaqSection, H1, H3, SMALL, LABEL, CARD, CARD_HOVER } from "@/components/page/Layout";
+import { PAD, INNER, BTN_PRIMARY, BTN_SECONDARY, ACCENT_TEXT, Breadcrumbs, HeroBackdrop, SectionHead, CtaPanel, FaqSection, H1, H3, SMALL, LABEL, CARD } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 import { getH1bSponsor } from "@/lib/h1bSponsors";
+import { getEmployerProfile } from "@/lib/everify";
+import { EVERIFY_LABEL, everifyState, fmt, fy, yearTotals } from "@/components/opt/H1bSponsorData";
+
+// The H-1B record is read at build time and refreshed daily, as on the
+// /opt/h1b-sponsors pages.
+export const revalidate = 86400;
+
+/**
+ * The company's own USCIS H-1B and E-Verify record, for the employers whose
+ * filing names were checked by hand (lib/h1bSponsors.ts). Null for the rest,
+ * or if the data store is unreachable, so the page still renders.
+ */
+async function loadSponsorRecord(slug: string) {
+  const sponsor = getH1bSponsor(slug);
+  if (!sponsor) return null;
+  try {
+    const profile = await getEmployerProfile(sponsor.h1b, sponsor.everify);
+    if (!profile || !profile.years.length) return null;
+    const [t0, t1] = yearTotals(profile);
+    return { t0, t1, ev: everifyState(profile) };
+  } catch {
+    return null;
+  }
+}
 
 export async function generateStaticParams() {
   return ALL_COMPANIES.map((company) => ({ company }));
@@ -69,7 +93,18 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
   const meta = getCompanyMeta(company);
   if (!meta) notFound();
 
-  const questions = getCompanyQuestions(company);
+  const record = await loadSponsorRecord(company);
+  const name = meta.displayName;
+  const sponsorQa = record
+    ? {
+        question: `Does ${name} sponsor H-1B visas?`,
+        answer:
+          record.t0.approvals > 0
+            ? `USCIS records show ${fmt(record.t0.approvals)} H-1B workers approved for ${name} in ${fy(record.t0.year)}, ${fmt(record.t0.newEmployment)} of them for new employment. That is a past record, not a promise for any role, so ask the recruiter early.`
+            : `USCIS records show no H-1B approvals for ${name} under the filing names we checked in ${fy(record.t0.year)}. It may file under another legal name, so ask the recruiter.`,
+      }
+    : null;
+  const questions = [...getCompanyQuestions(company), ...(sponsorQa ? [sponsorQa] : [])];
 
   // Curated relations first, then fill from a rotation over every company so no
   // page is left with only its hub link. See the Related companies section.
@@ -219,6 +254,19 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
           </div>
         </section>
 
+        {/* What the company looks for, in its own words from the data. */}
+        <section className={`border-t border-white/[0.05] py-20 sm:py-24 ${PAD}`}>
+          <div className={`${INNER} max-w-3xl`}>
+            <Reveal>
+              <SectionHead align="center" className="mb-8" eyebrow="Culture" title={`What ${name} looks for`} accent="in candidates" />
+              <p className="text-center text-[17px] leading-relaxed text-slate-300">{meta.culture}</p>
+              <p className={`mt-6 text-center ${SMALL}`}>
+                Most hired for: {meta.topRoles.join(", ")}.
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
         {/* How to stand out: an open list, one line each */}
         <section className={`border-t border-white/[0.05] py-20 sm:py-24 ${PAD}`}>
           <div className={INNER}>
@@ -278,23 +326,44 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
           </div>
         </section>
 
-        {/* For F-1 students: the company's public sponsorship record, one click
-            away. The lookup reads ?q= and opens on this company. */}
-        <section aria-label={`${meta.displayName} E-Verify and H-1B record`} className={`pb-12 ${PAD}`}>
+        {/* For F-1 students: the company's own public sponsorship record, with
+            the figures shown here (USCIS H-1B Employer Data Hub and E-Verify, for
+            the hand-checked filing names) and the full history one click away. */}
+        <section aria-label={`${name} E-Verify and H-1B record`} className={`pb-12 ${PAD}`}>
           <div className={INNER}>
-            <Link
-              href={getH1bSponsor(company) ? `/opt/h1b-sponsors/${company}` : `/opt/employer-lookup?q=${encodeURIComponent(meta.displayName)}`}
-              className={`group flex flex-col gap-3 ${CARD} ${CARD_HOVER} p-6 sm:flex-row sm:items-center sm:justify-between`}
-            >
-              <span className="min-w-0">
-                <span className={`block ${LABEL} text-emerald-300`}>On OPT or STEM OPT?</span>
-                <span className={`mt-2 block ${H3}`}>Can {meta.displayName} hire you? Check its E-Verify and H-1B record</span>
-                <span className={`mt-1 block ${SMALL}`}>E-Verify enrollment for STEM OPT and H-1B approvals by year, from USCIS records.</span>
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-accent-soft group-hover:text-white">
-                {getH1bSponsor(company) ? "See its H-1B record" : "Open employer lookup"} <Chevron />
-              </span>
-            </Link>
+            <div className={`${CARD} p-6`}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <span className="min-w-0">
+                  <span className={`block ${LABEL} text-emerald-300`}>On OPT or STEM OPT?</span>
+                  <span className={`mt-2 block ${H3}`}>Can {name} hire you? Its E-Verify and H-1B record</span>
+                  <span className={`mt-1 block ${SMALL}`}>
+                    {record
+                      ? "From USCIS and E-Verify records. A past record, not a promise to sponsor any role."
+                      : "E-Verify enrollment for STEM OPT and H-1B approvals by year, from USCIS records."}
+                  </span>
+                </span>
+                <Link
+                  href={getH1bSponsor(company) ? `/opt/h1b-sponsors/${company}` : `/opt/employer-lookup?q=${encodeURIComponent(name)}`}
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-accent-soft hover:text-white"
+                >
+                  {getH1bSponsor(company) ? `Every year of ${name}'s record` : "Open employer lookup"} <Chevron />
+                </Link>
+              </div>
+              {record && (
+                <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-3">
+                  {[
+                    { label: `H-1B approvals, ${fy(record.t0.year)}`, value: fmt(record.t0.approvals) },
+                    { label: `For new employment, ${fy(record.t0.year)}`, value: fmt(record.t0.newEmployment) },
+                    { label: "E-Verify, needed for STEM OPT", value: EVERIFY_LABEL[record.ev.state] },
+                  ].map((st) => (
+                    <div key={st.label} className="bg-[#070b16] px-5 py-4">
+                      <dt className="text-[13px] text-slate-500">{st.label}</dt>
+                      <dd className="mt-1 text-[18px] font-semibold text-slate-100">{st.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
           </div>
         </section>
 

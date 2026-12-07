@@ -721,18 +721,27 @@ function joinProcess(lines: string[]): string {
   return out.join("; ");
 }
 
+/**
+ * FAQ for a company prep page, built only from that company's own data.
+ *
+ * It used to add the same generic answers to every company (LeetCode-style
+ * coding questions even for banks and consultancies, an unsourced "1-3%
+ * acceptance rate", a claim about virtual onsites), which made the 56 pages
+ * read as near-copies and kept Google from indexing many of them. Every
+ * answer here now comes from the company's own fields.
+ */
 export function getCompanyQuestions(slug: string): RoleQA[] {
   const meta = COMPANY_META[slug];
   if (!meta) return [];
   const name = meta.displayName;
+  const [firstTip, ...otherTips] = meta.tips;
   return [
-    { question: `How hard is it to get a job at ${name}?`,              answer: `${name} is considered ${meta.difficulty.toLowerCase()} to interview at. Acceptance rates at top tech companies average 1-3%. The process takes ${meta.avgDuration}. Preparation depth is the key differentiator, candidates who practice systematically outperform those who rely on talent alone.` },
-    { question: `How many interview rounds does ${name} have?`,         answer: `${name} typically runs ${meta.avgRounds} rounds: ${joinProcess(meta.interviewProcess.slice(0,3))}. The total process takes ${meta.avgDuration}. Rounds can split over multiple days for in-person onsites or compress into a single day virtually.` },
-    { question: `What coding questions does ${name} ask?`,              answer: `${name} typically asks LeetCode medium to hard difficulty problems. Focus areas: arrays and strings, binary trees and graphs, dynamic programming, and system design. The best preparation is solving 80-100 curated problems, focusing on pattern recognition rather than memorizing solutions.` },
-    { question: `What behavioral questions does ${name} ask?`,          answer: `${name} asks behavioral questions tied to their culture. ${meta.culture.substring(0, 200)}... Prepare 6-8 STAR stories covering leadership, conflict, failure, cross-functional collaboration, and initiative. Quantify impact in every story.` },
-    { question: `What is the ${name} interview process like in 2027?`,  answer: `The ${name} interview process: ${joinProcess(meta.interviewProcess.slice(0,4))}. Most candidates complete the process in ${meta.avgDuration}. Virtual formats have largely replaced in-person onsites, though some teams still offer hybrid options.` },
-    { question: `What are the top tips for getting a job at ${name}?`,  answer: meta.tips.join(" ") },
-    { question: `What roles does ${name} hire most for?`,               answer: `${name}'s highest-volume roles are: ${meta.topRoles.join(", ")}. Engineers focus on coding and system design, PMs on product sense and metrics, data scientists on SQL/statistics/ML.` },
+    { question: `What is the ${name} interview process like?`,         answer: `${meta.overview} The usual sequence: ${joinProcess(meta.interviewProcess)}.` },
+    { question: `How many interview rounds does ${name} have?`,         answer: `Expect about ${meta.avgRounds} rounds over ${meta.avgDuration}: ${joinProcess(meta.interviewProcess.slice(0, 4))}.` },
+    { question: `What does ${name} look for in candidates?`,            answer: meta.culture },
+    { question: `How hard is the ${name} interview?`,                   answer: `We rate it ${meta.difficulty.toLowerCase()}, and the process takes ${meta.avgDuration}. Where to start: ${firstTip}` },
+    { question: `How should I prepare for a ${name} interview?`,        answer: otherTips.join(" ") },
+    { question: `Which roles does ${name} hire for most?`,              answer: `${meta.topRoles.join(", ")}.` },
   ];
 }
 

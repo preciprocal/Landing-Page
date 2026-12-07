@@ -154,8 +154,30 @@ async function readPointer<T>(sb: SupabaseClient, bucket: string): Promise<T | n
  * keeps the last good page) rather than publishing "no record found".
  * Failed downloads are never cached.
  */
+// Downloads in progress, so pages that ask for the same shard at the same
+// time (a build renders the company prep and H-1B sponsor pages in parallel)
+// share one request. Parallel identical downloads were each writing the same
+// entry in Next's fetch cache, which left a corrupted shard ("invalid code
+// lengths set") that failed every later build.
+const shardInflight = new Map<string, Promise<unknown>>();
+
 async function readShard<T>(sb: SupabaseClient, bucket: string, version: string, shard: string, strict = false): Promise<Record<string, T>> {
   const cacheKey = `${bucket}/${version}/${shard}`;
+  if (!shardCache.has(cacheKey)) {
+    const pending = shardInflight.get(cacheKey);
+    if (pending) return pending as Promise<Record<string, T>>;
+    const p = readShardUncached<T>(sb, bucket, version, shard, strict, cacheKey);
+    shardInflight.set(cacheKey, p);
+    try {
+      return await p;
+    } finally {
+      shardInflight.delete(cacheKey);
+    }
+  }
+  return readShardUncached<T>(sb, bucket, version, shard, strict, cacheKey);
+}
+
+async function readShardUncached<T>(sb: SupabaseClient, bucket: string, version: string, shard: string, strict: boolean, cacheKey: string): Promise<Record<string, T>> {
   if (shardCache.has(cacheKey)) {
     const hit = shardCache.get(cacheKey) as Record<string, T>;
     // Move to the back so the least recently used shard is evicted first.
@@ -163,13 +185,25 @@ async function readShard<T>(sb: SupabaseClient, bucket: string, version: string,
     shardCache.set(cacheKey, hit);
     return hit;
   }
-  const { data, error } = await sb.storage.from(bucket).download(`v/${version}/${shard}.json.gz`);
-  if (error || !data) {
-    if (strict) throw new Error(`Could not read ${bucket} shard ${shard}: ${error?.message ?? "no data"}`);
-    // A missing shard means no employer name starts with those characters.
-    return {};
+  // A download can arrive cut short or corrupted when many pages read shards
+  // at once during a build, which surfaces as a gunzip error. Retry those a
+  // few times; a missing shard is not retried.
+  let value: Record<string, T> | undefined;
+  for (let attempt = 1; ; attempt++) {
+    const { data, error } = await sb.storage.from(bucket).download(`v/${version}/${shard}.json.gz`);
+    if (error || !data) {
+      if (strict) throw new Error(`Could not read ${bucket} shard ${shard}: ${error?.message ?? "no data"}`);
+      // A missing shard means no employer name starts with those characters.
+      return {};
+    }
+    try {
+      value = JSON.parse(gunzipSync(Buffer.from(await data.arrayBuffer())).toString("utf8")) as Record<string, T>;
+      break;
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      await new Promise((r) => setTimeout(r, 250 * attempt));
+    }
   }
-  const value = JSON.parse(gunzipSync(Buffer.from(await data.arrayBuffer())).toString("utf8")) as Record<string, T>;
   if (shardCache.size >= MAX_CACHED_SHARDS) shardCache.delete(shardCache.keys().next().value as string);
   shardCache.set(cacheKey, value);
   return value;
