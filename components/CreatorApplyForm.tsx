@@ -9,6 +9,7 @@
 
 import { useState, type FormEvent } from "react";
 import { BTN_PRIMARY, INPUT, SMALL } from "@/components/page/Layout";
+import { CODE_RE, RESERVED_CODES, normCode } from "@/lib/creators";
 
 const PLATFORMS = ["YouTube", "TikTok", "Instagram", "LinkedIn", "X", "Newsletter", "Blog", "Other"];
 const SIZES = ["Under 1,000", "1,000 to 10,000", "10,000 to 50,000", "50,000 to 250,000", "Over 250,000"];
@@ -18,9 +19,12 @@ const LBL = "mb-1.5 block text-[13px] font-medium text-slate-300";
 export default function CreatorApplyForm() {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
+  const [code, setCode] = useState("");
+  const codeProblem = !code ? "" : !CODE_RE.test(code) ? "3 to 20 letters and digits." : RESERVED_CODES.has(code) ? `${code} is already taken.` : "";
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (codeProblem) { setError(`Your code: ${codeProblem}`); return; }
     const f = new FormData(e.currentTarget);
     const body = {
       name: f.get("name"),
@@ -30,6 +34,7 @@ export default function CreatorApplyForm() {
       audienceUrl: f.get("audienceUrl"),
       audienceSize: f.get("audienceSize"),
       pitch: f.get("pitch"),
+      code,
       payoutMethod: f.get("payoutMethod"),
       payoutEmail: f.get("payoutEmail"),
       agree: f.get("agree") === "on",
@@ -101,6 +106,16 @@ export default function CreatorApplyForm() {
         <textarea id="c-pitch" name="pitch" required minLength={20} maxLength={1500} rows={4}
           placeholder="For example: a video on how I prepared for interviews, with my code in the description."
           className={`${INPUT} resize-y`} />
+      </div>
+      <div className="sm:col-span-2">
+        <label htmlFor="c-code" className={LBL}>Your code <span className="text-slate-500">(optional)</span></label>
+        <input id="c-code" name="code" value={code} maxLength={20} placeholder="JANE10"
+          onChange={(e) => setCode(normCode(e.target.value))}
+          aria-describedby="c-code-hint" aria-invalid={!!codeProblem}
+          className={`${INPUT} font-mono uppercase sm:max-w-xs`} />
+        <p id="c-code-hint" className={`mt-1.5 text-[13px] ${codeProblem ? "text-amber-300" : "text-slate-500"}`}>
+          {codeProblem || "What your viewers type at checkout for 10% off. Letters and digits. Leave it blank and we will suggest one."}
+        </p>
       </div>
       <div>
         <label htmlFor="c-method" className={LBL}>Payout method</label>

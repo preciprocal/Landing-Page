@@ -41,7 +41,7 @@ const NUMBERS = [
 
 const STEPS = [
   { title: "Apply", body: "Tell us where your audience is and how you would share Preciprocal. We read every application ourselves." },
-  { title: "Get your link and code", body: "Once approved, you get a link, a code that gives your viewers 10% off, and a creator page in the app with your numbers." },
+  { title: "Get your link and code", body: "Once approved, you get a link, your own code (the one you pick, like JANE10) that gives your viewers 10% off, and a creator page in the app with your numbers." },
   { title: "Earn on every paid month", body: `When someone you referred pays for Pro or Premium, you earn ${pct} of it, every month, for up to ${P.commissionMonths} months.` },
 ];
 
