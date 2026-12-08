@@ -6,6 +6,7 @@ import GoogleOneTap from "@/components/GoogleOneTap";
 import Script from "next/script";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import ReferralCapture from "@/components/ReferralCapture";
 import StickyBanner from "@/components/StickyBanner";
 import "./globals.css";
 
@@ -169,6 +170,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             ConsentedAnalytics on purpose: that one loads third-party scripts
             which must stay fully gated. */}
         <AnalyticsTracker />
+        <ReferralCapture />
         {/* Sectira web analytics, for every visitor rather than behind the
             consent gate: Sectira says it sets no cookies and stores nothing
             in the browser by default, and its install check looks for this

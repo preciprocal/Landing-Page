@@ -252,6 +252,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/creators`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
     // ── Alternatives / Comparison pages ─────────────────────────────────────
     // High commercial intent, searchers are in buying mode.
     {
@@ -303,7 +309,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Legal ────────────────────────────────────────────────────────────────
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: new Date("2026-11-18"),
+      lastModified: new Date("2026-12-07"),
       changeFrequency: "yearly",
       priority: 0.2,
     },

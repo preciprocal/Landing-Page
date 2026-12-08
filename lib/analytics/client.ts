@@ -474,6 +474,11 @@ function onScroll() {
  * Closes the previous page out first (section dwell, time on page) so the
  * numbers belong to the page they were earned on, then opens the new one.
  */
+/** This tab's analytics session id, or "" before startAnalytics() has run. */
+export function currentSessionId(): string {
+  return sessionId;
+}
+
 export function trackPageView(path: string, title?: string) {
   if (!started) return;
 
