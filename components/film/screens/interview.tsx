@@ -60,7 +60,7 @@ export function InterviewConference({ role, round, panel, lines, question, t, li
           <div className="flex min-w-0 flex-1 items-center gap-4">
             <span className="rounded-lg p-2 text-slate-400"><ArrowLeft className="h-5 w-5" /></span>
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#6e79d6]"><span className="text-sm font-semibold text-white">AI</span></div>
-            <div><h1 className="truncate text-base font-medium text-white">Interview Conference</h1><p className="truncate text-xs text-slate-400">{role} • {round}</p></div>
+            <div><p className="truncate text-base font-medium text-white">Interview Conference</p><p className="truncate text-xs text-slate-400">{role} • {round}</p></div>
           </div>
           <div className="flex items-center gap-4 text-sm text-slate-400">
             <CheckCircle2 className="h-4 w-4 text-emerald-400" /><span>excellent</span>

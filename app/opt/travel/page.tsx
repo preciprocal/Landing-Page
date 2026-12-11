@@ -27,12 +27,12 @@ import { SRC } from "@/lib/optSources";
 
 const PATH = "/opt/travel";
 const GUIDE = getOptGuide(PATH)!;
-const TITLE = "Travel on OPT: Documents to Re-Enter the US, and When Not to Travel";
+const TITLE = "Travel on OPT: Re-Entry Documents and When Not to Travel";
 const DESCRIPTION =
   "Can you leave the US on OPT and come back? The documents you need (EAD, an I-20 signed for travel in the last six months, passport, visa), the risks of travelling while OPT or STEM OPT is pending, expired visas, and unemployment abroad.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "travel on opt",

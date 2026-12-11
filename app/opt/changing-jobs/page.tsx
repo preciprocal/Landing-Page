@@ -24,12 +24,12 @@ import { SRC } from "@/lib/optSources";
 
 const PATH = "/opt/changing-jobs";
 const GUIDE = getOptGuide(PATH)!;
-const TITLE = "Changing Jobs on OPT and STEM OPT: What to Report, and When";
+const TITLE = "Changing Jobs on OPT and STEM OPT: What to Report, When";
 const DESCRIPTION =
   "You can change employers on OPT and STEM OPT. What to report within 10 days, the two Form I-983 deadlines on STEM OPT, how gaps between jobs count toward your 90 or 150 unemployment days, and a step-by-step checklist.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "changing jobs on opt",

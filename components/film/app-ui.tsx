@@ -53,7 +53,7 @@ export function PageHeader({ icon: I, title, sub, crumbs, actions }: { icon: Luc
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className={cn("flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#0f1011] text-[#6e79d6]", APP_GLASS)}><I className="h-[18px] w-[18px]" strokeWidth={1.75} /></div>
           <div>
-            <h1 className={cn("truncate text-[24px] font-semibold leading-tight tracking-[-0.024em] text-[#f7f8f8]", DISPLAY)}>{title}</h1>
+            <p className={cn("truncate text-[24px] font-semibold leading-tight tracking-[-0.024em] text-[#f7f8f8]", DISPLAY)}>{title}</p>
             <p className="mt-1 text-[13px] leading-snug text-[#8a8f98]">{sub}</p>
           </div>
         </div>

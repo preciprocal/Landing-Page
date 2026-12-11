@@ -151,7 +151,7 @@ export function PostTop({ p, cam }: { p: Posting; cam?: string }) {
         <CompanyLogo name={p.company} size={32} />
         <span className="text-[14px] font-medium text-[#e8eaed]">{p.company}</span>
       </div>
-      <h1 className="mt-3 text-[24px] font-semibold leading-tight tracking-[-0.01em] text-[#f1f3f4]">{p.role}</h1>
+      <p className="mt-3 text-[24px] font-semibold leading-tight tracking-[-0.01em] text-[#f1f3f4]">{p.role}</p>
       <p data-cam={cam ? `${cam}-meta` : undefined} className="mt-1.5 text-[13.5px] text-[#9aa0a6]">{[p.location, p.posted, p.applicants].filter(Boolean).join(" · ")}</p>
       <div className="mt-3 flex gap-2">
         {[p.workplace, "Full-time"].map(x => <span key={x} className="rounded-md bg-white/[0.07] px-2.5 py-1 text-[12.5px] font-medium text-[#d7dadc]">{x}</span>)}

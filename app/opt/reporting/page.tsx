@@ -25,7 +25,7 @@ const DESCRIPTION =
   "What F-1 students must report on OPT and STEM OPT, to whom, and by when: the 10-day rule, the SEVP Portal, STEM OPT validation reports every six months, the 12-month and final I-983 evaluations, and what happens if you miss one.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "opt reporting requirements",

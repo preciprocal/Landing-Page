@@ -50,7 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `${sponsor.name} had ${fmt(t0.approvals)} H-1B workers approved in ${fy(t0.year)}, ${fmt(t0.newEmployment)} for new employment, per USCIS. See every year, its E-Verify status for STEM OPT, and what it means for F-1 students.`;
   const url = `https://preciprocal.com/opt/h1b-sponsors/${sponsor.slug}`;
   return {
-    title,
+    // Absolute: with " | Preciprocal" most of these ran past the ~60
+    // characters Google shows. The company and the question come first.
+    title: { absolute: title },
     description,
     keywords: [
       `does ${sponsor.name} sponsor h1b`,

@@ -18,7 +18,7 @@ export function Greeting({ date, name, summary }: { date: string; name: string; 
       <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           <p className="text-[12px] text-slate-500">{date}</p>
-          <h1 className={cn("mt-1 text-[28px] font-semibold tracking-[-0.024em] text-white", DISPLAY)}>Good morning, {name}</h1>
+          <p className={cn("mt-1 text-[28px] font-semibold tracking-[-0.024em] text-white", DISPLAY)}>Good morning, {name}</p>
           <p className="mt-1 min-h-[20px] text-[13px] text-slate-400">{summary}</p>
         </div>
         <div className="flex flex-shrink-0 gap-2">

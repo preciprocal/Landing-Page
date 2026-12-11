@@ -23,12 +23,12 @@ import { SRC } from "@/lib/optSources";
 
 const PATH = "/opt/qualifying-employment";
 const GUIDE = getOptGuide(PATH)!;
-const TITLE = "What Counts as Employment on OPT: Your Major, 20 Hours, Unpaid Work";
+const TITLE = "What Counts as Employment on OPT? Major, Hours, Unpaid";
 const DESCRIPTION =
   "Which jobs count on OPT and STEM OPT: the directly related to your major rule, the 20 hours a week minimum, unpaid internships and volunteering, contract and agency work, several employers, and the records to keep.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "what counts as employment on opt",

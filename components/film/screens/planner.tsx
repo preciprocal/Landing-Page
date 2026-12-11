@@ -123,7 +123,7 @@ function PlanHeader({ title, date, left, done, total }: { title: string; date: s
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className={cn("flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-[#0f1011] text-[#6e79d6]", APP_GLASS)}><Calendar className="h-[18px] w-[18px]" strokeWidth={1.75} /></div>
           <div className="min-w-0">
-            <h1 className={cn("truncate text-[24px] font-semibold leading-tight tracking-[-0.024em] text-[#f7f8f8]", DISPLAY)}>{title}</h1>
+            <p className={cn("truncate text-[24px] font-semibold leading-tight tracking-[-0.024em] text-[#f7f8f8]", DISPLAY)}>{title}</p>
             <p className="mt-1 text-[13px] leading-snug text-[#8a8f98]">
               <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{date}</span>

@@ -147,7 +147,7 @@ export function ResumeTabs({ meta, tab, left, children }: { meta: ResumeMeta; ta
           </ol>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h1 className={cn("truncate text-[22px] font-semibold tracking-[-0.02em] text-white", DISPLAY)}>{meta.file}</h1>
+              <p className={cn("truncate text-[22px] font-semibold tracking-[-0.02em] text-white", DISPLAY)}>{meta.file}</p>
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-white/[0.04] px-2.5 text-[12px] text-[#d0d3d8] ring-1 ring-inset ring-white/[0.07]"><Briefcase className="h-3 w-3 text-slate-400" />{meta.job}</span>
                 <span className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-white/[0.04] px-2.5 text-[12px] text-[#d0d3d8] ring-1 ring-inset ring-white/[0.07]"><Building2 className="h-3 w-3 text-slate-400" />{meta.company}</span>
