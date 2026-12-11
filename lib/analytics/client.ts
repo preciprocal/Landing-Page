@@ -579,16 +579,25 @@ export function startAnalytics(): () => void {
  * against the new account. Until it does, these params are simply ignored and
  * nothing breaks. See the note in supabase/web_analytics.sql.
  *
- * Re-run on every route change because App Router swaps the DOM.
+ * The ids are added at the moment a link is used (pointer, keyboard focus or
+ * click), not when the page renders. Rendering them into every href put a
+ * session id in each app link Googlebot saw, so it crawled one new
+ * app.preciprocal.com/sign-up?pr_sid=... URL per visit (Search Console:
+ * "Alternate page with proper canonical tag"). Same approach as
+ * components/ReferralCapture.tsx.
  */
+let appLinkListener = false;
 function decorateAppLinks() {
-  const vid = visitorId();
-  const anchors = document.querySelectorAll<HTMLAnchorElement>('a[href*="app.preciprocal.com"]');
-  anchors.forEach((a) => {
+  if (appLinkListener) return;
+  appLinkListener = true;
+  const tag = (e: Event) => {
+    const a = (e.target as Element | null)?.closest?.('a[href*="app.preciprocal.com"]') as HTMLAnchorElement | null;
+    if (!a || !started) return;
     const raw = a.getAttribute("href");
     if (!raw) return;
     try {
       const url = new URL(raw, window.location.origin);
+      const vid = visitorId();
       url.searchParams.set("pr_sid", sessionId);
       if (vid) url.searchParams.set("pr_vid", vid);
       else url.searchParams.delete("pr_vid");
@@ -596,7 +605,8 @@ function decorateAppLinks() {
     } catch {
       /* leave the link exactly as authored */
     }
-  });
+  };
+  for (const type of ["pointerdown", "focusin", "click"]) document.addEventListener(type, tag, true);
 }
 
 /**
