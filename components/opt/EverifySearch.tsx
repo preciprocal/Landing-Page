@@ -105,17 +105,27 @@ export default function EverifySearch() {
   const abort = useRef<AbortController | null>(null);
 
   // Read ?q= after mount so the server render and the client agree.
+  const [urlRead, setUrlRead] = useState(false);
   useEffect(() => {
     const initial = new URLSearchParams(window.location.search).get("q");
     if (initial) setQ(initial);
+    setUrlRead(true);
   }, []);
 
   useEffect(() => {
     const term = q.trim();
-    const url = new URL(window.location.href);
-    if (term) url.searchParams.set("q", term);
-    else url.searchParams.delete("q");
-    window.history.replaceState(null, "", url);
+    // Keep the address bar in step with the search, but never rewrite the URL
+    // the page was opened with: Google reads a history change on load as a
+    // redirect, which put /opt/employer-lookup?q=... links in Search
+    // Console's "Page with redirect" report.
+    if (urlRead) {
+      const url = new URL(window.location.href);
+      if ((url.searchParams.get("q") ?? "") !== term) {
+        if (term) url.searchParams.set("q", term);
+        else url.searchParams.delete("q");
+        window.history.replaceState(null, "", url);
+      }
+    }
 
     abort.current?.abort();
     if (term.replace(/[^a-z0-9]/gi, "").length < 2) {
@@ -149,7 +159,7 @@ export default function EverifySearch() {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q]);
+  }, [q, urlRead]);
 
   const fade = {
     initial: reduce ? false : { opacity: 0, y: 6 },
