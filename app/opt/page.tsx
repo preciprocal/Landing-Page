@@ -101,7 +101,10 @@ export default function OptHubPage() {
             <li>Apply between 90 days before and 60 days after your program end date, within 30 days of your DSO&apos;s recommendation.</li>
             <li>You can be unemployed for up to 90 days in total, or 150 with STEM OPT. Weekends and days abroad count.</li>
             <li>STEM graduates can extend by 24 months with an E-Verify employer and a Form I-983 training plan.</li>
-            <li>Report your employer, and any change of employer, address or name, within 10 days.</li>
+            <li>
+              Report your employer, and any change of employer, address or name, within 10 days. See the{" "}
+              <Link href="/opt/reporting">reporting guide</Link>.
+            </li>
           </ul>
 
           <h2>What is changing</h2>

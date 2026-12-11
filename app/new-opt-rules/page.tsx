@@ -63,7 +63,7 @@ const ROWS: RuleRow[] = [
     status: "blocked",
     anchor: "duration-of-status",
     summary:
-      "Was due to start September 15, 2026. A federal court blocked it nationwide on September 14, and the government has appealed. D/S still applies.",
+      "Was due to start September 15, 2026. A federal court blocked it on September 14, and on November 16 a federal court vacated the rule. D/S still applies.",
   },
   {
     rule: "Proposed $103,265 H-1B cap fee",
@@ -107,7 +107,7 @@ const FAQS = [
   },
   {
     q: "Is duration of status ending?",
-    a: "Not now. A federal court in Massachusetts blocked the rule nationwide on September 14, 2026, a day before it was due to start, and the government appealed on September 30. D/S remains in place.",
+    a: "Not now. A federal court in Massachusetts blocked the rule nationwide on September 14, 2026, a day before it was due to start, and on November 16, 2026 the same court vacated the rule, according to ICE. D/S remains in place.",
   },
   {
     q: "Should I apply for OPT early because of the proposed fee?",
@@ -122,6 +122,7 @@ const TIMELINE = [
   { date: "September 14, 2026", event: "Federal court in Massachusetts blocks the duration of status rule nationwide." },
   { date: "September 30, 2026", event: "Government appeals the duration of status ruling to the First Circuit." },
   { date: "October 8, 2026", event: "DHS publishes the proposed $70,000 and $30,000 OPT fees." },
+  { date: "November 16, 2026", event: "Federal court in Massachusetts vacates the duration of status rule; ICE tells schools not to follow its August broadcast messages on it." },
   { date: "November 9, 2026", event: "Public comments on the OPT fee proposal close, per DHS." },
   { date: "Final rule + 60 days", event: "When the OPT fees would take effect, if finalised." },
 ];
@@ -131,6 +132,7 @@ const SOURCES = [
   { label: "DHS press release: proposed fees for the foreign student work program", href: "https://www.dhs.gov/news/2026/10/07/dhs-proposes-fees-foreign-student-work-program-protect-american-jobs" },
   { label: "Duane Morris: details of the $70,000 and $30,000 OPT fees", href: "https://blogs.duanemorris.com/immigrationlaw/2026/10/07/dhs-proposes-70000-and-30000-fees-for-f-1-optional-practical-training/" },
   { label: "NAFSA: legal challenge to the duration of status rule", href: "https://www.nafsa.org/legal-defense-DS" },
+  { label: "ICE SEVP: Practical training (notice of the November 16, 2026 vacatur)", href: "https://www.ice.gov/sevis/practical-training" },
   { label: "USCIS: DHS Proposes Additional H-1B Fee", href: "https://www.uscis.gov/newsroom/news-releases/dhs-proposes-additional-h-1b-fee" },
 ];
 
@@ -200,7 +202,7 @@ export default function NewOptRulesPage() {
             <Link href="/opt/fees">OPT fees guide</Link>.
           </p>
 
-          <h2 id="duration-of-status">Duration of status: blocked by a court</h2>
+          <h2 id="duration-of-status">Duration of status: vacated by a court</h2>
           <p>
             DHS published a final rule on July 17, 2026 that would replace &quot;duration of status&quot; with a fixed
             admit-until date tied to your I-20 program end date, capped at four years, with a 30-day grace period instead
@@ -212,10 +214,15 @@ export default function NewOptRulesPage() {
             coalition of plaintiffs, continues. The government appealed to the First Circuit on September 30.
           </p>
           <p>
+            On November 16, 2026, the same court issued an order vacating the rule, in Presidents&apos; Alliance on Higher
+            Education and Immigration v. DHS. ICE now tells schools that its August 12 and August 24, 2026 broadcast messages
+            on the rule should not be relied on or followed.
+          </p>
+          <p>
             <strong>What it means for you:</strong> D/S still applies, and the transition dates you may have read about,
-            including the March 18, 2027 OPT filing date, only matter if the rule eventually takes effect. If you have
-            international travel planned, keep watching the appeal, because a reversal could change how your re-entry I-94
-            is issued.
+            including the March 18, 2027 OPT filing date, only matter if the rule is revived on appeal. If you have
+            international travel planned, keep watching the case, because a reversal could change how your re-entry I-94
+            is issued. What to carry today is in the <Link href="/opt/travel">OPT travel guide</Link>.
           </p>
 
           <h2 id="h1b-fee">The H-1B fee that would reach OPT students</h2>

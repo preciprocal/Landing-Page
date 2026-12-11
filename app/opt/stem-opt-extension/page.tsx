@@ -135,6 +135,10 @@ export default function StemOptPage() {
             </li>
             <li>Report a change of name, address or employer within 10 days. A new employer needs a new Form I-983.</li>
           </ul>
+          <p>
+            Every deadline is in <Link href="/opt/reporting">OPT and STEM OPT reporting requirements</Link>, and the steps for a
+            new employer are in <Link href="/opt/changing-jobs">changing jobs on STEM OPT</Link>.
+          </p>
 
           <h2>Unemployment on STEM OPT</h2>
           <p>

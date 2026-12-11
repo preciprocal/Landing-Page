@@ -131,7 +131,9 @@ export default function UnemploymentCalculatorPage() {
           </div>
           <p>
             Self-employment has its own rules, and they differ on STEM OPT and H-1B. See{" "}
-            <Link href="/opt/self-employment">self-employment on OPT, STEM OPT and H-1B</Link>.
+            <Link href="/opt/self-employment">self-employment on OPT, STEM OPT and H-1B</Link>. For the full test of
+            what qualifies, see <Link href="/opt/qualifying-employment">what counts as employment on OPT</Link>, and for
+            gaps between jobs, <Link href="/opt/changing-jobs">changing jobs on OPT</Link>.
           </p>
 
           <h2>On STEM OPT the options are narrower</h2>

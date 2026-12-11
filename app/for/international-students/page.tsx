@@ -89,6 +89,9 @@ const STEPS = [
 const VISA_GUIDES = [
   { label: "Employer lookup: E-Verify and H-1B records", href: "/opt/employer-lookup" },
   { label: "OPT guides: rules, dates, fees and calculators", href: "/opt" },
+  { label: "Companies that sponsor H-1B", href: "/opt/h1b-sponsors" },
+  { label: "Changing jobs on OPT and STEM OPT", href: "/opt/changing-jobs" },
+  { label: "What counts as employment on OPT", href: "/opt/qualifying-employment" },
   { label: "New OPT rules: what is in force now", href: "/new-opt-rules" },
   { label: "New H-1B rules: what is in force now", href: "/new-h1b-rules" },
   { label: "F-1 OPT and the EAD card", href: "/blog/ead-card-f1-visa-opt-complete-guide-2026" },

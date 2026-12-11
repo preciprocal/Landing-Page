@@ -176,11 +176,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── OPT guide cluster ────────────────────────────────────────────────────
     // The hub plus every guide in lib/optGuides.ts (minus the rule tracker,
     // listed above). Dated by the "opt-guides" re-verification.
-    ...["/opt", ...OPT_GUIDES.map((g) => g.href).filter((h) => h.startsWith("/opt/"))].map((path) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: new Date(CONTENT_SNAPSHOTS["opt-guides"].checkedAt),
+    // Guides checked on their own date use it instead.
+    // The hub lists every guide, so it changes when the newest one does.
+    ...[{ href: "/opt", checked: OPT_GUIDES.reduce<string | undefined>((a, g) => (g.checked && (!a || g.checked > a) ? g.checked : a), undefined) }, ...OPT_GUIDES.filter((g) => g.href.startsWith("/opt/"))].map((g) => ({
+      url: `${SITE_URL}${g.href}`,
+      lastModified: new Date(g.checked ?? CONTENT_SNAPSHOTS["opt-guides"].checkedAt),
       changeFrequency: "monthly" as const,
-      priority: path === "/opt" ? 0.88 : 0.85,
+      priority: g.href === "/opt" ? 0.88 : 0.85,
     })),
     // ── Interview prep hubs ──────────────────────────────────────────────────
     {

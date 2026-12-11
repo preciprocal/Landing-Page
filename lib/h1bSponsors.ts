@@ -48,6 +48,23 @@ export const H1B_SPONSORS: readonly H1bSponsor[] = [
   { slug: "apple", name: "Apple", h1b: ["APPLE INC"], everify: ["Apple Inc."] },
   { slug: "nvidia", name: "NVIDIA", h1b: ["NVIDIA CORPORATION"], everify: ["NVIDIA CORPORATION"] },
   { slug: "tesla", name: "Tesla", h1b: ["TESLA INC"], everify: ["Tesla, Inc."] },
+  // Added 2026-12-10, names checked against the live lookup the same day.
+  { slug: "ibm", name: "IBM", h1b: ["IBM CORPORATION"], everify: ["IBM"] },
+  {
+    slug: "intel",
+    name: "Intel",
+    h1b: ["INTEL CORPORATION"],
+    everify: ["Intel Corporation and Integrated Subsidiaries"],
+    note: "Intel's older E-Verify account under the name Intel Corporation has ended; its open account is enrolled as Intel Corporation and Integrated Subsidiaries.",
+  },
+  { slug: "cisco", name: "Cisco", h1b: ["CISCO SYSTEMS INC"], everify: ["Cisco Systems, Inc."] },
+  {
+    slug: "qualcomm",
+    name: "Qualcomm",
+    h1b: ["QUALCOMM TECHNOLOGIES INC", "QUALCOMM ATHEROS INC", "QUALCOMM INNOVATION CENTER INC", "QUALCOMM INCORPORATED"],
+    everify: ["QUALCOMM, INC. and subsidiaries"],
+    note: "Qualcomm files most H-1B petitions as Qualcomm Technologies Inc, with smaller numbers under three other Qualcomm entities, shown separately.",
+  },
   { slug: "oracle", name: "Oracle", h1b: ["ORACLE AMERICA INC"], everify: ["Oracle Corporation"] },
   { slug: "salesforce", name: "Salesforce", h1b: ["SALESFORCE INC"], everify: ["Salesforce, Inc."] },
   { slug: "adobe", name: "Adobe", h1b: ["ADOBE INC"], everify: ["Adobe Inc."] },

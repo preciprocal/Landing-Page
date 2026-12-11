@@ -125,7 +125,8 @@ export default function CapGapPage() {
             </li>
             <li>
               <strong>Avoid travel.</strong> SEVP recommends not leaving the US during cap-gap, because USCIS treats a
-              pending change of status as abandoned if you leave.
+              pending change of status as abandoned if you leave. Travel rules for the rest of OPT are in the{" "}
+              <Link href="/opt/travel">OPT travel guide</Link>.
             </li>
           </ul>
 

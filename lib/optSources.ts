@@ -85,6 +85,52 @@ export const SRC = {
     label: "Georgia Tech OIE: types of employment on pre- and post-completion OPT",
     href: "https://isss.oie.gatech.edu/node/3541",
   },
+  // Added 2026-12-10 for the changing jobs, reporting, qualifying work and
+  // travel guides. Each page was opened and the quoted rules read that day.
+  iceTraining: {
+    label: "ICE SEVP: Practical training for F-1 students",
+    href: "https://www.ice.gov/sevis/practical-training",
+  },
+  uscisStem: {
+    label: "USCIS: Optional Practical Training extension for STEM students",
+    href: "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt",
+  },
+  sitsOptHub: {
+    label: "Study in the States (DHS): F-1 optional practical training (OPT)",
+    href: "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/f-1-optional-practical-training-opt",
+  },
+  sitsOptReporting: {
+    label: "Study in the States (DHS): OPT student reporting requirements",
+    href: "https://studyinthestates.dhs.gov/sevp-portal-help/maintain-information/opt-student-reporting-requirements",
+  },
+  sitsPortal: {
+    label: "Study in the States (DHS): SEVIS and the SEVP Portal",
+    href: "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/sevis-and-the-sevp-portal",
+  },
+  sitsUpdateEmployer: {
+    label: "Study in the States (DHS): Update employer information in the SEVP Portal",
+    href: "https://studyinthestates.dhs.gov/students/update-employer-information",
+  },
+  sitsStemStudentReporting: {
+    label: "Study in the States (DHS): STEM OPT reporting requirements for students",
+    href: "https://studyinthestates.dhs.gov/stem-opt-hub/for-students/students-stem-opt-reporting-requirements",
+  },
+  sitsStemEmployerReporting: {
+    label: "Study in the States (DHS): STEM OPT reporting requirements for employers",
+    href: "https://studyinthestates.dhs.gov/stem-opt-hub/for-employers/employers-stem-opt-reporting-requirements",
+  },
+  ecfr214f: {
+    label: "eCFR: 8 CFR 214.2(f), F-1 students (practical training, reporting, re-entry)",
+    href: "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/section-214.2",
+  },
+  iceTravel: {
+    label: "ICE SEVP: Travel for F and M students",
+    href: "https://www.ice.gov/sevis/travel",
+  },
+  sitsTravel: {
+    label: "Study in the States (DHS): Traveling as an international student",
+    href: "https://studyinthestates.dhs.gov/students/study/traveling-as-an-international-student",
+  },
   templeUnemployment: {
     label: "Temple University ISSS: OPT unemployment",
     href: "https://global.temple.edu/isss/student-resources/current-students/f-1-student/f-1-employment-options/optional-practical-training-opt/post-completion-opt/opt-unemployment",

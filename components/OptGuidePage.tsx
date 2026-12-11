@@ -64,6 +64,13 @@ export interface OptGuideProps {
   disclaimer?: React.ReactNode;
   sourcesTitle?: string;
   hideCheckedDate?: boolean;
+  /**
+   * For a guide checked on its own date rather than with the whole cluster
+   * (the "opt-guides" snapshot): when it was first published and last checked
+   * against its sources, as YYYY-MM-DD. Set from its OPT_GUIDES entry.
+   */
+  published?: string;
+  checked?: string;
 }
 
 const SHORT_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -109,7 +116,7 @@ const ROW_HEAD = "scroll-mt-28 text-xl font-semibold leading-snug tracking-[-0.0
 export default function OptGuidePage(props: OptGuideProps) {
   reportStaleContent();
 
-  const checkedAt = CONTENT_SNAPSHOTS["opt-guides"].checkedAt;
+  const checkedAt = props.checked ?? CONTENT_SNAPSHOTS["opt-guides"].checkedAt;
   const checkedLabel = LONG_DATE.format(new Date(`${checkedAt}T00:00:00Z`));
   const pageUrl = `${SITE_URL}${props.canonicalPath}`;
   const signUpUrl = `${APP_URL}/sign-up?tool=${props.ctaTool}`;
@@ -124,7 +131,7 @@ export default function OptGuidePage(props: OptGuideProps) {
     description: props.description,
     url: pageUrl,
     image: { "@type": "ImageObject", url: `${SITE_URL}/og-image-v3.png`, width: 1200, height: 630 },
-    datePublished: "2026-10-13",
+    datePublished: props.published ?? "2026-10-13",
     dateModified: checkedAt,
     author: { "@type": "Organization", name: "Preciprocal Team", url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
