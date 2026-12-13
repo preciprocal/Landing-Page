@@ -44,10 +44,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { company } = await params;
   const data = await load(company);
   if (!data) return {};
-  const { sponsor, totals } = data;
-  const [t0] = totals;
-  const title = `Does ${sponsor.name} Sponsor H-1B? ${fy(t0.year)} Approvals and E-Verify`;
-  const description = `${sponsor.name} had ${fmt(t0.approvals)} H-1B workers approved in ${fy(t0.year)}, ${fmt(t0.newEmployment)} for new employment, per USCIS. See every year, its E-Verify status for STEM OPT, and what it means for F-1 students.`;
+  const { sponsor, totals, ev } = data;
+  const [t0, t1] = totals;
+  const name = sponsor.name;
+  // Search Console shows these pages ranking for both "does X sponsor h1b"
+  // and "does X use e verify", so the title asks both. The fiscal year is
+  // added only when the title still fits in ~60 characters.
+  const question = `Does ${name} Sponsor H-1B and Use E-Verify?`;
+  const withYear = `${question} ${fy(t0.year)} Data`;
+  const title = withYear.length <= 62 ? withYear : question;
+  const sponsors = t0.approvals > 0 || (t1?.approvals ?? 0) > 0;
+  const h1bPart = sponsors
+    ? `Yes. ${name}: ${fmt(t0.approvals)} H-1B approvals in ${fy(t0.year)} per USCIS, ${fmt(t0.newEmployment)} for new employment.`
+    : `USCIS shows no H-1B approvals for ${name} in ${fy(t0.year)} under the names checked.`;
+  const evPart =
+    ev.state === "enrolled" || ev.state === "ending"
+      ? "Enrolled in E-Verify, as STEM OPT requires."
+      : ev.state === "ended"
+        ? "Its E-Verify account has ended; confirm before STEM OPT."
+        : "No E-Verify account found under the names checked.";
+  const description = `${h1bPart} ${evPart} Every year, free.`;
   const url = `https://preciprocal.com/opt/h1b-sponsors/${sponsor.slug}`;
   return {
     // Absolute: with " | Preciprocal" most of these ran past the ~60
@@ -59,8 +75,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${sponsor.name} h1b`,
       `${sponsor.name} h1b sponsorship`,
       `${sponsor.name} visa sponsorship`,
+      `does ${sponsor.name} use e-verify`,
       `${sponsor.name} e-verify`,
       `${sponsor.name} stem opt`,
+      `${sponsor.name} opt`,
     ],
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "article", images: [{ url: "https://preciprocal.com/og-image-v3.png", width: 1200, height: 630 }] },
@@ -96,16 +114,26 @@ export default async function SponsorPage({ params }: Props) {
         ? `The E-Verify account found for ${name} (${ev.name}) has ended. STEM OPT needs an employer enrolled in E-Verify, so confirm the hiring entity's enrolment with the recruiter.`
         : `No E-Verify account was found under the names checked for ${name}. Large employers often enrol under a different legal name, so search the employer lookup and confirm with the recruiter before relying on STEM OPT.`;
 
+  const everifyAnswer =
+    ev.state === "enrolled"
+      ? `Yes. ${name} is enrolled in E-Verify as ${ev.name}${evDate ? `, per E-Verify records current to ${evDate}` : ""}.`
+      : ev.state === "ending"
+        ? `${name} has an open E-Verify account (${ev.name}) with a termination date set${evDate ? `, per E-Verify records current to ${evDate}` : ""}. Check its status with the recruiter.`
+        : ev.state === "ended"
+          ? `The E-Verify account found for ${name} (${ev.name}) has ended${evDate ? `, per E-Verify records current to ${evDate}` : ""}. It may use another account under a different legal name.`
+          : `No E-Verify account was found under the names checked for ${name}. It may be enrolled under a different legal name, so search the employer lookup.`;
+
   const faqs = [
     { q: `Does ${name} sponsor H-1B visas?`, a: answer },
     {
       q: `How many new H-1B workers did ${name} sponsor in ${fy(t0.year)}?`,
       a: `${fmt(t0.newEmployment)} of its ${fmt(t0.approvals)} approvals were for new employment, the closest measure of new hires sponsored. The rest cover continuations, changes of employer, concurrent and amended petitions.`,
     },
+    { q: `Does ${name} use E-Verify?`, a: everifyAnswer },
     { q: `Can ${name} hire me on STEM OPT?`, a: stemAnswer },
     {
-      q: `Does ${name} need to sponsor me for OPT?`,
-      a: `No. OPT is authorised through your own Employment Authorization Document, not an employer petition, so ${name} can hire you on OPT as long as the role is directly related to your major.`,
+      q: `Can I work at ${name} on OPT?`,
+      a: `Yes, ${name} does not need to sponsor you for OPT. OPT is authorised through your own Employment Authorization Document, not an employer petition, so it can hire you as long as the role is directly related to your major and at least 20 hours a week. If you are switching from another OPT job, report the new employer within 10 days.`,
     },
     {
       q: "How current is this data?",
@@ -138,7 +166,7 @@ export default async function SponsorPage({ params }: Props) {
       bottomTitle={`Applying to ${name}?`}
       bottomBody="Preciprocal tailors your resume to each posting, preps you for the interview, and shows E-Verify and H-1B history on every application in your tracker. Free to start."
       faqs={faqs}
-      sources={[SRC.h1bHub, SRC.h1bHubGuide, SRC.everifySearch, SRC.uscisOpt, SRC.stemOverview]}
+      sources={[SRC.h1bHub, SRC.h1bHubGuide, SRC.everifySearch, SRC.uscisOpt, SRC.iceTraining, SRC.stemOverview]}
       body={
         <>
           <h2>What {name} can hire you on</h2>

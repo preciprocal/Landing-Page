@@ -21,17 +21,19 @@ import { SRC } from "@/lib/optSources";
 
 export const revalidate = 86400;
 
-const TITLE = "Companies That Sponsor H-1B Visas (USCIS Data)";
+const TITLE = "H-1B Sponsors List: Companies That Sponsor H-1B Visas";
 const DESCRIPTION =
-  "Which large US employers sponsor H-1B visas, ranked by USCIS approvals in the latest fiscal year, with new-hire counts and E-Verify status for STEM OPT. Free, from USCIS data.";
+  "H-1B friendly companies ranked by USCIS approvals in the latest fiscal year, with new-hire counts and E-Verify status for STEM OPT. Free, from USCIS data.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
     "companies that sponsor h1b visas",
     "h1b sponsorship companies",
     "h1b sponsorship companies list",
+    "h1b sponsors list",
+    "h1b friendly companies",
     "h1b sponsors 2026",
     "top h1b sponsors",
     "h1b sponsor checker",
