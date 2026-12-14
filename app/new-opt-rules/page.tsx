@@ -20,7 +20,7 @@ import { formatCheckedAt } from "@/lib/contentFreshness";
 
 const MONTH = formatCheckedAt("visa-rule-trackers");
 const DESCRIPTION =
-  "Every OPT rule change and where it stands: the proposed $70,000 and $30,000 OPT fees, the blocked duration of status rule, the EAD extension change, and the OPT and STEM OPT rules that have not changed.";
+  "Every OPT rule change and where it stands: the proposed $70,000 and $30,000 OPT fees, the vacated duration of status rule, the EAD extension change, and the OPT and STEM OPT rules that have not changed.";
 
 export const metadata: Metadata = {
   title: `New OPT Rules (${MONTH}): What Changed`,
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "OPT fee proposal",
     "STEM OPT new rules",
     "duration of status rule blocked",
+    "duration of status rule vacated",
     "OPT unemployment days",
     "F-1 OPT news",
   ],
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `New OPT Rules (${MONTH})`,
-    description: "The $70,000 OPT fee proposal, the blocked D/S rule, and what has not changed.",
+    description: "The $70,000 OPT fee proposal, the vacated D/S rule, and what has not changed.",
   },
 };
 
@@ -146,7 +147,7 @@ export default function NewOptRulesPage() {
       datePublished="2026-10-13"
       h1="New OPT rules"
       h1Accent="what changed, what did not"
-      intro="What the proposed $70,000 OPT fee, the blocked duration of status rule and a proposed H-1B fee would do, and whether each applies today."
+      intro="What the proposed $70,000 OPT fee, the vacated duration of status rule and a proposed H-1B fee would do, and whether each applies today."
       rows={ROWS}
       ctaTool="resume-tailoring"
       bottomTitle="Your OPT clock is the one thing that has not changed."

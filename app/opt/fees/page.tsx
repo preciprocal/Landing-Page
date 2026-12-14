@@ -202,7 +202,7 @@ export default function OptFeesPage() {
             </li>
           </ul>
           <p>
-            For every other rule change affecting students, including the blocked duration of status rule, see the{" "}
+            For every other rule change affecting students, including the vacated duration of status rule, see the{" "}
             <Link href="/new-opt-rules">OPT rules tracker</Link>.
           </p>
         </>

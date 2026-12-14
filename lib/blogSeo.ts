@@ -179,10 +179,10 @@ export const BLOG_SEO: Record<string, BlogSeoEntry> = {
   },
   "h1b-visa-complete-guide-2026": {
     title: "H-1B Visa 2026: Lottery, Fees, Changes",
-    description: "The H-1B process changed dramatically in 2026. New $100,000 fees, wage-weighted lottery, and stricter enforcement. Here is exactly what candidates and employers need to know.",
-    keywords: ["H1B visa 2026", "H1B lottery 2026", "H1B wage weighted lottery", "H1B $100000 fee", "H1B process steps", "H1B application guide 2026", "how to get H1B visa", "H1B visa changes 2026", "H1B employer sponsorship"],
+    description: "The H-1B process changed in 2026: a wage-weighted lottery, higher DOL wage levels from February 2027, and fees tied up in court. What candidates need to know.",
+    keywords: ["H1B visa 2026", "H1B lottery 2026", "H1B wage weighted lottery", "H1B $100000 fee", "H1B process steps", "H1B application guide 2026", "how to get H1B visa", "H1B visa changes 2026", "H1B employer sponsorship", "H1B wage rule 2027"],
     ogTitle: "H-1B Visa in 2026: The Complete Guide to the Lottery, Fees, and What Actually Changed",
-    ogDescription: "The $100,000 fee, wage-weighted lottery, and reduced registrations: what it means for your odds.",
+    ogDescription: "The weighted lottery, the new wage levels, and the fees in court: what it means for your odds.",
   },
   "l1-visa-complete-guide-2026": {
     title: "L-1 Visa Guide 2026: L-1A and L-1B",
@@ -214,10 +214,10 @@ export const BLOG_SEO: Record<string, BlogSeoEntry> = {
   },
   "us-visa-policy-updates-2026": {
     title: "New US Visa Updates 2026: What Changed",
-    description: "The duration of status rule is blocked in court. The $100,000 H-1B fee is blocked too. Automatic EAD extensions are gone. Every 2026 visa rule change explained with the dates that matter.",
+    description: "A court vacated the duration of status rule. The $100,000 H-1B fee is blocked. New H-1B wage levels start in 2027. Every visa rule change, with the dates that matter.",
     keywords: ["US visa updates 2026", "duration of status rule 2026", "F1 visa changes September 2026", "H1B $100000 fee blocked", "H1B weighted lottery 2026", "EAD automatic extension ended", "new immigration rules 2026", "I-539 extension of stay F1", "USCIS changes 2026"],
     ogTitle: "New US Visa Updates (2026): What Actually Changed",
-    ogDescription: "The D/S rule and the H-1B fee are both blocked, EAD auto-extensions are gone. The dates and the details.",
+    ogDescription: "The D/S rule is vacated, the H-1B fee is blocked, EAD auto-extensions are gone. The dates and the details.",
   },
   "ead-renewal-2026-automatic-extension-ended": {
     title: "EAD Renewal 2026: Auto-Extension Gone",
@@ -228,7 +228,7 @@ export const BLOG_SEO: Record<string, BlogSeoEntry> = {
   },
   "how-to-check-your-visa-status-2026": {
     title: "Check Your Visa Status: I-94 and SEVIS",
-    description: "Your visa stamp is not your status. How to verify your actual immigration status using your I-94, SEVIS record, and USCIS case tracking, plus what the blocked duration of status rule would change.",
+    description: "Your visa stamp is not your status. How to verify your actual immigration status using your I-94, SEVIS record, and USCIS case tracking, plus what the vacated duration of status rule would have changed.",
     keywords: ["how to check visa status", "check I-94 status online", "SEVIS record status F1", "USCIS case status check 2026", "visa vs status difference", "admit until date I-94", "immigration status check international student", "am I in status F1"],
     ogTitle: "How to Check Your Visa Status in 2026 (I-94, SEVIS, USCIS)",
     ogDescription: "Your visa stamp is not your status. Here is how to verify what actually governs your stay, and the quarterly audit that prevents problems.",

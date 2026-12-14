@@ -44,7 +44,7 @@ const FAQS = [
   },
   {
     q: "Is OPT changing in 2026?",
-    a: "The core rules have not changed. DHS has proposed new fees, $70,000 for a first OPT and $30,000 for later ones including STEM OPT, paid by schools, but that is a proposal and not in effect. A separate rule ending duration of status was blocked by a court in September 2026.",
+    a: "The core rules have not changed. DHS has proposed new fees, $70,000 for a first OPT and $30,000 for later ones including STEM OPT, paid by schools, but that is a proposal and not in effect. A separate rule ending duration of status was vacated by a federal court on November 16, 2026, so it is not in effect.",
   },
   {
     q: "How long can I stay on OPT?",
@@ -110,7 +110,7 @@ export default function OptHubPage() {
           <h2>What is changing</h2>
           <p>
             Two proposals and one blocked rule are worth knowing about: the proposed $70,000 and $30,000 OPT fees, the
-            proposed $103,265 H-1B fee that would reach F-1 students changing status, and the blocked rule ending duration
+            proposed $103,265 H-1B fee that would reach F-1 students changing status, and the vacated rule ending duration
             of status. None is in effect. The <Link href="/new-opt-rules">OPT rules tracker</Link> and the{" "}
             <Link href="/new-h1b-rules">H-1B rules tracker</Link> follow each one.
           </p>

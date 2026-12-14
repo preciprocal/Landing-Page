@@ -1679,7 +1679,7 @@ Start free at app.preciprocal.com. No credit card required.`,
     category: "Visa & Immigration",
     readTime: "11 min read",
     publishedAt: "2026-06-06",
-    updatedAt: "2026-06-06",
+    updatedAt: "2026-12-13",
     featured: true,
     content: `## The clock problem every F1 student faces
 
@@ -1752,7 +1752,7 @@ STEM OPT gives you 36 months of total work authorization after graduation. The H
 
 The beneficiary-centric selection process introduced in FY 2025 means each person is entered only once regardless of how many employers register on their behalf. This eliminated the advantage of having multiple employers register you.
 
-The new H-1B fee of $100,000 per new petition introduced by September 2025 executive action has significantly reduced employer willingness to sponsor entry-level positions. Target employers with high H-1B filing histories and established immigration programs. Check h1bdata.info to verify any employer's H-1B filing track record before investing time in their interview process.
+Sponsorship is harder to win at entry level: the lottery is now weighted by wage level, and from February 9, 2027 a final Department of Labor rule raises the minimum H-1B wage at every level (preciprocal.com/opt/h1b-wage-rule). The $100,000 fee on new petitions from September 2025 is blocked in court. Target employers with high H-1B filing histories and established immigration programs, and check any employer's H-1B record with the free employer lookup at preciprocal.com/opt/employer-lookup before investing time in their interview process.
 
 ## Mechanism 5: Change of status versus consular processing
 
@@ -1796,13 +1796,15 @@ Start free at app.preciprocal.com. No credit card required.`,
   {
     slug: "h1b-visa-complete-guide-2026",
     title: "H-1B Visa in 2026: The Complete Guide to the Lottery, Fees, and What Actually Changed",
-    description: "The H-1B process changed dramatically in 2026. New $100,000 fees, a wage-weighted lottery, and stricter enforcement mean the old playbook no longer works. Here is exactly what you need to know.",
+    description: "The H-1B process changed in 2026 and is still changing: a wage-weighted lottery, higher DOL wage levels from February 2027, and fees tied up in court. Here is exactly what you need to know.",
     category: "Visa & Immigration",
     readTime: "14 min read",
     publishedAt: "2026-06-06",
-    updatedAt: "2026-10-13",
+    updatedAt: "2026-12-13",
     featured: true,
-    content: `> **Update, October 13, 2026:** the $100,000 fee described below has been blocked by two federal courts and cannot be collected today, even though it was extended to September 2027. DHS has also proposed a separate $103,265 fee on cap-subject petitions that, unlike the $100,000 fee, would apply to F-1 students changing status inside the US. Neither is collectible now. The live status of every H-1B rule is at preciprocal.com/new-h1b-rules.
+    content: `> **Update, December 13, 2026:** the Department of Labor has finalised higher H-1B wage levels, effective February 9, 2027: Level I moves from the 17th to the 34th percentile of local pay, so entry-level sponsored roles must pay more. See preciprocal.com/opt/h1b-wage-rule.
+>
+> **Update, October 13, 2026:** the $100,000 fee described below has been blocked by two federal courts and cannot be collected today, even though it was extended to September 2027. DHS has also proposed a separate $103,265 fee on cap-subject petitions that, unlike the $100,000 fee, would apply to F-1 students changing status inside the US. Neither is collectible now. The live status of every H-1B rule is at preciprocal.com/new-h1b-rules.
 
 ## What the H-1B visa is and who it is for
 
@@ -1838,6 +1840,8 @@ Starting with the FY 2027 cap season (registration opened March 4, 2026), USCIS 
 - Level 1 wage (entry level): 1 lottery entry
 
 Wage levels are defined by the Occupational Employment and Wage Statistics (OEWS) survey for the specific occupation and geographic area. A Level 4 engineer in San Francisco has a dramatically higher chance of selection than a Level 1 engineer in a smaller market.
+
+From February 9, 2027, a final Department of Labor rule also raises the H-1B wage levels themselves: Level I moves from the 17th to the 34th percentile of local pay and Level IV from the 67th to the 88th, for new filings from that date. The full breakdown is at preciprocal.com/opt/h1b-wage-rule.
 
 ### Change 3: Reduced registrations, improved odds
 
@@ -1886,7 +1890,7 @@ If approved with a change of status, your H-1B status begins October 1 of the fi
 
 ## Who should target H-1B sponsorship
 
-The $100,000 supplemental fee for overseas hires means employers are dramatically more selective about which international candidates to pursue. The employers most likely to sponsor in 2026 are those with established H-1B programs, high volumes of existing H-1B employees, and roles with Level 3 or Level 4 wages that benefit most from the new weighted lottery.
+With the lottery weighted by wage level and higher DOL wage levels from February 9, 2027, sponsorship now turns on the salary a role can carry. The employers most likely to sponsor in 2026 are those with established H-1B programs, high volumes of existing H-1B employees, and roles with Level 3 or Level 4 wages that benefit most from the new weighted lottery.
 
 Target employers by checking h1bdata.info and myvisajobs.com for H-1B filing history. Any employer that has filed 20 or more H-1B petitions per year for the past 3 years has the infrastructure and willingness to sponsor. Avoid employers with no H-1B history unless they explicitly confirm they will sponsor.
 
@@ -1902,7 +1906,7 @@ EB-2 and EB-3 require PERM labor certification, which can add 12 to 24 months to
 
 ## How Preciprocal helps H-1B candidates
 
-Landing the employer willing to sponsor your H-1B in 2026 requires stronger interview performance, better-targeted applications, and more strategic networking than ever before. The $100,000 fee means employers are increasingly selective about which international candidates they invest in.
+Landing the employer willing to sponsor your H-1B in 2026 requires stronger interview performance, better-targeted applications, and more strategic networking than ever before. Employers are weighing wage levels and costs more carefully before they sponsor, so every interview counts.
 
 Preciprocal's mock interviews run voice-based practice sessions with a multi-agent panel tailored to your target role, whether software engineering, finance, or consulting. The resume analysis gives you your ATS score against each job description and shows exactly which keywords to add to get past the automated filter at companies with the highest H-1B filing rates. The job tracker helps you monitor applications at your target sponsor companies so nothing falls through while you wait on USCIS.
 
@@ -2391,14 +2395,16 @@ Start free at app.preciprocal.com. No credit card required.`,
   },
   {
     slug: "us-visa-policy-updates-2026",
-    title: "New US Visa Updates (2026): Duration of Status Rule Blocked, the H-1B Fee Is Blocked, EAD Extensions Are Gone",
+    title: "New US Visa Updates (2026): Duration of Status Rule Vacated, the H-1B Fee Is Blocked, EAD Extensions Are Gone",
     description: "Four rule changes reshaped US work and student visas in 2026. What actually changed, what is still in litigation, the dates that matter, and what each change means for your job search.",
     category: "Visa & Immigration",
     readTime: "13 min read",
     publishedAt: "2026-08-30",
-    updatedAt: "2026-10-13",
+    updatedAt: "2026-12-13",
     featured: true,
-    content: `> **Update, October 13, 2026:** three things changed after this guide was published. A federal court blocked the duration of status rule nationwide on September 14, 2026, so D/S still applies. The $100,000 H-1B fee was extended to September 21, 2027 on September 18, then blocked again by a second court on September 30. And on October 8, DHS proposed new $70,000 and $30,000 fees on OPT. The live status of each rule is at preciprocal.com/new-opt-rules and preciprocal.com/new-h1b-rules.
+    content: `> **Update, December 13, 2026:** on November 16, 2026 a federal court vacated the duration of status rule, according to ICE, so D/S stays. And on December 11 the Department of Labor finalised higher H-1B wage levels, effective February 9, 2027 (see preciprocal.com/opt/h1b-wage-rule).
+>
+> **Update, October 13, 2026:** three things changed after this guide was published. A federal court blocked the duration of status rule nationwide on September 14, 2026, so D/S still applies. The $100,000 H-1B fee was extended to September 21, 2027 on September 18, then blocked again by a second court on September 30. And on October 8, DHS proposed new $70,000 and $30,000 fees on OPT. The live status of each rule is at preciprocal.com/new-opt-rules and preciprocal.com/new-h1b-rules.
 
 ## Why this year is different
 
@@ -2406,13 +2412,13 @@ Most years bring incremental immigration changes: a fee adjustment here, a form 
 
 This guide covers what changed, what is confirmed versus still being fought in court, and the specific dates you need on your calendar. It is a summary of public policy, not legal advice. Confirm anything that affects your own case with your DSO or an immigration attorney before you act on it.
 
-## Update 1: The rule ending duration of status (now blocked by a court)
+## Update 1: The rule ending duration of status (vacated by a court)
 
 This is the biggest structural change to student visas in decades.
 
 **What it was.** For decades, F and J nonimmigrants were admitted for "duration of status" (D/S). Your I-94 said D/S rather than a date. As long as you kept making normal progress in your program, your status kept up with you. Program extended by a semester? Your DSO issued a new I-20 and that was the end of it.
 
-**What the rule would do.** DHS published the final rule on July 17, 2026, with an effective date of September 15, 2026. On September 14, a federal court in Massachusetts blocked it nationwide, so none of what follows applies unless the rule is reinstated on appeal. Under it, new admissions would get a fixed admit-until date on the I-94, tied to the program end date on the I-20, and capped at four years regardless of how long the program actually runs. When you needed more time, you would file with USCIS instead of handling it entirely through your school.
+**What the rule would do.** DHS published the final rule on July 17, 2026, with an effective date of September 15, 2026. On September 14, a federal court in Massachusetts blocked it nationwide, and on November 16, 2026 the same court vacated it, according to ICE. None of what follows applies now; it is here so you know what was planned. Under it, new admissions would get a fixed admit-until date on the I-94, tied to the program end date on the I-20, and capped at four years regardless of how long the program actually runs. When you needed more time, you would file with USCIS instead of handling it entirely through your school.
 
 **The mechanics that matter:**
 
@@ -2446,6 +2452,8 @@ The practical consequence is simple and harsh: file renewals at the earliest dat
 ## Update 3: the wage-weighted H-1B lottery is now live
 
 DHS finalized the weighted selection rule effective February 27, 2026, and it governed the FY2027 registration season in March 2026. The purely random lottery is gone.
+
+From February 9, 2027, a final Department of Labor rule also raises the H-1B wage levels themselves: Level I moves from the 17th to the 34th percentile of local pay and Level IV from the 67th to the 88th, for new filings from that date. The full breakdown is at preciprocal.com/opt/h1b-wage-rule.
 
 **How selection works now.** Each registration receives entries based on the OEWS wage level that the offered salary meets or exceeds for that occupation and metro area:
 
@@ -2485,7 +2493,9 @@ Proclamation 10973 introduced a $100,000 payment tied to certain H-1B beneficiar
 |---|---|
 | September 14, 2026 | Federal court blocks the duration of status rule nationwide, the day before it was due to start |
 | September 18, 2026 | Proclamation 10973 extended to September 21, 2027; blocked again by a second court on September 30 |
-| March 18, 2027 | Transition filing date for OPT and STEM OPT, relevant only if the blocked duration of status rule is reinstated |
+| November 16, 2026 | Federal court vacates the duration of status rule |
+| December 11, 2026 | DOL publishes its final rule raising H-1B prevailing wage levels |
+| February 9, 2027 | New H-1B wage levels take effect |
 | March 2027 (expected) | FY2028 H-1B cap registration, under wage-weighted selection |
 
 ## What this means if you are job searching right now
@@ -2513,7 +2523,7 @@ Start free at app.preciprocal.com. No credit card required.`,
     category: "Visa & Immigration",
     readTime: "12 min read",
     publishedAt: "2026-08-30",
-    updatedAt: "2026-10-13",
+    updatedAt: "2026-12-13",
     content: `## The rule that quietly changed everything
 
 For years, EAD renewals had a safety net. File your Form I-765 renewal on time, and your expired card kept working, first for 180 days, later for up to 540 days, while USCIS processed the new one. Employers could keep you on payroll using your expired card plus your receipt notice. Processing delays were annoying, not catastrophic.
@@ -2545,7 +2555,7 @@ If you are in one of these categories, your renewal timing is now the single mos
 
 **Initial OPT applicants were never covered.** Post-completion OPT is an initial grant, not a renewal, so there was never an automatic extension to lose. What matters there is filing early enough that the card arrives before you want to start.
 
-Note that F-1 students faced a separate change: the duration of status rule, which would alter how long you are admitted for and when you need to file Form I-539. A federal court blocked it nationwide on September 14, 2026, the day before it was due to start, and the government has appealed, so D/S still applies for now.
+Note that F-1 students faced a separate change: the duration of status rule, which would alter how long you are admitted for and when you need to file Form I-539. A federal court blocked it nationwide on September 14, 2026, the day before it was due to start, and vacated it on November 16, 2026, according to ICE, so D/S still applies.
 
 ## What this means in practice
 
@@ -2634,12 +2644,12 @@ Start free at app.preciprocal.com. No credit card required.`,
   {
     slug: "how-to-check-your-visa-status-2026",
     title: "How to Check Your Visa Status in 2026 (I-94, SEVIS, USCIS Case Status)",
-    description: "Your visa stamp is not your status. Here is how to verify your actual immigration status using your I-94, SEVIS record, and USCIS case tracking, plus what the blocked duration of status rule would change.",
+    description: "Your visa stamp is not your status. Here is how to verify your actual immigration status using your I-94, SEVIS record, and USCIS case tracking, plus what the vacated duration of status rule would have changed.",
     category: "Visa & Immigration",
     readTime: "10 min read",
     publishedAt: "2026-08-30",
-    updatedAt: "2026-10-13",
-    content: `> **Update, October 13, 2026:** a federal court in Massachusetts blocked the duration of status rule nationwide on September 14, 2026, the day before it was due to start, and the government has appealed. D/S still applies for now. The current status of every rule is tracked at preciprocal.com/new-opt-rules and preciprocal.com/new-h1b-rules.
+    updatedAt: "2026-12-13",
+    content: `> **Update, December 13, 2026:** a federal court in Massachusetts blocked the duration of status rule nationwide on September 14, 2026, the day before it was due to start, and vacated it on November 16, 2026, according to ICE. D/S still applies. The current status of every rule is tracked at preciprocal.com/new-opt-rules and preciprocal.com/new-h1b-rules.
 
 ## The distinction that trips up almost everyone
 
@@ -2662,18 +2672,18 @@ The Form I-94 arrival record is the authoritative record of your admission. It s
 **What to verify on it, every single time:**
 
 - **Class of admission:** F1, H1B, L1, J1, and so on. Confirm it matches what you expect. Data-entry errors happen at the port of entry and are far easier to fix in the first weeks than a year later.
-- **Admit until date:** this is the date your authorized stay ends. Historically F and J records showed "D/S" here. Under the duration of status rule, new admissions would show an actual date, but a court blocked that rule on September 14, 2026, so D/S still appears for now.
+- **Admit until date:** this is the date your authorized stay ends. Historically F and J records showed "D/S" here. Under the duration of status rule, new admissions would have shown an actual date, but a court vacated that rule on November 16, 2026, so D/S still appears.
 - **Name spelling and date of birth:** errors here cascade into every subsequent filing.
 
 **Check your I-94 after every single entry to the US.** Not once a year. Every entry generates a new record, and every entry is an opportunity for an error that only you will catch.
 
 **If something is wrong:** for errors made at an airport or seaport, contact a CBP Deferred Inspection Site. For land border errors, return to the port of entry. Do not wait, and do not assume your school or employer will notice.
 
-## What would change if the duration of status rule takes effect
+## What the vacated duration of status rule would have changed
 
-The duration of status framework for F and J nonimmigrants ends on that date, and it directly changes what you will see on your I-94.
+The rule would have ended the duration of status framework for F and J nonimmigrants and changed what you see on your I-94. A court vacated it on November 16, 2026, so none of this applies now.
 
-Under D/S, your I-94 said "D/S" and your status tracked your program. Under the new rule, new admissions receive a fixed admit-until date tied to the program end date on your I-20, capped at four years, plus a departure grace period. Students admitted under the new fixed-date system have a 30-day departure period, shortened from the 60 days that applied previously.
+Under D/S, your I-94 said "D/S" and your status tracked your program. Under the rule, new admissions would have received a fixed admit-until date tied to the program end date on your I-20, capped at four years, plus a departure grace period. Students admitted under that fixed-date system would have had a 30-day departure period, shortened from the 60 days that applied previously.
 
 **If you were admitted for D/S before the effective date** and are maintaining status, transition provisions let you remain until the later of your program end date on your valid I-20, or your EAD expiration if you are on OPT or STEM OPT, capped at four years from the effective date, plus the applicable grace period.
 
