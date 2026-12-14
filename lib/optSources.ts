@@ -135,4 +135,8 @@ export const SRC = {
     label: "Temple University ISSS: OPT unemployment",
     href: "https://global.temple.edu/isss/student-resources/current-students/f-1-student/f-1-employment-options/optional-practical-training-opt/post-completion-opt/opt-unemployment",
   },
+  dolWageRule: {
+    label: "DOL final rule: Improving Wage Protections, FR Doc. 2026-25225 (published December 11, 2026)",
+    href: "https://public-inspection.federalregister.gov/2026-25225.pdf",
+  },
 } as const;

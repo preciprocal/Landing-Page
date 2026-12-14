@@ -94,6 +94,7 @@ const VISA_GUIDES = [
   { label: "What counts as employment on OPT", href: "/opt/qualifying-employment" },
   { label: "New OPT rules: what is in force now", href: "/new-opt-rules" },
   { label: "New H-1B rules: what is in force now", href: "/new-h1b-rules" },
+  { label: "The new H-1B wage rule (February 2027)", href: "/opt/h1b-wage-rule" },
   { label: "F-1 OPT and the EAD card", href: "/blog/ead-card-f1-visa-opt-complete-guide-2026" },
   { label: "How to stop the OPT clock", href: "/blog/how-to-stop-the-clock-f1-students-opt-2026" },
   { label: "Finding a job with visa sponsorship", href: "/blog/how-to-get-job-with-visa-sponsorship-2026" },

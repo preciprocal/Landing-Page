@@ -132,7 +132,9 @@ export default function CapGapPage() {
 
           <h2>H-1B changes to watch</h2>
           <p>
-            The lottery is now weighted by wage level, and DHS has proposed a $103,265 fee on cap-subject petitions that
+            The lottery is now weighted by wage level, the{" "}
+            <Link href="/opt/h1b-wage-rule">new H-1B wage rule</Link> raises the minimum wage for each level from February 9,
+            2027, and DHS has proposed a $103,265 fee on cap-subject petitions that
             would, unlike the blocked $100,000 fee, apply to change of status petitions from F-1. The{" "}
             <Link href="/new-h1b-rules">H-1B rules tracker</Link> has where each stands.
           </p>

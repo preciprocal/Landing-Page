@@ -47,7 +47,7 @@ export const CONTENT_SNAPSHOTS = {
    * are both read from here.
    */
   "visa-rule-trackers": {
-    checkedAt: "2026-10-13",
+    checkedAt: "2026-12-13",
     surface: "app/new-h1b-rules/page.tsx, app/new-opt-rules/page.tsx",
     windowDays: 30,
   },

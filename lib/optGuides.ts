@@ -31,6 +31,7 @@ export const OPT_GUIDES: readonly OptGuideLink[] = [
   { href: "/opt/changing-jobs", label: "Changing jobs on OPT and STEM OPT", blurb: "What to report, the I-983 deadlines, and gaps.", published: "2026-12-10", checked: "2026-12-10" },
   { href: "/opt/reporting", label: "OPT reporting requirements", blurb: "Every 10-day rule, validation report and evaluation.", published: "2026-12-10", checked: "2026-12-10" },
   { href: "/opt/travel", label: "Travel on OPT", blurb: "Documents to re-enter, and when not to leave.", published: "2026-12-10", checked: "2026-12-10" },
+  { href: "/opt/h1b-wage-rule", label: "New H-1B wage rule", blurb: "Higher wage levels from February 9, 2027, and the lottery.", published: "2026-12-13", checked: "2026-12-13" },
   { href: "/opt/self-employment", label: "Self-employment on OPT, STEM OPT and H-1B", blurb: "When you can work for your own company." },
   { href: "/opt/cap-gap", label: "Cap-gap extension", blurb: "Staying in status from OPT to H-1B, now to April 1." },
   { href: "/new-opt-rules", label: "New OPT rules tracker", blurb: "Every pending and blocked rule change, with dates." },

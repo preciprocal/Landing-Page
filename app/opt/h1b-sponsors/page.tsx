@@ -135,7 +135,8 @@ export default async function H1bSponsorsPage() {
             <li>
               <strong>H-1B:</strong> the employer files the petition. The <Link href="/opt/cap-gap">cap-gap extension</Link> can keep
               you working from OPT to the October 1 start, and the <Link href="/new-h1b-rules">H-1B rule tracker</Link> covers the
-              fee and lottery changes.
+              fee and lottery changes. From February 9, 2027 the{" "}
+              <Link href="/opt/h1b-wage-rule">new H-1B wage rule</Link> raises the minimum salary for sponsored roles.
             </li>
           </ul>
         </>

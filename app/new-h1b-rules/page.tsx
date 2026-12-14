@@ -14,12 +14,13 @@
  */
 
 import type { Metadata } from "next";
+import Link from "next/link";
 import RuleTrackerPage, { type RuleRow } from "@/components/RuleTrackerPage";
 import { formatCheckedAt } from "@/lib/contentFreshness";
 
 const MONTH = formatCheckedAt("visa-rule-trackers");
 const DESCRIPTION =
-  "Every H-1B rule change and where it stands now: the blocked $100,000 fee, the proposed $103,265 cap fee that would reach F-1 students, the wage-weighted lottery, the layoff order, and the DOL wage proposal.";
+  "Every H-1B change and its status: the final DOL wage rule from February 9, 2027, the blocked $100,000 fee, the proposed $103,265 fee and the weighted lottery.";
 
 export const metadata: Metadata = {
   title: `New H-1B Rules (${MONTH}): What Changed`,
@@ -32,6 +33,8 @@ export const metadata: Metadata = {
     "H-1B $103,265 fee",
     "H-1B fee F-1 students",
     "H-1B prevailing wage rule",
+    "H-1B wage rule 2027",
+    "H-1B deference rule",
     "FY2028 H-1B lottery",
   ],
   alternates: { canonical: "https://preciprocal.com/new-h1b-rules" },
@@ -79,11 +82,18 @@ const ROWS: RuleRow[] = [
       "Agencies must consider whether a sponsor had layoffs in the past year, or plans them, when deciding H-1B petitions and labor condition applications. Implementation details are still thin.",
   },
   {
-    rule: "DOL proposal to raise prevailing wage levels",
-    status: "proposed",
+    rule: "DOL rule raising prevailing wage levels",
+    status: "in-effect",
     anchor: "prevailing-wage",
     summary:
-      "Would move the four wage levels from the 17th, 34th, 50th and 67th percentiles to the 34th, 52nd, 70th and 88th. Proposed in March 2026, not final.",
+      "Final rule published December 11, 2026, effective February 9, 2027. Moves the four wage levels from the 17th, 34th, 50th and 67th percentiles to the 34th, 52nd, 70th and 88th for new filings from that date.",
+  },
+  {
+    rule: "Ending deference to prior approvals on extensions",
+    status: "proposed",
+    anchor: "deference",
+    summary:
+      "DHS proposed in October 2026 that USCIS stop deferring to an earlier approval when deciding an extension for the same employer and job. Comments closed November 13, 2026. Not final.",
   },
 ];
 
@@ -105,6 +115,10 @@ const FAQS = [
     a: "The FY2028 registration is expected in March 2027, for jobs starting October 1, 2027; USCIS had not announced exact dates when we last checked. The FY2027 cap was reached on July 17, 2026, with no second lottery.",
   },
   {
+    q: "When do the new H-1B wage levels take effect?",
+    a: "February 9, 2027. The Department of Labor's final rule, published December 11, 2026, raises Level I from the 17th to the 34th percentile and Level IV from the 67th to the 88th, for new prevailing wage requests and labor condition applications from that date. Approved cases are not reopened.",
+  },
+  {
     q: "Which employers are exempt from the H-1B cap and the proposed fee?",
     a: "Universities, affiliated nonprofits, and nonprofit or government research organisations. They file year-round without the lottery, and the proposed $103,265 fee would not apply to them.",
   },
@@ -124,6 +138,9 @@ const TIMELINE = [
   { date: "August 2026", event: "DHS proposes a $103,265 fee on cap-subject H-1B petitions. Comments closed in late September." },
   { date: "September 18, 2026", event: "Proclamation extends the $100,000 fee to September 21, 2027. An executive order on layoffs and H-1B decisions is issued alongside it." },
   { date: "September 30, 2026", event: "California federal court blocks the renewed $100,000 fee until DHS completes notice-and-comment rulemaking." },
+  { date: "October 14, 2026", event: "DHS proposes ending USCIS deference to prior approvals on Form I-129 extensions. Comments closed November 13." },
+  { date: "December 11, 2026", event: "DOL publishes its final rule raising prevailing wage levels, unchanged from the proposal." },
+  { date: "February 9, 2027", event: "New prevailing wage levels take effect." },
   { date: "March 2027 (expected)", event: "FY2028 H-1B registration." },
 ];
 
@@ -134,6 +151,8 @@ const SOURCES = [
   { label: "Klasko: timeline of the $100,000 fee litigation", href: "https://www.klaskolaw.com/august-2026-100000-h-1b-fee-blocked-again/" },
   { label: "Yale OISS: proclamation extends the fee, fee remains blocked", href: "https://oiss.yale.edu/news/presidential-proclamation-extends-h-1b-100000-fee-policy-fee-remains-blocked-by-court-order" },
   { label: "Law firm summary: the extension and the layoff executive order", href: "https://tandslaw.com/white-house-issues-proclamation-extending-100000-h-1b-fee-and-executive-order-requiring-consideration-of-past-and-planned-employee-layoffs-in-h-1b-adjudications/" },
+  { label: "DOL final rule: Improving Wage Protections, FR Doc. 2026-25225 (December 11, 2026)", href: "https://public-inspection.federalregister.gov/2026-25225.pdf" },
+  { label: "Duane Morris: DHS proposes to end deference to prior approvals (October 15, 2026)", href: "https://www.duanemorris.com/alerts/dhs_proposes_end_deference_prior_approvals_h1b_l1_other_form_I129_extensions_1026.html" },
   { label: "Holland & Knight: DOL prevailing wage proposal", href: "https://www.hklaw.com/en/insights/publications/2026/03/dol-targets-prevailing-wages-sweeping-increases-proposed-for-h1b-h1b1" },
   { label: "Boundless: DOL proposal published March 27, 2026", href: "https://www.boundless.com/blog/dol-h1b-prevailing-wage-nprm-2026" },
   { label: "Mintz: FY2027 cap reached, no second lottery", href: "https://www.mintz.com/insights-center/viewpoints/2806/2026-07-20-uscis-announces-fy2027-h-1b-cap-reached-no-second" },
@@ -158,6 +177,7 @@ export default function NewH1bRulesPage() {
       faqs={FAQS}
       sources={SOURCES}
       relatedLinks={[
+        { label: "New H-1B wage rule", href: "/opt/h1b-wage-rule" },
         { label: "New OPT rules", href: "/new-opt-rules" },
         { label: "Self-employment and H-1B", href: "/opt/self-employment" },
         { label: "Cap-gap extension", href: "/opt/cap-gap" },
@@ -269,19 +289,33 @@ export default function NewH1bRulesPage() {
             recent layoffs. Ask about layoff history when weighing offers.
           </p>
 
-          <h2 id="prevailing-wage">The DOL prevailing wage proposal</h2>
+          <h2 id="prevailing-wage">The DOL wage rule is final</h2>
           <p>
-            The Department of Labor published a proposed rule on March 27, 2026 that would raise the four prevailing wage
-            levels used for H-1B, H-1B1, E-3 and PERM green card cases. Level I would move from the 17th to the 34th
-            percentile of local wages, Level II from the 34th to the 52nd, Level III from the 50th to the 70th, and Level
-            IV from the 67th to the 88th. It would apply to new filings after it takes effect, not to approved cases. It
-            was still a proposal when we last checked, so the current levels apply.
+            The Department of Labor published its final rule on December 11, 2026, adopting its March 2026 proposal without
+            changes. From February 9, 2027, the four prevailing wage levels used for H-1B, H-1B1, E-3 and PERM green card
+            cases move up: Level I from the 17th to the 34th percentile of local wages, Level II from about the 34th to the
+            52nd, Level III from about the 50th to the 70th, and Level IV from the 67th to the 88th. It applies to prevailing
+            wage requests and labor condition applications filed from that date; approved cases are not reopened. DOL says
+            it does not alter F-1 or OPT eligibility.
           </p>
           <p>
-            <strong>What it means for you:</strong> if it is finalised, the minimum salary for a sponsored role goes up.
-            Our reading is that, because lottery weight follows those same wage levels, a given salary would also land at a
-            lower level and earn fewer lottery entries. Ask your employer&apos;s immigration counsel how they read it for
-            your role.
+            <strong>What it means for you:</strong> the minimum salary for a sponsored role goes up. Our reading is that,
+            because lottery weight follows those same wage levels, a given salary would also land at a lower level and earn
+            fewer lottery entries. The full breakdown for students is in{" "}
+            <Link href="/opt/h1b-wage-rule">the new H-1B wage rule</Link>.
+          </p>
+
+          <h2 id="deference">The proposal to end deference on extensions</h2>
+          <p>
+            On October 14, 2026, DHS proposed removing the rule that tells USCIS to defer to an earlier approval when the
+            employer, the worker and the facts have not changed. Officers could still consider the earlier approval, but would
+            no longer start from it. It would cover every Form I-129 classification, including H-1B, L-1 and O-1, and would
+            mostly affect extensions with the same employer. Comments closed on November 13, 2026; the current rule stays in
+            effect unless a final rule is published.
+          </p>
+          <p>
+            <strong>What it means for you:</strong> if finalised, an H-1B extension could draw a request for evidence even
+            when nothing has changed since your first approval, so keep your job records in order.
           </p>
         </>
       }
