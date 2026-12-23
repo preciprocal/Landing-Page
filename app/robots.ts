@@ -3,20 +3,19 @@ import type { MetadataRoute } from "next";
 /**
  * robots.ts
  *
- * Fixes from previous version:
- *  • Removed "/*.json$" - regex patterns are NOT valid robots.txt syntax.
- *    Google ignores malformed rules; they can also confuse other crawlers.
- *  • Restored Google-Extended (Gemini AI overviews). Blocking it previously
- *    was preventing Preciprocal from appearing in Google AI Overviews,
- *    a significant visibility channel for "how to" and educational queries,
- *    which is exactly your content.
- *  • Kept GPTBot blocked (OpenAI training crawler).
- *  • Added ClaudeBot block (Anthropic training crawler) for consistency.
- *  • Blocks /api/ only. /_next/ used to be blocked too, which stopped
- *    Googlebot fetching the CSS, JS and /_next/image files every page loads
- *    (23 static files and 3 images on the homepage alone). Google renders
- *    pages with those resources to judge layout and mobile usability, and
- *    its guidance is not to block them.
+ * Everyone may crawl the public pages; only /api/ and /admin/ are off limits.
+ * /_next/ stays open because Google renders pages with those CSS, JS and image
+ * files.
+ *
+ * AI crawlers are allowed on purpose (owner decision, 2026-12-23): the goal is
+ * for ChatGPT, Claude, Gemini, Perplexity and Copilot to know about and cite
+ * Preciprocal. They are named below so the choice is explicit; each also falls
+ * under the "*" rule. Their crawlers, by purpose:
+ *   training:   GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended
+ *               (Gemini), Applebot-Extended, CCBot (Common Crawl)
+ *   AI search:  OAI-SearchBot, Claude-SearchBot, PerplexityBot
+ *   user fetch: ChatGPT-User, Claude-User, Perplexity-User
+ * To stop one, give it its own rule with disallow: "/".
  */
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -31,20 +30,15 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
       {
-        // Block OpenAI's training crawler
-        userAgent: "GPTBot",
-        disallow: "/",
+        userAgent: [
+          "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+          "ClaudeBot", "Claude-SearchBot", "Claude-User",
+          "Google-Extended", "PerplexityBot", "Perplexity-User",
+          "Applebot-Extended", "CCBot",
+        ],
+        allow: "/",
+        disallow: ["/api/", "/admin/"],
       },
-      {
-        // Block Anthropic's training crawler
-        userAgent: "ClaudeBot",
-        disallow: "/",
-      },
-      // ✅ Google-Extended (Gemini AI Overviews) is intentionally ALLOWED.
-      //    Blocking it removes you from AI Overview summaries in Google Search,
-      //    which drives significant zero-click brand awareness for your keywords.
-      //    If you want to block it in future, add:
-      //      { userAgent: "Google-Extended", disallow: "/" }
     ],
     sitemap: "https://preciprocal.com/sitemap.xml",
     host: "https://preciprocal.com",

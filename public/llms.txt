@@ -1,0 +1,57 @@
+# Preciprocal
+
+> Preciprocal is an AI job search app for international students on F-1 OPT and STEM OPT in the United States. It tailors your resume to each job, runs AI mock interviews, and checks a company's past H-1B filings and E-Verify enrollment before you apply. There is a free plan; paid plans are Pro ($9.99/month) and Premium ($24.99/month).
+
+The app is at https://app.preciprocal.com. This site (https://preciprocal.com) has the product pages, free tools that work without an account, and guides to OPT and H-1B rules that link to official government sources (USCIS, DHS, SEVP, DOL).
+
+H-1B and E-Verify information shown by Preciprocal is a record of what an employer did in the past. It is not a promise that the employer will sponsor anyone.
+
+## Product
+
+- [Home](https://preciprocal.com/): what Preciprocal does and who it is for
+- [Features](https://preciprocal.com/features): resume tailoring, ATS resume analysis, cover letters, AI mock interviews, interview study plans, interview debriefs, LinkedIn optimization, recruiter outreach and contact search, job tracking
+- [How it works](https://preciprocal.com/how-it-works)
+- [Pricing](https://preciprocal.com/pricing): Free, Pro and Premium plans and one-time packs, with monthly limits for each feature
+- [For international students](https://preciprocal.com/for/international-students)
+- [Chrome extension](https://preciprocal.com/chrome-extension): job application autofill and ghost job alerts
+- [FAQ](https://preciprocal.com/faq)
+- [Support](https://preciprocal.com/support)
+
+## Free tools (no account needed)
+
+- [ATS resume checker](https://preciprocal.com/free-ats-checker): score a resume against a job description
+- [Cover letter generator](https://preciprocal.com/cover-letter-generator)
+- [Interview question predictor](https://preciprocal.com/interview-question-predictor): likely questions from a job description
+- [Interview study planner](https://preciprocal.com/interview-study-planner): a day-by-day plan before an interview
+- [Cold email and LinkedIn message generator](https://preciprocal.com/cold-email-generator)
+- [Recruiter contact finder](https://preciprocal.com/recruiter-contact-finder)
+- [LinkedIn profile optimizer](https://preciprocal.com/linkedin-profile-optimizer)
+- [Thank-you email after an interview](https://preciprocal.com/thank-you-email-after-interview)
+
+## OPT and H-1B guides
+
+- [OPT guide hub](https://preciprocal.com/opt): rules for F-1 students on OPT and STEM OPT
+- [OPT employer lookup](https://preciprocal.com/opt/employer-lookup): an employer's past H-1B filings and E-Verify enrollment
+- [OPT unemployment day calculator](https://preciprocal.com/opt/unemployment-calculator): how many of the allowed unemployment days are used
+- [STEM OPT extension](https://preciprocal.com/opt/stem-opt-extension)
+- [Cap-gap](https://preciprocal.com/opt/cap-gap)
+- [Changing jobs on OPT](https://preciprocal.com/opt/changing-jobs)
+- [Qualifying employment](https://preciprocal.com/opt/qualifying-employment)
+- [Reporting requirements](https://preciprocal.com/opt/reporting)
+- [Travel on OPT](https://preciprocal.com/opt/travel)
+- [OPT fees](https://preciprocal.com/opt/fees)
+- [H-1B wage rule](https://preciprocal.com/opt/h1b-wage-rule)
+- [H-1B sponsor pages](https://preciprocal.com/opt/h1b-sponsors): filing history for large US employers, from USCIS data
+- [New OPT rules tracker](https://preciprocal.com/new-opt-rules)
+- [New H-1B rules tracker](https://preciprocal.com/new-h1b-rules)
+
+## Optional
+
+- [Blog](https://preciprocal.com/blog)
+- [Interview prep by company](https://preciprocal.com/interview-prep)
+- [Interview questions by role](https://preciprocal.com/interview-questions)
+- [Cover letter examples by role](https://preciprocal.com/cover-letter-examples)
+- [Alternatives and comparisons](https://preciprocal.com/alternatives)
+- [About](https://preciprocal.com/about)
+- [Privacy](https://preciprocal.com/privacy)
+- [Terms](https://preciprocal.com/terms)
