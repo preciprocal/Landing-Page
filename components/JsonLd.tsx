@@ -58,7 +58,7 @@ export function OrganizationJsonLd() {
     // image at the top level reinforces the logo association
     image: "https://preciprocal.com/logo.png",
     description:
-      "Preciprocal is an AI-powered career prep platform with mock interviews, resume analysis, cover letter generation, study planning, and job tracking. Built for students and early-career professionals.",
+      "Preciprocal is an AI job search app for international students on F-1 OPT and STEM OPT in the United States. It tailors your resume to each job, runs AI mock interviews, and shows an employer's past H-1B filings and E-Verify enrollment before you apply. Free plan available.",
     foundingDate: "2024",
     // numberOfEmployees removed: it published a specific headcount of 5, which
     // is not a figure we can substantiate. Do not re-add unverifiable
@@ -71,7 +71,10 @@ export function OrganizationJsonLd() {
       "Cover letter generation",
       "Career coaching",
       "Applicant tracking systems",
-      "OPT and visa guidance for international students",
+      "F-1 OPT and STEM OPT rules",
+      "H-1B sponsorship",
+      "E-Verify",
+      "Job search for international students",
     ],
     // -----------------------------------------------------------------------
     // sameAs: only include profiles that are live and publicly accessible.
