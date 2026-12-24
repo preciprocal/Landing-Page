@@ -127,7 +127,7 @@ export default function LinkedInProfileOptimizerPage() {
         { label: "Free ATS resume checker", href: "/free-ats-checker" },
         { label: "Resume tailoring", href: "/resume-tailoring" },
         { label: "Recruiter contact finder", href: "/recruiter-contact-finder" },
-        { label: "Software engineer interview questions", href: "/interview-questions/software-engineer" },
+        { label: "Software engineer interview questions", href: "/roles/software-engineer" },
       ]}
       bottomTitle="Get found by the recruiters already searching."
       bottomBody="Your next role is probably being filled by someone who showed up in a search you weren't in."

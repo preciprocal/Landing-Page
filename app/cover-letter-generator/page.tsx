@@ -228,7 +228,7 @@ export default function CoverLetterGeneratorPage() {
                   { label: "AI Mock Interview Practice", href: "/ai-mock-interview" },
                   { label: "How to Get Your First Tech Job", href: "/blog/how-to-get-first-tech-job-no-experience" },
                   { label: "ATS Resume Tips for New Grads", href: "/blog/ats-resume-tips-new-grads" },
-                  { label: "Software Engineer Interview Questions", href: "/interview-questions/software-engineer" },
+                  { label: "Software Engineer Interview Questions", href: "/roles/software-engineer" },
                   { label: "How to Answer Tell Me About Yourself", href: "/blog/how-to-answer-tell-me-about-yourself" },
                 ].map(({ label, href }) => (
                   <li key={href} className="border-b border-white/[0.05]">

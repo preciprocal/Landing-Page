@@ -47,9 +47,9 @@ H-1B and E-Verify information shown by Preciprocal is a record of what an employ
 
 ## Optional
 
+- [Salary, interview questions and resume keywords by role](https://preciprocal.com/roles): US pay for 41 roles from the Bureau of Labor Statistics, by metro area
 - [Blog](https://preciprocal.com/blog)
 - [Interview prep by company](https://preciprocal.com/interview-prep)
-- [Interview questions by role](https://preciprocal.com/interview-questions)
 - [Cover letter examples by role](https://preciprocal.com/cover-letter-examples)
 - [Alternatives and comparisons](https://preciprocal.com/alternatives)
 - [About](https://preciprocal.com/about)

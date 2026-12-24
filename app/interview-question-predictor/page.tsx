@@ -124,7 +124,7 @@ export default function InterviewQuestionPredictorPage() {
       faqs={FAQS}
       relatedLinks={[
         { label: "AI mock interview", href: "/ai-mock-interview" },
-        { label: "Interview questions by role", href: "/interview-questions" },
+        { label: "Interview questions by role", href: "/roles" },
         { label: "Interview prep by company", href: "/interview-prep" },
         { label: "STAR method guide", href: "/blog/star-method-behavioral-interviews" },
         { label: "Interview study planner", href: "/interview-study-planner" },

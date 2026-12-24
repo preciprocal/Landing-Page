@@ -116,7 +116,7 @@ export default function InterviewStudyPlannerPage() {
         { label: "Complete SWE interview prep guide", href: "/blog/software-engineer-interview-prep-guide" },
         { label: "System design interview tips", href: "/blog/system-design-interview-tips" },
         { label: "Company prep guides", href: "/interview-prep" },
-        { label: "Interview questions by role", href: "/interview-questions" },
+        { label: "Interview questions by role", href: "/roles" },
         { label: "AI mock interview", href: "/ai-mock-interview" },
       ]}
       bottomTitle="Know what to do today."

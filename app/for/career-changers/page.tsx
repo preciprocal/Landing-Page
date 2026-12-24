@@ -157,8 +157,8 @@ export default function CareerChangersPage() {
         { label: "Resume keywords that get past ATS", href: "/blog/resume-keywords-that-get-past-ats" },
         { label: "Networking for introverts", href: "/blog/networking-for-introverts-get-referrals-2026" },
         { label: "Why are you looking for a new job?", href: "/blog/how-to-answer-why-are-you-looking-for-new-job" },
-        { label: "Resume tips by role", href: "/resume-tips" },
-        { label: "Salary guide", href: "/salary-guide" },
+        { label: "Resume tips by role", href: "/roles" },
+        { label: "Salary guide", href: "/roles" },
       ]}
       bottomTitle="Your experience counts. Make it read that way."
       bottomBody="Tailored resumes, interview practice, and outreach for the field you are moving into, free to start."

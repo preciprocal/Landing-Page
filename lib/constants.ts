@@ -39,9 +39,9 @@ export const FOOTER_COLUMNS = [
   {
     title: "Interview Prep",
     links: [
-      { label: "All Roles",         href: "/interview-questions" },
+      { label: "All Roles",         href: "/roles" },
       { label: "All Companies",     href: "/interview-prep" },
-      { label: "Software Engineer", href: "/interview-questions/software-engineer" },
+      { label: "Software Engineer", href: "/roles/software-engineer" },
       { label: "Google Prep",       href: "/interview-prep/google" },
     ],
   },

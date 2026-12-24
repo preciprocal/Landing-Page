@@ -178,37 +178,6 @@ export function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
 }
 
-interface InterviewPageJsonLdProps {
-  role: string; slug: string; description: string;
-  questions: Array<{ question: string; answer: string }>;
-}
-
-export function InterviewPageJsonLd({ role, slug, description, questions }: InterviewPageJsonLdProps) {
-  const pageUrl = `https://preciprocal.com/interview-questions/${slug}`;
-  const faqSchema = {
-    "@context": "https://schema.org", "@type": "FAQPage", "@id": `${pageUrl}#faq`,
-    name: `${role} Interview Questions`, description, url: pageUrl,
-    mainEntity: questions.map(({ question, answer }) => ({
-      "@type": "Question", name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org", "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://preciprocal.com" },
-      { "@type": "ListItem", position: 2, name: "Interview Questions", item: "https://preciprocal.com/interview-questions" },
-      { "@type": "ListItem", position: 3, name: `${role} Interview Questions`, item: pageUrl },
-    ],
-  };
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-    </>
-  );
-}
-
 interface CompanyPageJsonLdProps {
   company: string; slug: string; description: string;
   questions: Array<{ question: string; answer: string }>;

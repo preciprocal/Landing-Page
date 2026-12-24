@@ -24,6 +24,7 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ALL_ROLES, ROLE_DISPLAY, getRoleMeta, APP_URL } from "@/lib/constants";
 import { fitTitle, titleField } from "@/lib/seoTitle";
 import { getRoleContent } from "@/lib/roleContent";
+import { getRoleWages, wage, BLS_YEAR } from "@/lib/blsWages";
 import { EXAMPLE_LETTERS } from "@/lib/coverLetterLetters";
 import Chevron from "@/components/Chevron";
 import { PAD, INNER, SECTION, BTN_PRIMARY, BTN_SECONDARY, SectionHead, PageHero, CtaPanel, pad2, FaqSection } from "@/components/page/Layout";
@@ -88,7 +89,9 @@ function getCoverLetterFAQs(roleName: string, content: ReturnType<typeof getRole
   const mistake = content?.profile.commonMistakes[0] ?? "writing responsibilities instead of achievements";
   const positioning = content?.note.positioning ?? "";
   const roleScreened = content?.note.screened ?? screens;
-  const salary = content?.salaryRange ?? "";
+  // BLS median for the role's occupation (lib/blsWages.ts), not an estimate.
+  const wages = getRoleWages(content?.slug ?? "");
+  const median = wages ? wage(wages.occupation.national, "p50") : null;
   const kwLead = kws.slice(0, 3).join(", ");
   const kwMore = kws.slice(3, 7).join(", ");
 
@@ -115,7 +118,7 @@ function getCoverLetterFAQs(roleName: string, content: ReturnType<typeof getRole
     },
     {
       q: `Should I mention salary expectations in a ${roleName} cover letter?`,
-      a: `No, unless the posting explicitly asks. Raising compensation before the employer has decided they want you weakens your position. For context, ${roleName} roles currently span roughly ${salary} depending on location, company stage and scope, useful for deciding whether to apply, but not something to put in the letter. If a form requires a number, give a range anchored to your research and note it is negotiable.`,
+      a: `No, unless the posting explicitly asks. Raising compensation before the employer has decided they want you weakens your position. ${median ? `For context, the US median for ${wages!.occupation.title.toLowerCase()} was ${median} in May ${BLS_YEAR} (Bureau of Labor Statistics), and it varies a lot by city: useful for deciding whether to apply, but not something to put in the letter.` : "Pay varies a lot by city: useful to know before you apply, but not something to put in the letter."} If a form requires a number, give a range anchored to your research and note it is negotiable.`,
     },
   ];
 }
@@ -149,6 +152,8 @@ export default async function CoverLetterExampleRolePage({
   if (!(ALL_ROLES as readonly string[]).includes(role)) notFound();
 
   const meta = getRoleMeta(role);
+  const pageWages = getRoleWages(role);
+  const median = pageWages ? wage(pageWages.occupation.national, "p50") : null;
   const display = ROLE_DISPLAY[role];
   const roleName = display?.name ?? role.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
@@ -191,9 +196,7 @@ export default async function CoverLetterExampleRolePage({
 
   // The role's sibling guides and the free tools, as a compact links list.
   const moreLinks = [
-    { href: `/interview-questions/${role}`, label: `${roleName} interview questions` },
-    { href: `/resume-tips/${role}`, label: `${roleName} resume tips` },
-    { href: `/salary-guide/${role}`, label: `${roleName} salary guide` },
+    { href: `/roles/${role}`, label: `${roleName} salary, interview questions and resume keywords` },
     { href: "/interview-question-predictor", label: "Predict your interview questions" },
     { href: "/free-ats-checker", label: "Free ATS resume checker" },
   ];
@@ -249,7 +252,7 @@ export default async function CoverLetterExampleRolePage({
           {/* Meta strip */}
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-3 fill-sm-3">
             {[
-              { label: "Avg. Salary", value: meta.salaryRange, mono: true },
+              ...(median ? [{ label: `US median (BLS ${BLS_YEAR})`, value: median, mono: true }] : []),
               { label: "Top Employers", value: meta.topCompanies.slice(0, 3).join(", "), mono: false },
               { label: "Ideal Length", value: "250-350 words", mono: true },
             ].map((item) => (

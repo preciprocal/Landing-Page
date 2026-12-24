@@ -149,7 +149,7 @@ export default function ThankYouEmailPage() {
         { label: "Interview debrief", href: "/interview-debrief" },
         { label: "STAR method guide", href: "/blog/star-method-behavioral-interviews" },
         { label: "How to negotiate a salary offer", href: "/blog/how-to-negotiate-salary-offer" },
-        { label: "Interview questions by role", href: "/interview-questions" },
+        { label: "Interview questions by role", href: "/roles" },
       ]}
       bottomTitle="The email is sent. Now prepare for the next round."
       bottomBody="Practice with AI interviewers that ask follow-up questions, and get scored on structure and clarity before the real thing."

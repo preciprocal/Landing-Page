@@ -68,15 +68,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
    * last genuinely change?"
    */
   const CONTENT_UPDATED = {
-    /** getRoleInterviewQuestions in lib/roleContent.ts; titles moved to 2027 on 2026-12-06 */
-    interviewQuestions: new Date("2026-12-06"),
+    /** /roles/[role]: salary, resume and interview pages merged onto BLS data */
+    roles: new Date("2026-12-23"),
     /** COMPANY_META expansion to 56 employers; titles moved to 2027 on 2026-12-06 */
     companies: new Date("2026-12-06"),
-    /** ROLE_KEYWORDS, ROLE_NOTES and CATEGORY_PROFILES rewrite; titles moved to 2027 on 2026-12-06 */
-    resumeTips: new Date("2026-12-06"),
     coverLetterExamples: new Date("2026-12-06"),
-    /** CATEGORY_NEGOTIATION and the added prose sections */
-    salaryGuide: new Date("2026-09-10"),
     /** Hub pages change whenever their section does */
     hubs: new Date("2026-09-10"),
   } as const;
@@ -186,8 +182,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // ── Interview prep hubs ──────────────────────────────────────────────────
     {
-      url: `${SITE_URL}/interview-questions`,
-      lastModified: new Date("2026-12-06"),
+      url: `${SITE_URL}/roles`,
+      lastModified: CONTENT_UPDATED.roles,
       changeFrequency: "monthly",
       priority: 0.88,
     },
@@ -205,18 +201,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.82,
     },
     // ── Programmatic hubs ────────────────────────────────────────────────────
-    {
-      url: `${SITE_URL}/resume-tips`,
-      lastModified: CONTENT_UPDATED.resumeTips,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/salary-guide`,
-      lastModified: CONTENT_UPDATED.salaryGuide,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
     {
       url: `${SITE_URL}/cover-letter-examples`,
       lastModified: CONTENT_UPDATED.coverLetterExamples,
@@ -323,10 +307,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic role pages, 40+ roles, high keyword value
+  // One page per role: BLS pay, resume keywords and interview questions.
   const rolePages: MetadataRoute.Sitemap = ALL_ROLES.map((role) => ({
-    url: `${SITE_URL}/interview-questions/${role}`,
-    lastModified: CONTENT_UPDATED.interviewQuestions,
+    url: `${SITE_URL}/roles/${role}`,
+    lastModified: CONTENT_UPDATED.roles,
     changeFrequency: "monthly" as const,
     priority: 0.85,
   }));
@@ -347,24 +331,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // Programmatic role pages for the three rebuilt sections, 41 roles each.
-  // Each hub links to all of its children, so these are crawlable once the
-  // hub itself is reachable from the sitemap and the footer.
-  const programmaticPages: MetadataRoute.Sitemap = (
-    ["resume-tips", "salary-guide", "cover-letter-examples"] as const
-  ).flatMap((section) =>
-    ALL_ROLES.map((role) => ({
-      url: `${SITE_URL}/${section}/${role}`,
-      lastModified:
-        section === "salary-guide"
-          ? CONTENT_UPDATED.salaryGuide
-          : section === "resume-tips"
-          ? CONTENT_UPDATED.resumeTips
-          : CONTENT_UPDATED.coverLetterExamples,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    }))
-  );
+  // Cover letter examples, one complete letter per role.
+  const programmaticPages: MetadataRoute.Sitemap = ALL_ROLES.map((role) => ({
+    url: `${SITE_URL}/cover-letter-examples/${role}`,
+    lastModified: CONTENT_UPDATED.coverLetterExamples,
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  }));
 
   // Blog posts, each post uses its own updatedAt for accurate lastModified.
   // Visa / immigration posts boosted to 0.82 (high-intent audience).
@@ -429,7 +402,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...sponsorPages,
     ...rolePages,
     ...staticPages.filter((p) =>
-      [`${SITE_URL}/interview-prep`, `${SITE_URL}/interview-questions`].includes(String(p.url))
+      [`${SITE_URL}/interview-prep`, `${SITE_URL}/roles`].includes(String(p.url))
     ),
   ];
 

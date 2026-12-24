@@ -71,10 +71,8 @@ const TOOLS = [
 ];
 
 const GUIDES = [
-  { href: "/interview-questions", label: "Interview questions by role" },
+  { href: "/roles", label: "Salary, interview questions and resume by role" },
   { href: "/interview-prep", label: "Company interview guides" },
-  { href: "/salary-guide", label: "Salary guides" },
-  { href: "/resume-tips", label: "Resume tips by role" },
   { href: "/opt/employer-lookup", label: "E-Verify and H-1B employer lookup" },
   { href: "/opt", label: "OPT guides for F-1 students" },
   { href: "/blog", label: "Career prep blog" },

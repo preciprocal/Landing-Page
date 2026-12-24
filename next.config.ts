@@ -46,6 +46,17 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       // ------------------------------------------------------------------
+      // Role pages merged (2026-12-23): each role's salary, resume tips and
+      // interview questions pages became one page at /roles/[role], built on
+      // BLS wage data. See app/roles/[role]/page.tsx.
+      // ------------------------------------------------------------------
+      { source: "/salary-guide", destination: "/roles", permanent: true },
+      { source: "/resume-tips", destination: "/roles", permanent: true },
+      { source: "/interview-questions", destination: "/roles", permanent: true },
+      { source: "/salary-guide/:role", destination: "/roles/:role", permanent: true },
+      { source: "/resume-tips/:role", destination: "/roles/:role", permanent: true },
+      { source: "/interview-questions/:role", destination: "/roles/:role", permanent: true },
+      // ------------------------------------------------------------------
       // Employer lookup: was the E-Verify-only search, renamed when H-1B
       // history was added (2026-11-12).
       // ------------------------------------------------------------------

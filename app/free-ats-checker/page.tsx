@@ -125,12 +125,12 @@ export default function FreeATSCheckerPage() {
       faqTitle="ATS checker FAQ"
       faqs={FAQS}
       relatedLinks={[
-        { label: "Resume tips by role", href: "/resume-tips" },
+        { label: "Resume tips by role", href: "/roles" },
         { label: "Resume tailoring", href: "/resume-tailoring" },
         { label: "Cover letter examples", href: "/cover-letter-examples" },
         { label: "Interview question predictor", href: "/interview-question-predictor" },
         { label: "AI mock interview", href: "/ai-mock-interview" },
-        { label: "Salary guides", href: "/salary-guide" },
+        { label: "Salary guides", href: "/roles" },
       ]}
       bottomTitle="Your score is the start. The full report is the plan."
       bottomBody="Create a free account to see every fix, save your report and re-check as you edit. It opens straight to resume analysis."

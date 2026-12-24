@@ -106,25 +106,25 @@ const INTERVIEW_TYPES = [
     type: "Technical Interviews",
     description: "Data structures, algorithms, system design, API design, and coding concepts, asked the way real interviewers ask them, not as a LeetCode grind.",
     roles: ["Software Engineer", "Data Scientist", "ML Engineer", "Frontend Developer"],
-    href: "/interview-questions/software-engineer",
+    href: "/roles/software-engineer",
   },
   {
     type: "Behavioural Interviews",
     description: "STAR-method questions on leadership, conflict, failure, and impact. The AI follows up when your answer is vague and scores your ownership language.",
     roles: ["All roles", "Product Manager", "Consulting", "Finance"],
-    href: "/interview-questions/product-manager",
+    href: "/roles/product-manager",
   },
   {
     type: "Case Interviews",
     description: "Structured case frameworks for consulting and business roles. Market sizing, profit decline, go-to-market, and operational cases.",
     roles: ["Management Consultant", "Product Manager", "Business Analyst"],
-    href: "/interview-questions/management-consultant",
+    href: "/roles/management-consultant",
   },
   {
     type: "Finance Interviews",
     description: "DCF, LBO, accounting concepts, and market knowledge questions for investment banking, PE, and financial analyst roles.",
     roles: ["Investment Banker", "Financial Analyst", "VC / PE"],
-    href: "/interview-questions/investment-banker",
+    href: "/roles/investment-banker",
   },
 ];
 

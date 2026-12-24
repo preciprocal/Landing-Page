@@ -237,7 +237,7 @@ export default function JobscanAlternativePage() {
                 { label: "AI Mock Interview Practice", href: "/ai-mock-interview" },
                 { label: "How to Pass ATS Resume Screening", href: "/blog/how-to-pass-ats-resume-screening" },
                 { label: "Resume Keywords That Get Past ATS", href: "/blog/resume-keywords-that-get-past-ats" },
-                { label: "Software Engineer Interview Questions", href: "/interview-questions/software-engineer" },
+                { label: "Software Engineer Interview Questions", href: "/roles/software-engineer" },
                 { label: "Final Round AI Alternative", href: "/alternatives/final-round-ai-alternative" },
               ]}
             />

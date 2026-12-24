@@ -31,12 +31,12 @@ const PRACTICE_LINKS: Record<string, { href: string; label: string }[]> = {
   Resume: [
     { href: "/free-ats-checker", label: "Free ATS resume checker" },
     { href: "/resume-tailoring", label: "Tailor your resume to a job" },
-    { href: "/resume-tips", label: "Resume tips by role" },
+    { href: "/roles", label: "Resume tips by role" },
   ],
   "Interview Prep": [
     { href: "/interview-question-predictor", label: "Predict your interview questions" },
     { href: "/ai-mock-interview", label: "AI mock interview" },
-    { href: "/interview-questions", label: "Interview questions by role" },
+    { href: "/roles", label: "Interview questions by role" },
   ],
   Behavioral: [
     { href: "/interview-question-predictor", label: "Practice answers out loud, free" },
@@ -46,7 +46,7 @@ const PRACTICE_LINKS: Record<string, { href: string; label: string }[]> = {
   Technical: [
     { href: "/interview-question-predictor", label: "Predict your interview questions" },
     { href: "/interview-study-planner", label: "Interview study planner" },
-    { href: "/interview-questions", label: "Interview questions by role" },
+    { href: "/roles", label: "Interview questions by role" },
   ],
   "Company Guides": [
     { href: "/interview-prep", label: "Company interview guides" },
@@ -56,7 +56,7 @@ const PRACTICE_LINKS: Record<string, { href: string; label: string }[]> = {
   "Career Strategy": [
     { href: "/job-application-tracker", label: "Job application tracker" },
     { href: "/cold-email-generator", label: "Cold email writer" },
-    { href: "/salary-guide", label: "Salary guides by role" },
+    { href: "/roles", label: "Salary guides by role" },
   ],
   "Visa & Immigration": [
     { href: "/opt/employer-lookup", label: "Check an employer's E-Verify and H-1B record" },
@@ -74,22 +74,22 @@ const PRACTICE_LINKS: Record<string, { href: string; label: string }[]> = {
  * Every target must exist (each slug is in ALL_COMPANIES or ALL_ROLES).
  */
 const TOPIC_GUIDES: Record<string, { href: string; label: string }[]> = {
-  "google-interview-process-explained": [{ href: "/interview-prep/google", label: "Google interview prep" }, { href: "/interview-questions/software-engineer", label: "Software engineer interview questions" }, { href: "/interview-questions/product-manager", label: "Product manager interview questions" }],
-  "amazon-leadership-principles-interview": [{ href: "/interview-prep/amazon", label: "Amazon interview prep" }, { href: "/interview-prep/microsoft", label: "Microsoft interview prep" }, { href: "/interview-questions/software-engineer", label: "Software engineer interview questions" }],
-  "software-engineer-interview-prep-guide": [{ href: "/interview-questions/software-engineer", label: "Software engineer interview questions" }, { href: "/interview-questions/backend-developer", label: "Backend developer interview questions" }, { href: "/interview-prep/apple", label: "Apple interview prep" }],
-  "system-design-interview-tips": [{ href: "/interview-questions/backend-developer", label: "Backend developer interview questions" }, { href: "/interview-questions/devops-engineer", label: "DevOps engineer interview questions" }, { href: "/interview-prep/netflix", label: "Netflix interview prep" }],
-  "leetcode-study-plan-4-weeks": [{ href: "/interview-questions/frontend-developer", label: "Frontend developer interview questions" }, { href: "/interview-prep/uber", label: "Uber interview prep" }, { href: "/interview-prep/airbnb", label: "Airbnb interview prep" }],
-  "star-method-behavioral-interviews": [{ href: "/interview-questions/project-manager", label: "Project manager interview questions" }, { href: "/interview-questions/operations-manager", label: "Operations manager interview questions" }, { href: "/interview-prep/spotify", label: "Spotify interview prep" }],
-  "how-to-answer-tell-me-about-yourself": [{ href: "/interview-questions/business-analyst", label: "Business analyst interview questions" }, { href: "/interview-questions/ux-designer", label: "UX designer interview questions" }, { href: "/interview-questions/hr-manager", label: "HR manager interview questions" }],
-  "how-to-answer-why-are-you-looking-for-new-job": [{ href: "/interview-questions/accounting-manager", label: "Accounting manager interview questions" }, { href: "/interview-questions/compliance-analyst", label: "Compliance analyst interview questions" }, { href: "/interview-questions/digital-marketing-specialist", label: "Digital marketing interview questions" }],
-  "how-to-pass-ats-resume-screening": [{ href: "/cover-letter-examples/data-scientist", label: "Data scientist cover letter example" }, { href: "/cover-letter-examples/business-analyst", label: "Business analyst cover letter example" }, { href: "/resume-tips/software-engineer", label: "Software engineer resume tips" }],
-  "resume-keywords-that-get-past-ats": [{ href: "/cover-letter-examples/backend-developer", label: "Backend developer cover letter example" }, { href: "/cover-letter-examples/machine-learning-engineer", label: "Machine learning engineer cover letter example" }, { href: "/interview-questions/data-engineer", label: "Data engineer interview questions" }],
-  "ats-resume-tips-new-grads": [{ href: "/cover-letter-examples/full-stack-developer", label: "Full-stack developer cover letter example" }, { href: "/cover-letter-examples/project-manager", label: "Project manager cover letter example" }, { href: "/interview-questions/data-scientist", label: "Data scientist interview questions" }],
-  "how-to-get-first-tech-job-no-experience": [{ href: "/cover-letter-examples/android-developer", label: "Android developer cover letter example" }, { href: "/cover-letter-examples/site-reliability-engineer", label: "SRE cover letter example" }, { href: "/interview-questions/cybersecurity-analyst", label: "Cybersecurity analyst interview questions" }],
+  "google-interview-process-explained": [{ href: "/interview-prep/google", label: "Google interview prep" }, { href: "/roles/software-engineer", label: "Software engineer interview questions" }, { href: "/roles/product-manager", label: "Product manager interview questions" }],
+  "amazon-leadership-principles-interview": [{ href: "/interview-prep/amazon", label: "Amazon interview prep" }, { href: "/interview-prep/microsoft", label: "Microsoft interview prep" }, { href: "/roles/software-engineer", label: "Software engineer interview questions" }],
+  "software-engineer-interview-prep-guide": [{ href: "/roles/software-engineer", label: "Software engineer interview questions" }, { href: "/roles/backend-developer", label: "Backend developer interview questions" }, { href: "/interview-prep/apple", label: "Apple interview prep" }],
+  "system-design-interview-tips": [{ href: "/roles/backend-developer", label: "Backend developer interview questions" }, { href: "/roles/devops-engineer", label: "DevOps engineer interview questions" }, { href: "/interview-prep/netflix", label: "Netflix interview prep" }],
+  "leetcode-study-plan-4-weeks": [{ href: "/roles/frontend-developer", label: "Frontend developer interview questions" }, { href: "/interview-prep/uber", label: "Uber interview prep" }, { href: "/interview-prep/airbnb", label: "Airbnb interview prep" }],
+  "star-method-behavioral-interviews": [{ href: "/roles/project-manager", label: "Project manager interview questions" }, { href: "/roles/operations-manager", label: "Operations manager interview questions" }, { href: "/interview-prep/spotify", label: "Spotify interview prep" }],
+  "how-to-answer-tell-me-about-yourself": [{ href: "/roles/business-analyst", label: "Business analyst interview questions" }, { href: "/roles/ux-designer", label: "UX designer interview questions" }, { href: "/roles/hr-manager", label: "HR manager interview questions" }],
+  "how-to-answer-why-are-you-looking-for-new-job": [{ href: "/roles/accounting-manager", label: "Accounting manager interview questions" }, { href: "/roles/compliance-analyst", label: "Compliance analyst interview questions" }, { href: "/roles/digital-marketing-specialist", label: "Digital marketing interview questions" }],
+  "how-to-pass-ats-resume-screening": [{ href: "/cover-letter-examples/data-scientist", label: "Data scientist cover letter example" }, { href: "/cover-letter-examples/business-analyst", label: "Business analyst cover letter example" }, { href: "/roles/software-engineer", label: "Software engineer resume tips" }],
+  "resume-keywords-that-get-past-ats": [{ href: "/cover-letter-examples/backend-developer", label: "Backend developer cover letter example" }, { href: "/cover-letter-examples/machine-learning-engineer", label: "Machine learning engineer cover letter example" }, { href: "/roles/data-engineer", label: "Data engineer interview questions" }],
+  "ats-resume-tips-new-grads": [{ href: "/cover-letter-examples/full-stack-developer", label: "Full-stack developer cover letter example" }, { href: "/cover-letter-examples/project-manager", label: "Project manager cover letter example" }, { href: "/roles/data-scientist", label: "Data scientist interview questions" }],
+  "how-to-get-first-tech-job-no-experience": [{ href: "/cover-letter-examples/android-developer", label: "Android developer cover letter example" }, { href: "/cover-letter-examples/site-reliability-engineer", label: "SRE cover letter example" }, { href: "/roles/cybersecurity-analyst", label: "Cybersecurity analyst interview questions" }],
   "linkedin-profile-that-gets-recruiter-messages": [{ href: "/cover-letter-examples/marketing-manager", label: "Marketing manager cover letter example" }, { href: "/cover-letter-examples/brand-manager", label: "Brand manager cover letter example" }, { href: "/cover-letter-examples/ux-designer", label: "UX designer cover letter example" }],
   "how-to-negotiate-salary-offer": [{ href: "/cover-letter-examples/operations-manager", label: "Operations manager cover letter example" }, { href: "/cover-letter-examples/it-manager", label: "IT manager cover letter example" }, { href: "/interview-prep/salesforce", label: "Salesforce interview prep" }],
   "how-to-get-job-with-visa-sponsorship-2026": [{ href: "/interview-prep/stripe", label: "Stripe interview prep" }, { href: "/interview-prep/databricks", label: "Databricks interview prep" }, { href: "/cover-letter-examples/cybersecurity-analyst", label: "Cybersecurity analyst cover letter example" }],
-  "what-to-do-first-30-days-new-job": [{ href: "/cover-letter-examples/healthcare-administrator", label: "Healthcare administrator cover letter example" }, { href: "/cover-letter-examples/clinical-data-analyst", label: "Clinical data analyst cover letter example" }, { href: "/interview-questions/ux-designer", label: "UX designer interview questions" }],
+  "what-to-do-first-30-days-new-job": [{ href: "/cover-letter-examples/healthcare-administrator", label: "Healthcare administrator cover letter example" }, { href: "/cover-letter-examples/clinical-data-analyst", label: "Clinical data analyst cover letter example" }, { href: "/roles/ux-designer", label: "UX designer interview questions" }],
 };
 
 function TopicGuides({ slug }: { slug: string }) {

@@ -155,8 +155,8 @@ export default function NewGradsPage() {
         { label: "ATS resume tips for new grads", href: "/blog/ats-resume-tips-new-grads" },
         { label: "How to answer 'tell me about yourself'", href: "/blog/how-to-answer-tell-me-about-yourself" },
         { label: "Free ATS checker", href: "/free-ats-checker" },
-        { label: "Interview questions by role", href: "/interview-questions" },
-        { label: "Salary guide", href: "/salary-guide" },
+        { label: "Interview questions by role", href: "/roles" },
+        { label: "Salary guide", href: "/roles" },
         { label: "For international students", href: "/for/international-students" },
       ]}
       bottomTitle="Walk into your first interview ready."

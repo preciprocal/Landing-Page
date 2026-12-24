@@ -117,7 +117,7 @@ export default function ResumeTailoringPage() {
         { label: "Free ATS resume checker", href: "/free-ats-checker" },
         { label: "Resume keywords that get past ATS", href: "/blog/resume-keywords-that-get-past-ats" },
         { label: "How to pass ATS resume screening", href: "/blog/how-to-pass-ats-resume-screening" },
-        { label: "Resume tips by role", href: "/resume-tips" },
+        { label: "Resume tips by role", href: "/roles" },
         { label: "Cover letter generator", href: "/cover-letter-generator" },
         { label: "LinkedIn profile optimizer", href: "/linkedin-profile-optimizer" },
       ]}
