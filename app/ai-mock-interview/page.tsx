@@ -37,6 +37,7 @@ import Chevron from "@/components/Chevron";
 import { PAD, INNER, SECTION, BTN_PRIMARY, Eyebrow, SectionHead, CtaPanel, Fold, FaqSection, BODY, H3 } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
 import ProductHero from "@/components/ProductHero";
+import { companyPageHref } from "@/lib/h1bSponsors";
 
 export const metadata: Metadata = {
   title: "Free AI Mock Interview Practice With Feedback",
@@ -255,7 +256,7 @@ export default function AIMockInterviewPage() {
                 {["Google","Amazon","Meta","Microsoft","Apple","Stripe","Airbnb","Netflix","Uber","Spotify"].map((company) => (
                   <Link
                     key={company}
-                    href={`/interview-prep/${company.toLowerCase()}`}
+                    href={companyPageHref(company.toLowerCase())}
                     className="inline-flex h-9 items-center rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 text-sm text-slate-300 transition-colors hover:border-white/25 hover:text-white"
                   >
                     {company}

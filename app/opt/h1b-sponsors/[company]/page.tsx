@@ -6,6 +6,11 @@
  * E-Verify enrolment (needed for STEM OPT). Every sentence about the employer
  * is built from those figures; nothing is written by hand per company.
  *
+ * Where the employer also has interview data in COMPANY_META, the page adds
+ * its interview process, what it looks for, tips and interview questions.
+ * Those used to be a separate /interview-prep/[company] page; the two were
+ * merged on 2026-12-23 and the old URL redirects here (next.config.ts).
+ *
  * Static at build, refreshed daily. If the datasets cannot be read the page
  * throws: a failed build or a kept stale page is better than a page that says
  * an employer has no record when it does.
@@ -18,7 +23,7 @@ import OptGuidePage from "@/components/OptGuidePage";
 import { EVERIFY_LABEL, EmployerYearTable, everifyState, fmt, fy, longDate, yearTotals } from "@/components/opt/H1bSponsorData";
 import { getEmployerProfile } from "@/lib/everify";
 import { H1B_SPONSORS, getH1bSponsor } from "@/lib/h1bSponsors";
-import { ALL_COMPANIES } from "@/lib/constants";
+import { getCompanyMeta, getCompanyQuestions } from "@/lib/constants";
 import { SRC } from "@/lib/optSources";
 
 export const revalidate = 86400;
@@ -95,7 +100,14 @@ export default async function SponsorPage({ params }: Props) {
   const span = totals.length > 1 ? `${fy(totals[totals.length - 1].year)} to ${fy(t0.year)}` : fy(t0.year);
   const spanTotal = totals.reduce((s, t) => s + t.approvals, 0);
   const sponsors = t0.approvals > 0 || (t1?.approvals ?? 0) > 0;
-  const hasGuide = (ALL_COMPANIES as readonly string[]).includes(sponsor.slug);
+  const prep = getCompanyMeta(sponsor.slug);
+  // Group the process into stages: a "->" line is a part of the stage above it.
+  const stages: { text: string; parts: string[] }[] = [];
+  for (const step of prep?.interviewProcess ?? []) {
+    const text = step.replace(/^\s*->\s*/, "");
+    if (/^\s*->/.test(step) && stages.length > 0) stages[stages.length - 1].parts.push(text);
+    else stages.push({ text, parts: [] });
+  }
   const evDate = longDate(profile.everifySourceUpdated);
   const h1bDate = longDate(profile.h1bDataThrough);
 
@@ -135,6 +147,7 @@ export default async function SponsorPage({ params }: Props) {
       q: `Can I work at ${name} on OPT?`,
       a: `Yes, ${name} does not need to sponsor you for OPT. OPT is authorised through your own Employment Authorization Document, not an employer petition, so it can hire you as long as the role is directly related to your major and at least 20 hours a week. If you are switching from another OPT job, report the new employer within 10 days.`,
     },
+    ...(prep ? getCompanyQuestions(sponsor.slug).map((qa) => ({ q: qa.question, a: qa.answer })) : []),
     {
       q: "How current is this data?",
       a: `H-1B figures run through ${h1bDate ?? "the latest USCIS release"}${evDate ? `, and E-Verify records are current to ${evDate}` : ""}. This page refreshes daily. Preciprocal is not affiliated with USCIS.`,
@@ -197,13 +210,44 @@ export default async function SponsorPage({ params }: Props) {
             <li>Fiscal years run October to September.</li>
           </ul>
 
+          {prep && (
+            <>
+              <h2 id="interview">How {name} interviews</h2>
+              <p>{prep.overview}</p>
+              <p>
+                <strong>Rounds:</strong> {prep.avgRounds}. <strong>Timeline:</strong> {prep.avgDuration}.{" "}
+                <strong>Most hired for:</strong> {prep.topRoles.join(", ")}.
+              </p>
+              <ol className="list-decimal pl-5 space-y-2">
+                {stages.map((st) => (
+                  <li key={st.text}>
+                    {st.text}
+                    {st.parts.length > 0 && (
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        {st.parts.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+
+              <h2>What {name} looks for</h2>
+              <p>{prep.culture}</p>
+
+              <h2>How to stand out at {name}</h2>
+              <ul className="list-disc pl-5 space-y-2">
+                {prep.tips.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <p>The interview questions {name} asks, with answers, are in the questions below.</p>
+            </>
+          )}
+
           <h2>Next steps</h2>
           <ul className="list-disc pl-5 space-y-2">
-            {hasGuide && (
-              <li>
-                <Link href={`/interview-prep/${sponsor.slug}`}>{name} interview guide</Link>: the process, rounds and how to prepare.
-              </li>
-            )}
             <li>
               <Link href={`/opt/employer-lookup?q=${encodeURIComponent(name)}`}>Check another {name} entity</Link> or any other employer
               in the free lookup.

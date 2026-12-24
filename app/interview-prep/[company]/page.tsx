@@ -23,7 +23,7 @@ import { fitTitle, stripBrand } from "@/lib/seoTitle";
 import Chevron from "@/components/Chevron";
 import { PAD, INNER, BTN_PRIMARY, BTN_SECONDARY, ACCENT_TEXT, Breadcrumbs, HeroBackdrop, SectionHead, CtaPanel, FaqSection, H1, H3, SMALL, LABEL, CARD } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
-import { getH1bSponsor } from "@/lib/h1bSponsors";
+import { getH1bSponsor, companyPageHref, H1B_SPONSORS } from "@/lib/h1bSponsors";
 import { getEmployerProfile } from "@/lib/everify";
 import { EVERIFY_LABEL, everifyState, fmt, fy, yearTotals } from "@/components/opt/H1bSponsorData";
 
@@ -49,8 +49,9 @@ async function loadSponsorRecord(slug: string) {
   }
 }
 
+// Companies with a sponsor page are served there (next.config.ts redirects).
 export async function generateStaticParams() {
-  return ALL_COMPANIES.map((company) => ({ company }));
+  return ALL_COMPANIES.filter((c) => !H1B_SPONSORS.some((s) => s.slug === c)).map((company) => ({ company }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ company: string }> }): Promise<Metadata> {
@@ -311,7 +312,7 @@ export default async function CompanyPrepPage({ params }: { params: Promise<{ co
                     return (
                       <li key={slug} className="border-b border-white/[0.05]">
                         <Link
-                          href={`/interview-prep/${slug}`}
+                          href={companyPageHref(slug)}
                           className="group flex items-center justify-between gap-3 py-3 text-[15px] text-slate-400 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-none"
                         >
                           {name} Interview Prep

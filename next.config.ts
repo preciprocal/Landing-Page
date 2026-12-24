@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { H1B_SPONSORS } from "./lib/h1bSponsors";
 
 /**
  * next.config.ts
@@ -56,6 +57,13 @@ const nextConfig: NextConfig = {
       { source: "/salary-guide/:role", destination: "/roles/:role", permanent: true },
       { source: "/resume-tips/:role", destination: "/roles/:role", permanent: true },
       { source: "/interview-questions/:role", destination: "/roles/:role", permanent: true },
+      // Company pages merged (2026-12-23): employers with an H-1B sponsor page
+      // have one page there, with the interview guide folded in.
+      ...H1B_SPONSORS.map((sp) => ({
+        source: `/interview-prep/${sp.slug}`,
+        destination: `/opt/h1b-sponsors/${sp.slug}`,
+        permanent: true,
+      })),
       // ------------------------------------------------------------------
       // Employer lookup: was the E-Verify-only search, renamed when H-1B
       // history was added (2026-11-12).

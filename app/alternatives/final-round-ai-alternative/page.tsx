@@ -219,7 +219,7 @@ export default function FinalRoundAIAlternativePage() {
                 { label: "AI Mock Interview Practice", href: "/ai-mock-interview" },
                 { label: "Free ATS Resume Checker", href: "/free-ats-checker" },
                 { label: "Software Engineer Interview Questions", href: "/roles/software-engineer" },
-                { label: "Google Interview Prep Guide", href: "/interview-prep/google" },
+                { label: "Google Interview Prep Guide", href: "/opt/h1b-sponsors/google" },
                 { label: "STAR Method Behavioral Interviews", href: "/blog/star-method-behavioral-interviews" },
                 { label: "System Design Interview Tips", href: "/blog/system-design-interview-tips" },
               ]}

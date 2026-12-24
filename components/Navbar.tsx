@@ -44,12 +44,12 @@ const PREP_LINKS = [
   {
     group: "Company Prep",
     items: [
-      { label: "Google",    href: "/interview-prep/google" },
-      { label: "Amazon",    href: "/interview-prep/amazon" },
-      { label: "Meta",      href: "/interview-prep/meta" },
-      { label: "Microsoft", href: "/interview-prep/microsoft" },
-      { label: "Stripe",    href: "/interview-prep/stripe" },
-      { label: "Apple",     href: "/interview-prep/apple" },
+      { label: "Google",    href: "/opt/h1b-sponsors/google" },
+      { label: "Amazon",    href: "/opt/h1b-sponsors/amazon" },
+      { label: "Meta",      href: "/opt/h1b-sponsors/meta" },
+      { label: "Microsoft", href: "/opt/h1b-sponsors/microsoft" },
+      { label: "Stripe",    href: "/opt/h1b-sponsors/stripe" },
+      { label: "Apple",     href: "/opt/h1b-sponsors/apple" },
     ],
     seeAllLabel: "All companies",
     seeAllHref: "/interview-prep",

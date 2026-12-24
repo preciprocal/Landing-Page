@@ -20,6 +20,7 @@ import { ALL_COMPANIES, COMPANY_META, APP_URL } from "@/lib/constants";
 import Chevron from "@/components/Chevron";
 import { PAD, INNER, CARD_SOLID, CARD_HOVER, BTN_PRIMARY, PageHero, CtaPanel, pad2 } from "@/components/page/Layout";
 import { Reveal, RevealGroup, RevealItem } from "@/components/page/Reveal";
+import { companyPageHref } from "@/lib/h1bSponsors";
 
 export const metadata: Metadata = {
   title: "Company Interview Prep: 56 Employers",
@@ -149,7 +150,7 @@ export default function InterviewPrepIndexPage() {
                       return (
                         <RevealItem key={company} className="min-w-0">
                           <Link
-                            href={`/interview-prep/${company}`}
+                            href={companyPageHref(company)}
                             className={`group relative flex h-full flex-col items-start justify-between gap-3 ${CARD_SOLID} ${CARD_HOVER} p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:flex-row sm:items-center sm:gap-4 sm:p-5`}
                           >
                             <div className="flex w-full min-w-0 items-start gap-4">

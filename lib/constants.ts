@@ -42,7 +42,7 @@ export const FOOTER_COLUMNS = [
       { label: "All Roles",         href: "/roles" },
       { label: "All Companies",     href: "/interview-prep" },
       { label: "Software Engineer", href: "/roles/software-engineer" },
-      { label: "Google Prep",       href: "/interview-prep/google" },
+      { label: "Google Prep",       href: "/opt/h1b-sponsors/google" },
     ],
   },
   {

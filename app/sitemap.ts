@@ -316,7 +316,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic company prep pages, 20 companies
-  const companyPages: MetadataRoute.Sitemap = ALL_COMPANIES.map((company) => ({
+  // Companies with an H-1B sponsor page are listed once, there (sponsorPages).
+  const companyPages: MetadataRoute.Sitemap = ALL_COMPANIES.filter((c) => !H1B_SPONSORS.some((s) => s.slug === c)).map((company) => ({
     url: `${SITE_URL}/interview-prep/${company}`,
     lastModified: CONTENT_UPDATED.companies,
     changeFrequency: "monthly" as const,

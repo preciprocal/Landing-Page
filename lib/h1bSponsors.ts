@@ -162,3 +162,12 @@ export const H1B_SPONSORS: readonly H1bSponsor[] = [
 ];
 
 export const getH1bSponsor = (slug: string) => H1B_SPONSORS.find((s) => s.slug === slug);
+
+/**
+ * Where a company's page lives. Employers with a sponsor page have one page
+ * (H-1B record plus interview guide) at /opt/h1b-sponsors/<slug>; the
+ * /interview-prep/<slug> pages for them redirect there (next.config.ts).
+ */
+export function companyPageHref(slug: string): string {
+  return H1B_SPONSORS.some((s) => s.slug === slug) ? `/opt/h1b-sponsors/${slug}` : `/interview-prep/${slug}`;
+}
